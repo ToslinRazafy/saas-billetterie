@@ -15,6 +15,8 @@
         --brand: #5b3bd8; --brand-strong: #4a2bc0; --brand-soft: #ebe5fd; --on-brand: #fff;
         --ok: #0a7a43; --okbg: #dcf3e5; --ko: #c0261b; --kobg: #fde6e3; --wait: #8a5a00; --waitbg: #fbefcf;
         --ring: color-mix(in srgb, var(--brand) 40%, transparent);
+        --shadow: 0 1px 2px rgba(28, 23, 48, .05), 0 12px 32px -20px rgba(40, 24, 110, .3);
+        --shadow-lg: 0 30px 70px -24px rgba(30, 16, 80, .45);
         --f-head: Khand, "Arial Narrow", system-ui, sans-serif;
         --f-text: Hind, system-ui, -apple-system, "Segoe UI", sans-serif;
         color-scheme: light;
@@ -23,86 +25,322 @@
         :root:not([data-theme="light"]) {
           --bg: #121019; --surface: #1b1826; --sunk: #16131f; --ink: #eeebf7; --muted: #a59fbc; --line: #2e2a42;
           --brand: #a690ff; --brand-strong: #bba9ff; --brand-soft: #2a2348; --on-brand: #170f36;
-          --ok: #5fd69c; --okbg: #123826; --ko: #ff8f86; --kobg: #441e1b; --wait: #f1c76b; --waitbg: #3a2e10; color-scheme: dark;
+          --ok: #5fd69c; --okbg: #123826; --ko: #ff8f86; --kobg: #441e1b; --wait: #f1c76b; --waitbg: #3a2e10;
+          --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 40px -20px rgba(0, 0, 0, .7);
+          --shadow-lg: 0 30px 70px -20px rgba(0, 0, 0, .8);
+          color-scheme: dark;
         }
       }
       * { box-sizing: border-box; }
-      body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.5 var(--f-text);
-        padding: max(18px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom)); }
-      main { max-width: 1180px; margin: 0 auto; display: grid; gap: 16px; }
-      h1 { font: 700 2rem/1.05 var(--f-head); margin: 0; }
-      .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
-      .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
-      .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
-      .kpi { background: var(--sunk); border-radius: 12px; padding: 10px 12px; }
-      .kpi b { display: block; font: 700 1.7rem/1.1 var(--f-head); }
-      .kpi span { color: var(--muted); font-size: .85rem; }
-      .scroll { overflow-x: auto; }
-      table { border-collapse: collapse; width: 100%; min-width: 860px; }
-      th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: .93rem; }
-      th { color: var(--muted); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; }
-      .pill { display: inline-block; padding: 1px 9px; border-radius: 99px; font-size: .78rem; font-weight: 600; background: var(--brand-soft); color: var(--brand-strong); }
+      body { margin: 0; min-height: 100svh; background: var(--bg); color: var(--ink); font: 400 1rem/1.5 var(--f-text); }
+      h1, h2, h3 { font-family: var(--f-head); font-weight: 700; letter-spacing: .005em; line-height: 1.1; }
+      [hidden] { display: none !important; }
+      :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 10px; }
+
+      /* ---------- Application ---------- */
+      #app { min-height: 100svh; display: flex; flex-direction: column; }
+      .topbar {
+        position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
+        gap: 14px; padding: 12px clamp(16px, 4vw, 32px);
+        background: color-mix(in srgb, var(--bg) 84%, transparent);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+      .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+      .brand .logo {
+        width: 44px; height: 44px; flex: none; border-radius: 13px; display: grid; place-items: center;
+        background: linear-gradient(150deg, #3a22a3, #7a5cff); color: #fff;
+        box-shadow: 0 10px 24px -12px var(--brand);
+      }
+      .brand b { display: block; font: 700 1.15rem/1 var(--f-head); }
+      .brand span { display: block; margin-top: 3px; font-size: .74rem; color: var(--muted); }
+      .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+      .who {
+        padding: 6px 11px; border-radius: 999px; background: var(--sunk); border: 1px solid var(--line);
+        font-size: .82rem; color: var(--muted); white-space: nowrap;
+      }
+      main.app {
+        width: min(1240px, 100%); margin: 0 auto; flex: 1;
+        padding: clamp(18px, 3vw, 30px) clamp(14px, 3vw, 28px) 52px;
+        display: grid; gap: 18px; align-content: start;
+      }
+
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px;
+        box-shadow: var(--shadow);
+      }
+
+      /* ---------- Vue d'ensemble ---------- */
+      .hero {
+        position: relative; overflow: hidden;
+        background:
+          radial-gradient(90% 130% at 100% 0%, color-mix(in srgb, var(--brand) 15%, transparent), transparent 58%),
+          var(--surface);
+      }
+      .hero-head {
+        display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end;
+        margin-bottom: 20px;
+      }
+      .hero h1 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); margin: 0 0 4px; }
+      .hero p { margin: 0; color: var(--muted); font-size: .94rem; }
+      .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .search { position: relative; display: flex; align-items: center; }
+      .search svg { position: absolute; left: 11px; color: var(--muted); pointer-events: none; }
+      .search input { padding-left: 38px; min-width: 250px; }
+
+      input, select, button { font: inherit; }
+      input, select {
+        padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line);
+        background: var(--sunk); color: var(--ink);
+      }
+      input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+      button {
+        padding: 9px 15px; border-radius: 11px; border: 0; background: var(--brand); color: var(--on-brand);
+        font-weight: 600; cursor: pointer; transition: background .15s, transform .06s;
+      }
+      button:hover { background: var(--brand-strong); }
+      button:active { transform: scale(.98); }
+      button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+      button.ghost:hover { background: var(--sunk); }
+      button.sm { padding: 6px 11px; font-size: .82rem; border-radius: 9px; }
+      button:disabled { opacity: .55; cursor: progress; }
+
+      .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+      .kpi {
+        display: grid; grid-template-columns: auto 1fr; grid-template-areas: "ic b" "ic lbl" "hint hint";
+        gap: 0 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px;
+        background: var(--surface);
+      }
+      .kpi .ic {
+        grid-area: ic; align-self: center; width: 42px; height: 42px; border-radius: 12px;
+        display: grid; place-items: center; background: var(--brand-soft); color: var(--brand-strong);
+      }
+      .kpi .ic svg { width: 20px; height: 20px; }
+      .kpi b { grid-area: b; font: 700 1.7rem/1.1 var(--f-head); letter-spacing: -.01em; }
+      .kpi .lbl { grid-area: lbl; margin-top: 2px; font-size: .82rem; color: var(--muted); }
+      .kpi .hint {
+        grid-area: hint; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line);
+        font-size: .75rem; color: var(--muted);
+      }
+      .kpi.ok .ic { background: var(--okbg); color: var(--ok); }
+      .kpi.wait .ic { background: var(--waitbg); color: var(--wait); }
+      .kpi.ko .ic { background: var(--kobg); color: var(--ko); }
+      .kpi.brand .ic { background: var(--brand); color: var(--on-brand); }
+      .kpi.brand b { color: var(--brand-strong); }
+
+      /* ---------- Liste des organisations ---------- */
+      .orgs { padding: 0; overflow: hidden; }
+      .section-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 18px 20px; border-bottom: 1px solid var(--line);
+      }
+      .section-head h2 { margin: 0; font-size: 1.35rem; }
+      .section-head p { margin: 2px 0 0; font-size: .84rem; color: var(--muted); }
+      .table-wrap { overflow-x: auto; }
+      table { border-collapse: collapse; width: 100%; min-width: 900px; }
+      th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; font-size: .9rem; }
+      th {
+        color: var(--muted); font-size: .72rem; font-weight: 700; text-transform: uppercase;
+        letter-spacing: .06em; background: var(--sunk); white-space: nowrap;
+      }
+      tbody tr { transition: background .12s; }
+      tbody tr:hover { background: color-mix(in srgb, var(--brand) 4%, transparent); }
+      tbody tr:last-child td { border-bottom: 0; }
+
+      .orgcell { display: flex; align-items: center; gap: 12px; min-width: 0; }
+      .avatar {
+        width: 40px; height: 40px; flex: none; border-radius: 12px; display: grid; place-items: center;
+        background: linear-gradient(150deg, #3a22a3, #7a5cff); color: #fff;
+        font: 700 .95rem/1 var(--f-head); letter-spacing: .03em;
+      }
+      .orgmeta { min-width: 0; }
+      .orgmeta b, .orgmeta span {
+        display: block; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .orgmeta b { font-weight: 700; }
+      .orgmeta span { font-size: .8rem; color: var(--muted); }
+      .orgmeta small { display: block; margin-top: 2px; font-size: .72rem; color: var(--muted); }
+
+      .pill {
+        display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+        font-size: .76rem; font-weight: 700; white-space: nowrap;
+        background: var(--brand-soft); color: var(--brand-strong);
+      }
+      .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
       .pill.ok { background: var(--okbg); color: var(--ok); }
       .pill.ko { background: var(--kobg); color: var(--ko); }
       .pill.wait { background: var(--waitbg); color: var(--wait); }
-      input, select, button { font: inherit; }
-      input, select { padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--sunk); color: var(--ink); }
-      input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
-      button { padding: 9px 14px; border-radius: 10px; border: 0; background: var(--brand); color: var(--on-brand); font-weight: 600; cursor: pointer; }
-      button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
-      button.sm { padding: 5px 10px; font-size: .85rem; }
-      button:disabled { opacity: .6; }
-      .acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-      .acts input[type="number"] { width: 64px; }
-      .muted { color: var(--muted); }
-      .err { color: var(--ko); }
-      #login { max-width: 380px; margin: 12vh auto 0; display: grid; gap: 10px; }
-      #login label { display: grid; gap: 4px; }
-      [hidden] { display: none !important; }
+      .sub { margin-top: 6px; font-size: .76rem; color: var(--muted); }
+      .sub.pill { margin-top: 6px; }
+
+      .usage { margin-bottom: 8px; }
+      .usage:last-of-type { margin-bottom: 0; }
+      .usage-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: .74rem; color: var(--muted); }
+      .usage-top b { color: var(--ink); font-weight: 600; }
+      .track { height: 6px; border-radius: 999px; background: var(--sunk); overflow: hidden; }
+      .track i {
+        display: block; height: 100%; min-width: 4px; border-radius: inherit;
+        background: linear-gradient(90deg, var(--brand), color-mix(in srgb, var(--brand) 55%, #b9a6ff));
+      }
+      .track.inf i { background: repeating-linear-gradient(90deg, var(--brand) 0 6px, transparent 6px 10px); opacity: .55; }
+
+      .actionline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+      .actionline + .actionline { margin-top: 6px; }
+      .actionline select { max-width: 128px; }
+      .actionline input[type="number"] { width: 64px; }
+      .unit { font-size: .74rem; }
+
+      .empty { padding: 44px 20px; text-align: center; color: var(--muted); }
+      .empty b { display: block; margin-bottom: 4px; font: 700 1.3rem/1 var(--f-head); color: var(--ink); }
+      .err { margin: 0; }
+      .err:empty { display: none; }
+      .err:not(:empty) { background: var(--kobg); color: var(--ko); padding: 11px 14px; border-radius: 12px; font-weight: 600; }
+      #lerr { margin: 12px 0 0; color: var(--ko); font-size: .9rem; }
+      #lerr:empty { display: none; }
+
+      @media (max-width: 860px) {
+        .who { display: none; }
+        .hero-head { align-items: stretch; }
+        .filters { width: 100%; }
+        .search { flex: 1 1 220px; }
+        .search input { width: 100%; min-width: 0; }
+        .filters select { flex: 1; }
+        table { min-width: 0; }
+        thead { display: none; }
+        tbody tr {
+          display: block; margin: 12px; padding: 6px 14px;
+          border: 1px solid var(--line); border-radius: 16px; background: var(--surface);
+        }
+        tbody td {
+          display: grid; grid-template-columns: 108px 1fr; gap: 10px; align-items: start;
+          padding: 9px 0; border: 0;
+        }
+        tbody td::before {
+          content: attr(data-l); padding-top: 3px; font-size: .7rem; font-weight: 700;
+          letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+        }
+        tbody td[data-l="Actions"] { grid-template-columns: 1fr; }
+        tbody td[data-l="Actions"]::before { margin-bottom: 4px; }
+        .orgmeta b, .orgmeta span { max-width: none; }
+        .section-head { padding: 16px 18px; }
+      }
     </style>
+    <link rel="stylesheet" href="../css/auth.css" />
   </head>
   <body>
-    <main>
-      <section id="login" class="card" hidden>
-        <h1>Console plateforme</h1>
-        <p class="muted" style="margin: 0">Réservé aux super-admins.</p>
-        <form id="lf" style="display: grid; gap: 10px">
-          <label>E-mail<input type="email" id="email" required autocomplete="username" /></label>
-          <label>Mot de passe<input type="password" id="pwd" required autocomplete="current-password" /></label>
-          <button type="submit">Se connecter</button>
-        </form>
-        <p class="err" id="lerr" role="alert" style="margin: 0"></p>
-      </section>
-
-      <section id="app" hidden>
-        <div class="bar">
-          <h1>Organisations</h1>
-          <div class="acts">
-            <input type="search" id="q" placeholder="Rechercher…" aria-label="Rechercher une organisation" />
-            <select id="fil" aria-label="Filtre">
-              <option value="">Toutes</option>
-              <option value="demande">Demandes de plan</option>
-              <option value="expire">Expirées</option>
-              <option value="essai">En essai</option>
-            </select>
-            <button class="ghost sm" id="reload">Actualiser</button>
-            <button class="ghost sm" id="out">Se déconnecter</button>
+    <!-- ===== Connexion super-admin ===== -->
+    <section id="login" class="auth auth-split" hidden>
+      <div class="auth-shell">
+        <aside class="auth-visual">
+          <div class="auth-brand">
+            <span class="mark">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 3 3 8l9 5 9-5-9-5Z" stroke-linejoin="round" />
+                <path d="M3 12l9 5 9-5M3 16l9 5 9-5" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span>Billetterie QR<small>Console plateforme</small></span>
+          </div>
+          <div class="auth-art" data-auth-art></div>
+          <div class="auth-copy">
+            <h2>La plateforme sous contrôle.</h2>
+            <p>Activez les plans, prolongez les essais et gardez un œil sur chaque organisation depuis un seul endroit.</p>
+            <ul class="auth-points">
+              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>Organisations</li>
+              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>Plans & abonnements</li>
+              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>Accès & limites</li>
+            </ul>
+          </div>
+        </aside>
+        <div class="auth-panel">
+          <div class="auth-card">
+            <div class="auth-head">
+              <p class="auth-kicker">Super-admin</p>
+              <h2>Connexion</h2>
+              <p>Réservé aux super-admins de la plateforme.</p>
+            </div>
+            <form id="lf">
+              <label>E-mail<input type="email" id="email" required autocomplete="username" /></label>
+              <label>Mot de passe<input type="password" id="pwd" required autocomplete="current-password" /></label>
+              <button type="submit">Se connecter</button>
+            </form>
+            <p class="err" id="lerr" role="alert"></p>
+            <p class="note" style="margin-top: 14px"><a href="../">← Retour au site</a></p>
           </div>
         </div>
-        <div class="kpis" id="kpis"></div>
-        <div class="card scroll">
-          <table>
-            <thead>
-              <tr><th>Organisation</th><th>Plan</th><th>État</th><th>Utilisation</th><th>Actions</th></tr>
-            </thead>
-            <tbody id="rows"></tbody>
-          </table>
-          <p class="muted" id="empty" hidden>Aucune organisation.</p>
-        </div>
-        <p class="err" id="err" role="alert"></p>
-      </section>
-    </main>
+      </div>
+    </section>
 
+    <!-- ===== Application ===== -->
+    <div id="app" hidden>
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 3 3 8l9 5 9-5-9-5Z" stroke-linejoin="round" />
+              <path d="M3 12l9 5 9-5M3 16l9 5 9-5" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <div><b>Console plateforme</b><span>Billetterie QR · super-admin</span></div>
+        </div>
+        <div class="topbar-actions">
+          <span class="who" id="who"></span>
+          <button class="ghost sm" id="reload">Actualiser</button>
+          <button class="ghost sm" id="out">Se déconnecter</button>
+        </div>
+      </header>
+
+      <main class="app">
+        <section class="card hero">
+          <div class="hero-head">
+            <div>
+              <h1>Vue d’ensemble</h1>
+              <p>Toutes les organisations, leurs plans et leurs accès.</p>
+            </div>
+            <div class="filters">
+              <div class="search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" stroke-linecap="round" />
+                </svg>
+                <input type="search" id="q" placeholder="Rechercher une organisation…" aria-label="Rechercher une organisation" />
+              </div>
+              <select id="fil" aria-label="Filtre">
+                <option value="">Toutes</option>
+                <option value="demande">Demandes de plan</option>
+                <option value="expire">Bloquées / expirées</option>
+                <option value="essai">En essai</option>
+              </select>
+            </div>
+          </div>
+          <div class="kpis" id="kpis"></div>
+        </section>
+
+        <section class="card orgs">
+          <div class="section-head">
+            <div>
+              <h2>Organisations</h2>
+              <p id="count"></p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Organisation</th><th>Plan</th><th>État</th><th>Utilisation</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="empty" hidden>
+            <b>Aucune organisation</b>
+            <span>Aucun résultat ne correspond à votre recherche.</span>
+          </div>
+        </section>
+
+        <p class="err" id="err" role="alert"></p>
+      </main>
+    </div>
+
+    <script type="module" src="../js/auth-visual.js"></script>
     <script type="module">
       import {
         getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut,
@@ -117,9 +355,23 @@
       const updateFn = callable("superUpdateOrg");
       const $ = (id) => document.getElementById(id);
       const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-      const nf = (n) => new Intl.NumberFormat("fr-FR").format(n);
+      const nf = (n) => new Intl.NumberFormat("fr-FR").format(Number(n) || 0);
+      const money = (n) => nf(n) + " Ar";
       const lim = (v) => (v === null || v === undefined ? "∞" : nf(v));
       const day = (ms) => (ms ? new Date(ms).toLocaleDateString("fr-FR") : "—");
+      const initials = (s) =>
+        String(s || "?").trim().split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase() || "?";
+
+      const ICO = {
+        orgs: '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h1.5M13.5 9H15M9 13h1.5M13.5 13H15M9 17h1.5M13.5 17H15"/>',
+        actives: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.4 2.4 4.8-5.4"/>',
+        trial: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/>',
+        demands: '<path d="M4 5.5h16v13H4z"/><path d="m4.5 7 7.5 5.6L19.5 7"/>',
+        mrr: '<path d="M4 19.5V5"/><path d="M4 19.5h16"/><path d="M8 15.5v-3.5M12 15.5V8M16 15.5v-5"/>',
+        blocked: '<circle cx="12" cy="12" r="9"/><path d="m8.5 8.5 7 7"/>',
+      };
+      const KPI = (icon, value, label, hint, tone = "") =>
+        `<div class="kpi ${tone}"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICO[icon]}</svg></span><b>${value}</b><span class="lbl">${label}</span><span class="hint">${hint}</span></div>`;
 
       let orgs = [], plans = {}, unsubOrgs = null;
 
@@ -148,6 +400,7 @@
         if (!user) {
           unsubOrgs?.();
           unsubOrgs = null;
+          $("who").textContent = "";
           $("login").hidden = false;
           $("app").hidden = true;
           return;
@@ -161,6 +414,7 @@
           $("lerr").textContent = "Ce compte n’est pas super-admin de la plateforme.";
           return;
         }
+        $("who").textContent = user.email;
         $("login").hidden = true;
         $("app").hidden = false;
         unsubOrgs?.();
@@ -184,6 +438,13 @@
       const ETAT = {
         ok: ["Actif", "ok"], essai_expire: ["Essai terminé", "ko"], abonnement_expire: ["Expiré", "ko"], suspendu: ["Suspendu", "ko"],
       };
+
+      const pct = (v, max) => (max === null || max === undefined ? null : Math.min(100, Math.round((Number(v) / Math.max(1, Number(max))) * 100)));
+      const usageBar = (label, value, max) => {
+        const p = pct(value, max);
+        return `<div class="usage"><div class="usage-top"><span>${label}</span><b>${nf(value)}${max == null ? " / ∞" : " / " + nf(max)}</b></div><div class="track${p == null ? " inf" : ""}"><i style="width:${p == null ? 22 : p}%"></i></div></div>`;
+      };
+
       function render() {
         const q = $("q").value.trim().toLowerCase(), f = $("fil").value;
         const list = orgs.filter((o) => {
@@ -193,29 +454,75 @@
           if (f === "essai") return o.plan === "essai";
           return true;
         });
-        const act = orgs.filter((o) => o.etat === "ok").length;
+
+        const active = orgs.filter((o) => o.etat === "ok");
+        const trial = active.filter((o) => o.plan === "essai");
+        const demands = orgs.filter((o) => o.planDemande);
+        const blocked = orgs.filter((o) => o.etat !== "ok");
+        const mrr = active
+          .filter((o) => o.plan && o.plan !== "essai")
+          .reduce((sum, o) => sum + (Number(plans[o.plan]?.prixAr) || 0), 0);
+
         $("kpis").innerHTML = [
-          [orgs.length, "organisations"], [act, "actives"], [orgs.filter((o) => o.plan === "essai" && o.etat === "ok").length, "en essai"],
-          [orgs.filter((o) => o.planDemande).length, "demandes de plan"], [orgs.filter((o) => o.etat !== "ok").length, "bloquées / expirées"],
-        ].map(([n, l]) => `<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join("");
+          KPI("orgs", nf(orgs.length), "Organisations", `${active.length} active${active.length > 1 ? "s" : ""} · ${blocked.length} bloquée${blocked.length > 1 ? "s" : ""}`, ""),
+          KPI("actives", nf(active.length), "Actives", "Accès en cours", "ok"),
+          KPI("trial", nf(trial.length), "En essai", "Période gratuite", "brand"),
+          KPI("demands", nf(demands.length), "Demandes de plan", demands.length ? "à traiter" : "rien en attente", "wait"),
+          KPI("mrr", money(mrr), "Revenu mensuel", "abonnements actifs", "brand"),
+        ].join("");
+
+        $("count").textContent = `${list.length} organisation${list.length > 1 ? "s" : ""} affichée${list.length > 1 ? "s" : ""}`;
         $("empty").hidden = list.length > 0;
-        const opts = Object.entries(plans).filter(([k]) => k !== "essai").map(([k, p]) => `<option value="${k}">${esc(p.nom)}</option>`).join("");
+
         $("rows").innerHTML = list.map((o) => {
           const [lab, cls] = ETAT[o.etat] || [o.etat, ""];
-          const L = o.limites;
+          const L = o.limites || {};
+          const planName = (plans[o.plan] || {}).nom || o.plan;
+          const demName = (plans[o.planDemande] || {}).nom || o.planDemande;
+          const opts = Object.entries(plans)
+            .filter(([k]) => k !== "essai")
+            .map(([k, p]) => `<option value="${esc(k)}"${k === o.plan ? " selected" : ""}>${esc(p.nom)}</option>`)
+            .join("");
           return `<tr data-id="${esc(o.id)}">
-            <td><b>${esc(o.nom)}</b><br><span class="muted">${esc(o.proprietaire)}<br>créée le ${day(o.creeLe)}</span></td>
-            <td><span class="pill">${esc((plans[o.plan] || {}).nom || o.plan)}</span>${o.planDemande ? `<br><span class="pill wait">demande : ${esc((plans[o.planDemande] || {}).nom || o.planDemande)}</span>` : ""}</td>
-            <td><span class="pill ${cls}">${lab}</span><br><span class="muted">jusqu’au ${day(o.accesFin)}${o.etat === "ok" ? " (" + o.joursRestants + " j)" : ""}</span></td>
-            <td class="muted">Événements ${o.evenements}/${lim(L.evenements)}<br>Billets (total) ${nf(o.billets)} · limite ${lim(L.billets)}<br>Membres ${o.membres}</td>
-            <td><div class="acts">
-              <select data-f="plan">${opts}</select><input type="number" data-f="mois" min="1" max="24" value="1" aria-label="Mois" /><span class="muted">mois</span>
-              <button class="sm" data-a="activer">Activer</button></div>
-              <div class="acts" style="margin-top:6px">
-              <input type="number" data-f="jours" min="1" max="90" value="7" aria-label="Jours" /><span class="muted">jours</span>
-              <button class="ghost sm" data-a="prolongerEssai">Prolonger</button>
-              ${o.suspendu ? '<button class="ghost sm" data-a="reactiver">Réactiver</button>' : '<button class="ghost sm" data-a="suspendre">Suspendre</button>'}
-              <button class="ghost sm" data-a="limites">Limites…</button></div></td></tr>`;
+            <td data-l="Organisation">
+              <div class="orgcell">
+                <span class="avatar" aria-hidden="true">${esc(initials(o.nom))}</span>
+                <div class="orgmeta">
+                  <b>${esc(o.nom)}</b>
+                  <span>${esc(o.proprietaire)}</span>
+                  <small>Créée le ${day(o.creeLe)}</small>
+                </div>
+              </div>
+            </td>
+            <td data-l="Plan">
+              <span class="pill"><span class="dot"></span>${esc(planName)}</span>
+              ${o.planDemande ? `<div class="sub"><span class="pill wait"><span class="dot"></span>Demande · ${esc(demName)}</span></div>` : ""}
+            </td>
+            <td data-l="État">
+              <span class="pill ${cls}"><span class="dot"></span>${esc(lab)}</span>
+              <div class="sub">${o.etat === "ok" ? `Jusqu’au ${day(o.accesFin)} · ${o.joursRestants ?? 0} j` : `Fin le ${day(o.accesFin)}`}</div>
+            </td>
+            <td data-l="Utilisation">
+              ${usageBar("Événements", o.evenements, L.evenements)}
+              ${usageBar("Billets", o.billets, L.billets)}
+              <div class="sub">${nf(o.membres)} membre${o.membres > 1 ? "s" : ""} · IA ${lim(L.ia)}${L.ia == null ? "" : "/mois"}</div>
+            </td>
+            <td data-l="Actions">
+              <div class="actionline">
+                <select data-f="plan" aria-label="Plan">${opts}</select>
+                <input type="number" data-f="mois" min="1" max="24" value="1" aria-label="Mois" />
+                <span class="unit muted">mois</span>
+                <button class="sm" data-a="activer">Activer</button>
+              </div>
+              <div class="actionline">
+                <input type="number" data-f="jours" min="1" max="90" value="7" aria-label="Jours" />
+                <span class="unit muted">jours</span>
+                <button class="ghost sm" data-a="prolongerEssai">Prolonger</button>
+                ${o.suspendu ? '<button class="ghost sm" data-a="reactiver">Réactiver</button>' : '<button class="ghost sm" data-a="suspendre">Suspendre</button>'}
+                <button class="ghost sm" data-a="limites">Limites…</button>
+              </div>
+            </td>
+          </tr>`;
         }).join("");
       }
 

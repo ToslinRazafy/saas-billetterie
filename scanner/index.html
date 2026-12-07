@@ -1489,6 +1489,7 @@
         color: var(--wait);
       }
     </style>
+    <link rel="stylesheet" href="../css/auth.css" />
     <script>
       // Applique le thème (choix enregistré ou système) avant le rendu : évite tout flash
       (function () {
@@ -1515,47 +1516,71 @@
     </div>
 
     <!-- ===== Connexion du staff ===== -->
-    <div class="auth" id="auth" hidden>
-      <div class="auth-card card">
-        <div class="brand">Contrôle des billets</div>
-        <form id="login">
-          <p class="intro">
-            Réservé à l'équipe d'entrée. Utilisez l'e-mail et le mot de passe
-            donnés par l'organisateur.
-          </p>
-          <label
-            >E-mail<input
-              type="email"
-              id="email"
-              placeholder="vous@exemple.com"
-              required
-              autocomplete="username"
-              inputmode="email"
-              autocapitalize="off"
-              spellcheck="false"
-          /></label>
-          <label
-            >Mot de passe<span class="pw"
-              ><input
-                type="password"
-                id="pwd"
-                placeholder="••••••"
-                required
-                autocomplete="current-password"
-              /><button
-                type="button"
-                class="pw-eye"
-                data-for="pwd"
-                aria-pressed="false"
-                title="Afficher le mot de passe"
+    <div class="auth auth-split" id="auth" hidden>
+      <div class="auth-shell">
+        <aside class="auth-visual">
+          <div class="auth-brand">
+            <span class="mark">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span>Billetterie QR<small>Contrôle des billets</small></span>
+          </div>
+          <div class="auth-art" data-auth-art></div>
+          <div class="auth-copy">
+            <h2>Chaque entrée, contrôlée en un scan.</h2>
+            <p>Un billet déjà utilisé ou émis pour un autre événement est refusé. Le bilan de session se met à jour à chaque validation.</p>
+            <ul class="auth-points">
+              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>QR codes uniques</li>
+              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>Anti double entrée</li>
+              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>Bilan en direct</li>
+            </ul>
+          </div>
+        </aside>
+        <div class="auth-panel">
+          <div class="auth-card card">
+            <div class="auth-head">
+              <p class="auth-kicker">Équipe d'entrée</p>
+              <h2>Connexion au scanner</h2>
+              <p>Utilisez l'e-mail et le mot de passe fournis par votre organisateur.</p>
+            </div>
+            <form id="login">
+              <label
+                >E-mail<input
+                  type="email"
+                  id="email"
+                  placeholder="vous@exemple.com"
+                  required
+                  autocomplete="username"
+                  inputmode="email"
+                  autocapitalize="off"
+                  spellcheck="false"
+              /></label>
+              <label
+                >Mot de passe<span class="pw"
+                  ><input
+                    type="password"
+                    id="pwd"
+                    placeholder="••••••"
+                    required
+                    autocomplete="current-password"
+                  /><button
+                    type="button"
+                    class="pw-eye"
+                    data-for="pwd"
+                    aria-pressed="false"
+                    title="Afficher le mot de passe"
+                  >
+                    Afficher
+                  </button></span
+                ></label
               >
-                Afficher
-              </button></span
-            ></label
-          >
-          <p id="lerr" role="alert"></p>
-          <button type="submit" id="lbtn">Se connecter</button>
-        </form>
+              <p id="lerr" role="alert"></p>
+              <button type="submit" id="lbtn">Se connecter</button>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1798,6 +1823,7 @@
       <div class="acts" id="aBtns"></div>
     </dialog>
 
+    <script type="module" src="../js/auth-visual.js"></script>
     <script type="module">
       import {
         getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut,

@@ -95,6 +95,8 @@ js/
   logic.js      logique pure : plans, limites, accès, rôles, statistiques
   plans.js      plans et prix (module JS utilisé par la logique)
   seed.js       chargement de `data/seed.json` et écriture dans localStorage
+  auth-visual.js  illustration SVG commune des écrans d'authentification
+css/auth.css        styles communs des écrans d'authentification (visuel + formulaire)
 scripts/serve.js  serveur statique sans dépendance
 scripts/build.js  prépare `_site/` pour le déploiement
 test/             tests Node (npm test)

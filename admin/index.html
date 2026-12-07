@@ -1842,6 +1842,7 @@
       h3.sub { margin: 14px 0 0; font-size: 1rem; }
       @media (max-width: 600px) { .use { grid-template-columns: 1fr; gap: 4px; } }
     </style>
+    <link rel="stylesheet" href="../css/auth.css" />
     <script>
       // Applique le thème (choix enregistré ou système) avant le rendu : évite tout flash
       (function () {
@@ -1868,42 +1869,66 @@
     </div>
 
     <!-- ===== Connexion ===== -->
-    <div class="auth" id="auth" hidden>
-      <div class="auth-card card">
-        <div class="brand">Administration des billets</div>
-        <p class="note">
-          Espace organisateur : préparez les billets et suivez les entrées en
-          direct.
-        </p>
-        <form id="login">
-          <label
-            >E-mail<input
-              type="email"
-              id="email"
-              required
-              autocomplete="username"
-          /></label>
-          <label
-            >Mot de passe<span class="pw"
-              ><input
-                type="password"
-                id="pwd"
-                required
-                autocomplete="current-password" /><button
-                type="button"
-                class="pw-eye"
-                data-for="pwd"
-                aria-pressed="false"
-                title="Afficher le mot de passe"
+    <div class="auth auth-split" id="auth" hidden>
+      <div class="auth-shell">
+        <aside class="auth-visual">
+          <div class="auth-brand">
+            <span class="mark">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span>Billetterie QR<small>Espace organisateur</small></span>
+          </div>
+          <div class="auth-art" data-auth-art></div>
+          <div class="auth-copy">
+            <h2>Vos billets, vos entrées, en direct.</h2>
+            <p>Préparez les événements, générez les QR codes et suivez chaque validation depuis un seul tableau de bord.</p>
+            <ul class="auth-points">
+              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>Événements & billets</li>
+              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>Contrôle en temps réel</li>
+              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>Équipe & rôles</li>
+            </ul>
+          </div>
+        </aside>
+        <div class="auth-panel">
+          <div class="auth-card card">
+            <div class="auth-head">
+              <p class="auth-kicker">Connexion</p>
+              <h2>Heureux de vous revoir</h2>
+              <p>Entrez vos identifiants pour ouvrir votre administration.</p>
+            </div>
+            <form id="login">
+              <label
+                >E-mail<input
+                  type="email"
+                  id="email"
+                  required
+                  autocomplete="username"
+              /></label>
+              <label
+                >Mot de passe<span class="pw"
+                  ><input
+                    type="password"
+                    id="pwd"
+                    required
+                    autocomplete="current-password" /><button
+                    type="button"
+                    class="pw-eye"
+                    data-for="pwd"
+                    aria-pressed="false"
+                    title="Afficher le mot de passe"
+                  >
+                    Afficher</button
+                  ></span
+                ></label
               >
-                Afficher</button
-              ></span
-            ></label
-          >
-          <button type="submit" id="lbtn">Se connecter</button>
-        </form>
-        <p id="err" role="alert"></p>
-        <p class="note" style="margin-top: 12px">Pas encore d'organisation ? <a href="../inscription/">Essai gratuit de 14 jours</a></p>
+              <button type="submit" id="lbtn">Se connecter</button>
+            </form>
+            <p id="err" role="alert"></p>
+            <p class="note" style="margin-top: 12px">Pas encore d'organisation ? <a href="../inscription/">Essai gratuit de 14 jours</a></p>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -3047,6 +3072,7 @@
       <div class="acts" id="aBtns"></div>
     </dialog>
 
+    <script type="module" src="../js/auth-visual.js"></script>
     <script type="module">
       import {
         getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut,

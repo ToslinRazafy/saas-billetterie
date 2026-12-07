@@ -28,9 +28,9 @@
       html { height: 100%; }
       body {
         margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font: 400 1rem/1.5 var(--f-text);
-        padding: max(20px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+        padding: 0;
       }
-      main { max-width: 980px; margin: 0 auto; display: grid; gap: 18px; }
+      main { max-width: none; margin: 0; }
       h1 { font: 700 2.2rem/1.05 var(--f-head); margin: 0; }
       h2 { font: 600 1.35rem/1.1 var(--f-head); margin: 0 0 8px; }
       .lede { color: var(--muted); margin: 6px 0 0; max-width: 62ch; }
@@ -61,37 +61,64 @@
       .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
       @media (max-width: 600px) { .two { grid-template-columns: 1fr; } h1 { font-size: 1.8rem; } }
     </style>
+    <link rel="stylesheet" href="../css/auth.css" />
   </head>
   <body>
-    <main>
-      <header>
-        <h1>Créez votre organisation</h1>
-        <p class="lede">
-          14 jours d’essai gratuit, sans carte bancaire. Vous êtes propriétaire : vous invitez ensuite vos organisateurs et
-          vos agents de contrôle.
-        </p>
-      </header>
+    <main class="auth auth-split">
+      <div class="auth-shell signup">
+        <aside class="auth-visual">
+          <div class="auth-brand">
+            <span class="mark">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span>Billetterie QR<small>14 jours offerts</small></span>
+          </div>
+          <div class="auth-art" data-auth-art></div>
+          <div class="auth-copy">
+            <h2>Lancez votre billetterie aujourd'hui.</h2>
+            <p>Créez vos événements, générez des billets à QR code et contrôlez les entrées dès le premier jour.</p>
+            <ul class="auth-points">
+              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>Sans carte bancaire</li>
+              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>Prêt en 2 minutes</li>
+              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>Annulable à tout moment</li>
+            </ul>
+          </div>
+        </aside>
 
-      <form id="f" class="card" novalidate>
-        <h2>1. Votre plan</h2>
-        <div class="grid" id="plans" role="radiogroup" aria-label="Plan"></div>
-        <p class="note">
-          Dans tous les cas, vous commencez par l’essai gratuit de 14 jours. Si vous choisissez un plan payant, votre demande
-          est enregistrée et le plan est activé dès réception du règlement.
-        </p>
+        <div class="auth-panel">
+          <div class="auth-card">
+            <div class="auth-head">
+              <p class="auth-kicker">Essai gratuit · 14 jours</p>
+              <h2>Créez votre organisation</h2>
+              <p>Vous êtes propriétaire : vous invitez ensuite vos organisateurs et vos agents de contrôle.</p>
+            </div>
 
-        <h2 style="margin-top: 8px">2. Votre compte</h2>
-        <label>Nom de l’organisation<input type="text" id="nom" maxlength="80" required autocomplete="organization" /></label>
-        <div class="two">
-          <label>E-mail<input type="email" id="email" required autocomplete="username" /></label>
-          <label>Mot de passe (6 caractères min.)<input type="password" id="pwd" minlength="6" required autocomplete="new-password" /></label>
+            <form id="f" novalidate>
+              <h2>1. Votre plan</h2>
+              <div class="grid" id="plans" role="radiogroup" aria-label="Plan"></div>
+              <p class="note">
+                Dans tous les cas, vous commencez par l’essai gratuit de 14 jours. Si vous choisissez un plan payant, votre demande
+                est enregistrée et le plan est activé dès réception du règlement.
+              </p>
+
+              <h2 style="margin-top: 8px">2. Votre compte</h2>
+              <label>Nom de l’organisation<input type="text" id="nom" maxlength="80" required autocomplete="organization" /></label>
+              <div class="two">
+                <label>E-mail<input type="email" id="email" required autocomplete="username" /></label>
+                <label>Mot de passe (6 caractères min.)<input type="password" id="pwd" minlength="6" required autocomplete="new-password" /></label>
+              </div>
+              <p class="err" id="err" role="alert"></p>
+              <button type="submit" id="btn">Démarrer mon essai gratuit</button>
+              <p class="note">Déjà un compte ? <a href="../admin/">Se connecter à l’administration</a></p>
+            </form>
+          </div>
         </div>
-        <p class="err" id="err" role="alert"></p>
-        <button type="submit" id="btn">Démarrer mon essai gratuit</button>
-        <p class="note">Déjà un compte ? <a href="../admin/">Se connecter à l’administration</a></p>
-      </form>
+      </div>
     </main>
 
+    <script type="module" src="../js/auth-visual.js"></script>
     <script type="module">
       import {
         getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,

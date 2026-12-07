@@ -9,7 +9,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "_site");
 
 // Routes publiques : /, /inscription/, /admin/, /scanner/, /super/
-const SITE = ["index.html", "manifest.json", "admin", "scanner", "super", "inscription", "js", "data", "icons"];
+const SITE = ["index.html", "manifest.json", "admin", "scanner", "super", "inscription", "js", "data", "icons", "css"];
 
 await fs.rm(OUT, { recursive: true, force: true });
 await fs.mkdir(OUT, { recursive: true });
