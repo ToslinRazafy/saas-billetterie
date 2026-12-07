@@ -12,6 +12,9 @@ const OUT = path.join(ROOT, "_site");
 // /profil/, /faq/, /confidentialite/, /mentions-legales/
 const SITE = [
   "index.html",
+  "404.html",
+  "robots.txt",
+  "sitemap.xml",
   "manifest.json",
   "sw.js",
   "admin",

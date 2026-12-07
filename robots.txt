@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /scanner/
+Disallow: /super/
+Disallow: /profil/
+Disallow: /billet/
+Disallow: /data/
+Disallow: /js/
+Disallow: /src/
+
+Sitemap: https://toslinrazafy.github.io/saas-billetterie/sitemap.xml

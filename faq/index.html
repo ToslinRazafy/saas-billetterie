@@ -10,6 +10,30 @@
       name="description"
       content="Réponses aux questions fréquentes sur Billetterie QR : essai gratuit, création d'événements, billets à QR code, scanner hors-ligne, données locales, équipe et abonnement."
     />
+    <link rel="canonical" href="https://toslinrazafy.github.io/saas-billetterie/faq/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Billetterie QR" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="FAQ — Billetterie QR" />
+    <meta
+      property="og:description"
+      content="Essai gratuit, billets à QR code, scanner hors-ligne, données locales, équipe et abonnement : les réponses aux questions fréquentes."
+    />
+    <meta property="og:url" content="https://toslinrazafy.github.io/saas-billetterie/faq/" />
+    <meta
+      property="og:image"
+      content="https://toslinrazafy.github.io/saas-billetterie/icons/icon-512.png"
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="FAQ — Billetterie QR" />
+    <meta
+      name="twitter:description"
+      content="Essai gratuit, billets à QR code, scanner hors-ligne, données locales : les réponses aux questions fréquentes."
+    />
+    <meta
+      name="twitter:image"
+      content="https://toslinrazafy.github.io/saas-billetterie/icons/icon-512.png"
+    />
     <link rel="icon" href="../icons/icon-192.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,6 +43,78 @@
     />
     <link rel="stylesheet" href="../css/content.css" />
     <link rel="stylesheet" href="../css/footer.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Comment fonctionne l'essai gratuit de 14 jours ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "L'inscription crée une organisation avec 14 jours d'accès complet, sans carte bancaire. À la fin de l'essai, l'organisation passe en lecture seule jusqu'à l'activation d'un plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Faut-il installer une application ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Non. Billetterie QR fonctionne dans le navigateur. Il peut être installé comme application depuis le bouton Installer l'app sur Android ou ordinateur, et via Partager puis Sur l'écran d'accueil sur iPhone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Puis-je utiliser Billetterie QR sans connexion internet ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui après un premier chargement en ligne. Les pages principales, les styles, les scripts et les données de démonstration sont mis en cache par le service worker."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment créer un événement et des billets ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dans l'administration, créez la fiche de l'événement puis définissez les catégories, les prix et les quantités. Chaque billet reçoit un identifiant unique et un QR code."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment fonctionne le scanner ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "L'agent se connecte au scanner sur son téléphone et présente la caméra devant le QR code. Le billet s'affiche avec son statut, puis l'agent confirme la validation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Un billet peut-il être utilisé deux fois ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Non. Dès la première validation, le billet devient Utilisé. Un second scan affiche un refus clair, même si le QR code a été photographié ou partagé."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Où sont stockées mes données ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Toutes les données restent dans le localStorage du navigateur, sous la clé tb_db_v1. Aucune donnée n'est envoyée à un serveur Billetterie QR."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Puis-je sauvegarder mes données ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui. Dans l'administration, Mon profil puis Sauvegarde et restauration permet de télécharger un fichier JSON contenant toutes les données locales et de le restaurer ensuite."
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#contenu">Aller au contenu</a>

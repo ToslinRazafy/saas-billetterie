@@ -10,6 +10,9 @@ const VERSION = "billetterie-qr-v1";
 const SHELL = [
   "./",
   "./index.html",
+  "./404.html",
+  "./robots.txt",
+  "./sitemap.xml",
   "./manifest.json",
   "./admin/",
   "./admin/manifest.json",

@@ -31,6 +31,17 @@ Les pages principales sont ensuite mises en cache par le service worker.
 - **Sauvegarde** : depuis `/admin/` → *Mon profil*, le propriétaire peut télécharger un export JSON complet de la
   base locale (`js/backup.js`), puis le restaurer sur le même navigateur ou un autre appareil. La restauration
   remplace les données existantes et déconnecte les sessions.
+- **Recherche rapide** : dans `/admin/`, la touche `/` place le curseur dans le filtre des billets (hors champs
+  de saisie). Les filtres se combinent avec la pagination et l'export CSV.
+
+## Référencement et pages d'erreur
+
+- `robots.txt` autorise l'indexation des pages publiques et exclut les espaces privés (`/admin/`, `/scanner/`,
+  `/super/`, `/profil/`, `/billet/`).
+- `sitemap.xml` liste l'accueil, l'inscription, la FAQ et les pages légales.
+- `404.html` sert de page de secours GitHub Pages avec des liens directs vers l'accueil, la FAQ et les espaces.
+- Les métadonnées `canonical`, Open Graph, Twitter Card et les données structurées `WebSite` /
+  `SoftwareApplication` / `FAQPage` améliorent les partages et les résultats de recherche.
 
 ## Pages (routes à la racine `/`)
 
@@ -46,6 +57,7 @@ Les pages principales sont ensuite mises en cache par le service worker.
 | `/faq/` | questions fréquentes avec recherche instantanée |
 | `/confidentialite/` | politique de confidentialité (données locales, cookies, droits) |
 | `/mentions-legales/` | mentions légales (éditeur, hébergement, responsabilité) |
+| `/404.html` | page introuvable avec raccourcis vers l'accueil, la FAQ et les espaces |
 
 ## Comptes de démonstration
 
@@ -89,7 +101,7 @@ Chaque organisation est isolée : toutes ses données sont sous `Organisations/{
 ## Architecture
 
 ```
-index.html, manifest.json, sw.js
+index.html, 404.html, manifest.json, sw.js, robots.txt, sitemap.xml
 admin/, inscription/, scanner/, super/, billet/, profil/   les pages (HTML + JS)
 faq/, confidentialite/, mentions-legales/                  pages de contenu
 css/

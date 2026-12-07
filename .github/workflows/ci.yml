@@ -32,7 +32,7 @@ jobs:
             echo "Erreur : le dossier public/ ne doit plus exister."
             exit 1
           fi
-          for f in index.html manifest.json sw.js admin/index.html admin/manifest.json inscription/index.html scanner/index.html scanner/manifest.json super/index.html billet/index.html profil/index.html faq/index.html confidentialite/index.html mentions-legales/index.html css/footer.css css/content.css js/pwa.js js/backup.js data/seed.json data/plans.json js/backend.js src/assets/images/auth_organizer_venue_1796637453533.jpg src/assets/images/auth_scanner_gate_1796637452684.jpg src/assets/images/auth_signup_stage_1796637453606.jpg src/assets/images/auth_platform_ops_1796637453454.jpg; do
+          for f in index.html 404.html robots.txt sitemap.xml manifest.json sw.js admin/index.html admin/manifest.json inscription/index.html scanner/index.html scanner/manifest.json super/index.html billet/index.html profil/index.html faq/index.html confidentialite/index.html mentions-legales/index.html css/footer.css css/content.css js/pwa.js js/backup.js data/seed.json data/plans.json js/backend.js src/assets/images/auth_organizer_venue_1796637453533.jpg src/assets/images/auth_scanner_gate_1796637452684.jpg src/assets/images/auth_signup_stage_1796637453606.jpg src/assets/images/auth_platform_ops_1796637453454.jpg; do
             if [ ! -f "$f" ]; then
               echo "Fichier manquant à la racine : $f"
               exit 1
@@ -61,7 +61,7 @@ jobs:
       - name: Préparer le site statique (_)
         run: |
           mkdir -p _site
-          cp index.html manifest.json sw.js _site/
+          cp index.html 404.html robots.txt sitemap.xml manifest.json sw.js _site/
           cp -r admin inscription scanner super billet profil faq confidentialite mentions-legales css data icons js src _site/
           touch _site/.nojekyll
 
