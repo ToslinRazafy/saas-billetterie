@@ -1,0 +1,12 @@
+{
+  "name": "saas-billetterie",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SaaS de billetterie à QR code : 100 % navigateur (localStorage + JavaScript), données de démonstration.",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "graine": 20261207,
+  "comptesDemo": {
+    "admin": [
+      { "email": "demo@billetterie.mg", "motDePasse": "demo123", "libelle": "Propriétaire (plan Business)" },
+      { "email": "orga@billetterie.mg", "motDePasse": "demo123", "libelle": "Organisateur" },
+      { "email": "festival@billetterie.mg", "motDePasse": "demo123", "libelle": "Propriétaire (plan Starter, demande Pro)" },
+      { "email": "jazz@billetterie.mg", "motDePasse": "demo123", "libelle": "Propriétaire (essai, 3 jours restants)" },
+      { "email": "soa@billetterie.mg", "motDePasse": "demo123", "libelle": "Propriétaire (essai expiré : lecture seule)" },
+      { "email": "tulear@billetterie.mg", "motDePasse": "demo123", "libelle": "Propriétaire (organisation suspendue)" }
+    ],
+    "scanner": [
+      { "email": "agent@billetterie.mg", "motDePasse": "demo123", "libelle": "Agent de contrôle" },
+      { "email": "demo@billetterie.mg", "motDePasse": "demo123", "libelle": "Propriétaire" }
+    ],
+    "super": [
+      { "email": "super@billetterie.mg", "motDePasse": "super123", "libelle": "Super-admin plateforme" }
+    ]
+  },
+  "superadmins": [
+    { "email": "super@billetterie.mg", "motDePasse": "super123", "creeIlYA": 100 }
+  ],
+  "organisations": [
+    {
+      "nom": "Mada Events",
+      "plan": "business",
+      "accesJoursRestants": 340,
+      "creeIlYA": 60,
+      "proprietaire": { "email": "demo@billetterie.mg", "motDePasse": "demo123" },
+      "demande": null,
+      "suspendu": false,
+      "equipe": [
+        { "email": "orga@billetterie.mg", "motDePasse": "demo123", "role": "organisateur" },
+        { "email": "agent@billetterie.mg", "motDePasse": "demo123", "role": "agent" },
+        { "email": "agent2@billetterie.mg", "motDePasse": "demo123", "role": "agent" }
+      ],
+      "evenements": [
+        {
+          "cle": "concert-noel",
+          "nom": "Concert de Noël",
+          "dansJours": 17,
+          "lieu": "Palais des sports de Mahamasina",
+          "capacite": 800,
+          "actif": true,
+          "creeIlYA": 10,
+          "description": "La grande soirée de fin d'année avec les meilleurs artistes de la scène malgache.",
+          "categories": [
+            { "type": "Standard", "prix": 15000, "quota": 650 },
+            { "type": "VIP", "prix": 50000, "quota": 150 }
+          ],
+          "billets": [
+            {
+              "categorie": "Standard",
+              "prix": 15000,
+              "quantite": 90,
+              "utilises": 36,
+              "telecharges": 90,
+              "annules": 3,
+              "creeIlYA": 6,
+              "utiliseIlYA": 0,
+              "validesPar": "agent@billetterie.mg",
+              "telechargeIlYA": 5,
+              "lotTelechargement": "lot-standard"
+            },
+            {
+              "categorie": "VIP",
+              "prix": 50000,
+              "quantite": 25,
+              "utilises": 12,
+              "telecharges": 25,
+              "annules": 1,
+              "creeIlYA": 6,
+              "utiliseIlYA": 0,
+              "validesPar": "agent@billetterie.mg",
+              "telechargeIlYA": 5,
+              "lotTelechargement": "lot-vip"
+            }
+          ],
+          "modeles": [
+            {
+              "type": "Standard",
+              "prix": 15000,
+              "couleur1": "#3a22a3",
+              "couleur2": "#5b3bd8",
+              "titre": "Concert de Noël",
+              "lieu": "Palais des sports de Mahamasina",
+              "mention": "Billet d'entrée · 1 personne",
+              "modifieIlYA": 6
+            },
+            {
+              "type": "VIP",
+              "prix": 50000,
+              "couleur1": "#1b1340",
+              "couleur2": "#8a5a00",
+              "titre": "Concert de Noël",
+              "lieu": "Palais des sports de Mahamasina",
+              "mention": "Billet d'entrée · 1 personne",
+              "modifieIlYA": 6
+            }
+          ]
+        },
+        {
+          "cle": "gala-emit",
+          "nom": "Gala de l'EMIT",
+          "dansJours": 45,
+          "lieu": "Hôtel Carlton, Antananarivo",
+          "capacite": 200,
+          "actif": false,
+          "creeIlYA": 10,
+          "description": "Dîner de gala annuel de l'école.",
+          "categories": [
+            { "type": "Standard", "prix": 20000, "quota": 150 },
+            { "type": "Prestige", "prix": 80000, "quota": 50 }
+          ],
+          "billets": [
+            { "categorie": "Standard", "prix": 20000, "quantite": 30, "creeIlYA": 6 },
+            { "categorie": "Prestige", "prix": 80000, "quantite": 10, "creeIlYA": 6 }
+          ]
+        },
+        {
+          "cle": "tournoi-inter-lycees",
+          "nom": "Tournoi inter-lycées",
+          "dansJours": -20,
+          "lieu": "Stade Barea, Mahamasina",
+          "capacite": 500,
+          "actif": false,
+          "creeIlYA": 30,
+          "description": "Finale du tournoi de football.",
+          "categories": [
+            { "type": "Entrée", "prix": 2000, "quota": null }
+          ],
+          "billets": [
+            {
+              "categorie": "Entrée",
+              "prix": 2000,
+              "quantite": 60,
+              "utilises": 52,
+              "telecharges": 60,
+              "creeIlYA": 30,
+              "utiliseIlYA": 20,
+              "validesPar": "demo@billetterie.mg",
+              "telechargeIlYA": 5,
+              "lotTelechargement": ""
+            }
+          ]
+        }
+      ],
+      "telechargements": [
+        {
+          "cle": "lot-standard",
+          "evenementCle": "concert-noel",
+          "type": "Standard",
+          "prix": 15000,
+          "nbBillets": 90,
+          "nomFichier": "billets-standard-15000.pdf",
+          "par": "demo@billetterie.mg",
+          "ilYA": 5,
+          "format": "A4",
+          "parPage": 6
+        },
+        {
+          "cle": "lot-vip",
+          "evenementCle": "concert-noel",
+          "type": "VIP",
+          "prix": 50000,
+          "nbBillets": 25,
+          "nomFichier": "billets-vip-50000.pdf",
+          "par": "demo@billetterie.mg",
+          "ilYA": 5,
+          "format": "A4",
+          "parPage": 6
+        }
+      ],
+      "usage": { "billets": 215, "ia": 3 }
+    },
+    {
+      "nom": "Association Mada Festival",
+      "plan": "starter",
+      "accesJoursRestants": 21,
+      "creeIlYA": 90,
+      "proprietaire": { "email": "festival@billetterie.mg", "motDePasse": "demo123" },
+      "demande": "pro",
+      "suspendu": false,
+      "equipe": [
+        { "email": "agent.festival@billetterie.mg", "motDePasse": "demo123", "role": "agent" }
+      ],
+      "evenements": [
+        {
+          "cle": "mada-beach-party",
+          "nom": "Mada Beach Party",
+          "dansJours": 30,
+          "lieu": "Plage d'Ifaty, Toliara",
+          "capacite": 1500,
+          "actif": true,
+          "creeIlYA": 12,
+          "description": "Plage, musique et coucher de soleil.",
+          "categories": [
+            { "type": "Entrée", "prix": 10000, "quota": null }
+          ],
+          "billets": [
+            {
+              "categorie": "Entrée",
+              "prix": 10000,
+              "quantite": 120,
+              "creeIlYA": 12,
+              "telechargeIlYA": 5
+            }
+          ]
+        }
+      ],
+      "usage": { "billets": 120, "ia": 0 }
+    },
+    {
+      "nom": "Club Tana Jazz",
+      "plan": "essai",
+      "accesJoursRestants": 3,
+      "creeIlYA": 11,
+      "proprietaire": { "email": "jazz@billetterie.mg", "motDePasse": "demo123" },
+      "demande": "starter",
+      "suspendu": false,
+      "evenements": [
+        {
+          "cle": "soiree-jazz",
+          "nom": "Soirée Jazz du vendredi",
+          "dansJours": 5,
+          "lieu": "Café de la Gare",
+          "capacite": 80,
+          "actif": true,
+          "creeIlYA": 8,
+          "description": "Concert intimiste avec les musiciens du club.",
+          "categories": [
+            { "type": "Standard", "prix": 12000, "quota": null }
+          ],
+          "billets": [
+            {
+              "categorie": "Standard",
+              "prix": 12000,
+              "quantite": 45,
+              "utilises": 10,
+              "creeIlYA": 8,
+              "utiliseIlYA": 0,
+              "validesPar": "jazz@billetterie.mg",
+              "telechargeIlYA": 5
+            }
+          ]
+        }
+      ],
+      "usage": { "billets": 45, "ia": 1 }
+    },
+    {
+      "nom": "Collectif Soa",
+      "plan": "essai",
+      "accesJoursRestants": -5,
+      "creeIlYA": 19,
+      "proprietaire": { "email": "soa@billetterie.mg", "motDePasse": "demo123" },
+      "demande": null,
+      "suspendu": false,
+      "evenements": [
+        {
+          "cle": "expo-photo",
+          "nom": "Expo photo",
+          "dansJours": -2,
+          "lieu": "Alliance Française",
+          "capacite": 150,
+          "actif": true,
+          "creeIlYA": 12,
+          "description": "Exposition des photographes du collectif.",
+          "categories": [
+            { "type": "Entrée", "prix": 5000, "quota": null }
+          ],
+          "billets": [
+            {
+              "categorie": "Entrée",
+              "prix": 5000,
+              "quantite": 30,
+              "utilises": 25,
+              "creeIlYA": 12,
+              "utiliseIlYA": 2,
+              "validesPar": "soa@billetterie.mg",
+              "telechargeIlYA": 5
+            }
+          ]
+        }
+      ],
+      "usage": { "billets": 30, "ia": 0 }
+    },
+    {
+      "nom": "Les Fêtards de Tuléar",
+      "plan": "pro",
+      "accesJoursRestants": 120,
+      "creeIlYA": 150,
+      "proprietaire": { "email": "tulear@billetterie.mg", "motDePasse": "demo123" },
+      "demande": null,
+      "suspendu": true,
+      "evenements": [],
+      "usage": { "billets": 0, "ia": 0 }
+    }
+  ]
+}
