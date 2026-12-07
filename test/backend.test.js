@@ -14,7 +14,7 @@ globalThis.addEventListener = () => {};
 // Object.keys(localStorage) doit lister les clés comme dans un navigateur
 globalThis.localStorage = new Proxy(globalThis.localStorage, { ownKeys: () => [...store.keys()], getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }) });
 
-const B = await import("../public/js/backend.js");
+const B = await import("../js/backend.js");
 await B.ready;
 const { getAuth, signInWithEmailAndPassword, signOut, createUserWithEmailAndPassword, callable, getDb, collection, doc, query, where, orderBy, getDoc, getDocs, setDoc, updateDoc, deleteDoc, writeBatch, runTransaction, onSnapshot } = B;
 const auth = getAuth("admin");

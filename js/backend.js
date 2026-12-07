@@ -2,7 +2,7 @@
  * Point d'entrée unique du backend local : base, authentification, API, données de démo.
  * Les pages font simplement :  import { ... } from "../js/backend.js";
  *
- * Les mock data sont dans `public/data/seed.json` et sont chargées au premier
+ * Les mock data sont dans `data/seed.json` et sont chargées au premier
  * chargement. Les pages doivent attendre `ready` avant d'afficher les comptes
  * de démonstration ou de lire la base :
  *

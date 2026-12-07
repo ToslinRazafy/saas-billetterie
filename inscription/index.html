@@ -148,7 +148,7 @@
             await signInWithEmailAndPassword(auth, email, pwd);
           }
           const r = await registerFn({ nom, planSouhaite: plan });
-          location.href = "/admin/";
+          location.href = "../admin/";
         } catch (err) {
           $("err").textContent = MSG[err.code] || err.message || "Création impossible. Réessayez.";
           $("btn").disabled = false;

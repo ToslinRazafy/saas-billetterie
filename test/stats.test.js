@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { sanitizeDraft, computeStats, sanitizeInsights } from "../public/js/logic.js";
+import { sanitizeDraft, computeStats, sanitizeInsights } from "../js/logic.js";
 
 test("sanitizeDraft : valide, borne et dédoublonne", () => {
   const d = sanitizeDraft({

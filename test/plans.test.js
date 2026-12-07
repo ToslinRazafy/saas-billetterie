@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import * as T from "../public/js/logic.js";
+import * as T from "../js/logic.js";
 
 const NOW = Date.UTC(2026, 11, 1, 10, 0, 0);
 const DAY = 86400e3;

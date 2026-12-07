@@ -1,7 +1,7 @@
 /** Logique métier pure (plans, limites, accès, rôles, statistiques). Aucune dépendance. */
 /**
  * Logique SaaS pure : plans, limites, état d'accès, rôles.
- * Testable hors ligne. `public/data/plans.json` est la copie JSON de référence
+ * Testable hors ligne. `data/plans.json` est la copie JSON de référence
  * (validée par les tests : elle doit rester identique à plans.js).
  */
 import { PLANS } from "./plans.js";

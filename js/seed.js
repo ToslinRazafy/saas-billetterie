@@ -1,7 +1,7 @@
 /**
  * Données de démonstration.
  *
- * Les mock data sont dans `public/data/seed.json` : organisations, équipes,
+ * Les mock data sont dans `data/seed.json` : organisations, équipes,
  * événements, catégories, lots de billets, modèles PDF, téléchargements et
  * quotas. Les dates du JSON sont *relatives* (jours avant / après aujourd'hui)
  * pour que la démo reste toujours vivante.

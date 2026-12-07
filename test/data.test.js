@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { PLANS } from "../public/js/plans.js";
+import { PLANS } from "../js/plans.js";
 
 const readJson = async (name) =>
-  JSON.parse(await readFile(new URL(`../public/data/${name}`, import.meta.url), "utf8"));
+  JSON.parse(await readFile(new URL(`../data/${name}`, import.meta.url), "utf8"));
 
 test("plans.json est identique à plans.js (source de vérité partagée)", async () => {
   assert.deepEqual(await readJson("plans.json"), PLANS);
