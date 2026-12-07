@@ -8,8 +8,27 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "_site");
 
-// Routes publiques : /, /inscription/, /admin/, /scanner/, /super/
-const SITE = ["index.html", "manifest.json", "admin", "scanner", "super", "inscription", "js", "data", "icons", "css"];
+// Routes publiques : /, /inscription/, /admin/, /scanner/, /super/, /billet/,
+// /profil/, /faq/, /confidentialite/, /mentions-legales/
+const SITE = [
+  "index.html",
+  "manifest.json",
+  "sw.js",
+  "admin",
+  "scanner",
+  "super",
+  "inscription",
+  "billet",
+  "profil",
+  "faq",
+  "confidentialite",
+  "mentions-legales",
+  "js",
+  "data",
+  "icons",
+  "css",
+  "src",
+];
 
 await fs.rm(OUT, { recursive: true, force: true });
 await fs.mkdir(OUT, { recursive: true });

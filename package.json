@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "node scripts/serve.js",
     "build": "node --check scripts/serve.js && node --test test/*.test.js",
-    "lint": "node --check scripts/serve.js js/api.js js/backend.js js/localdb.js js/logic.js js/plans.js js/seed.js",
+    "lint": "node --check scripts/serve.js sw.js js/api.js js/backend.js js/localdb.js js/logic.js js/plans.js js/seed.js js/pwa.js js/backup.js",
     "start": "node scripts/serve.js",
     "test": "node --test test/*.test.js"
   },

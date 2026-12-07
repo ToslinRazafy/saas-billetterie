@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#f6f8fb" />
+    <title>FAQ — Billetterie QR</title>
+    <meta
+      name="description"
+      content="Réponses aux questions fréquentes sur Billetterie QR : essai gratuit, création d'événements, billets à QR code, scanner hors-ligne, données locales, équipe et abonnement."
+    />
+    <link rel="icon" href="../icons/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hind:wght@400;500;600;700&family=Fragment+Mono&display=swap"
+    />
+    <link rel="stylesheet" href="../css/content.css" />
+    <link rel="stylesheet" href="../css/footer.css" />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+
+    <header class="site-hd">
+      <div class="wrap top">
+        <a class="brand" href="../" aria-label="Billetterie QR, accueil">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              fill="#1d4ed8"
+              d="M6 8h28a2 2 0 0 1 2 2v6a4 4 0 0 0 0 8v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6a4 4 0 0 0 0-8v-6a2 2 0 0 1 2-2z"
+            />
+            <path stroke="#fff" stroke-width="2" stroke-dasharray="2.5 3" d="M26 11v18" />
+            <rect x="10" y="14" width="4" height="4" fill="#fff" />
+            <rect x="16" y="14" width="4" height="4" fill="#fff" />
+            <rect x="10" y="20" width="4" height="4" fill="#fff" />
+            <rect x="17" y="21" width="3" height="3" fill="#f59e0b" />
+          </svg>
+          Billetterie QR
+        </a>
+        <nav aria-label="Navigation principale">
+          <a href="../#evenement">Événements</a>
+          <a href="../#entree">Contrôle</a>
+          <a href="../billet/">E-billet</a>
+          <a href="../#tarifs">Tarifs</a>
+          <a href="./" aria-current="page">FAQ</a>
+          <a href="../admin/">Connexion</a>
+        </nav>
+        <a class="btn" href="../inscription/">Essai gratuit 14 jours</a>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <div class="page-hero">
+        <div class="wrap">
+          <p class="kicker">Aide &amp; réponses</p>
+          <h1>Questions fréquentes</h1>
+          <p class="lede">
+            Tout ce qu'il faut savoir pour créer un événement, générer les billets, contrôler les entrées et
+            garder la main sur vos données.
+          </p>
+          <div class="meta">
+            <span class="badge brand">Mise à jour : 7 décembre 2026</span>
+            <span class="badge ok">Réponses en français</span>
+            <span class="badge">Support : contact@billetterie.mg</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-main">
+        <div class="wrap">
+          <div class="faq-toolbar">
+            <label class="faq-search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <input
+                type="search"
+                id="faqSearch"
+                placeholder="Rechercher une question…"
+                aria-label="Rechercher dans la FAQ"
+              />
+            </label>
+            <span class="faq-count" id="faqCount" role="status">17 questions</span>
+          </div>
+
+          <section class="faq-group" aria-labelledby="faq-demarrage">
+            <h2 id="faq-demarrage">Démarrage</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Comment fonctionne l'essai gratuit de 14 jours ?</summary>
+                <div class="answer">
+                  <p>
+                    L'inscription crée une organisation avec <strong>14 jours d'accès complet</strong>, sans carte
+                    bancaire. Vous pouvez choisir un plan payant dès l'inscription : la demande est enregistrée et le
+                    plan est activé par le super-admin dès réception du règlement.
+                  </p>
+                  <p>
+                    À la fin de l'essai, l'organisation passe en lecture seule : les données restent visibles, mais
+                    les créations et validations sont bloquées jusqu'à l'activation d'un plan.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Faut-il installer une application ?</summary>
+                <div class="answer">
+                  <p>
+                    Non. Billetterie QR fonctionne directement dans le navigateur. Sur Android ou ordinateur, vous
+                    pouvez l'installer comme une application (bouton <strong>Installer l'app</strong>) pour l'ouvrir
+                    en plein écran. Sur iPhone, utilisez <strong>Partager → Sur l'écran d'accueil</strong>.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Puis-je utiliser Billetterie QR sans connexion internet ?</summary>
+                <div class="answer">
+                  <p>
+                    Oui après un premier chargement en ligne. Les pages principales, les styles, les scripts et les
+                    données de démonstration sont mis en cache par le service worker. Le scanner et l'administration
+                    continuent de fonctionner avec les données locales du navigateur.
+                  </p>
+                  <p>
+                    Prévoyez tout de même une connexion pour le premier chargement et pour installer l'application.
+                    Évitez de vider les données du navigateur avant un événement : exportez une sauvegarde.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section class="faq-group" aria-labelledby="faq-billets">
+            <h2 id="faq-billets">Événements et billets</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Comment créer un événement et des billets ?</summary>
+                <div class="answer">
+                  <p>
+                    Dans l'administration, ouvrez <strong>Événements</strong> pour créer la fiche (nom, date, lieu,
+                    capacité), puis <strong>Créer des billets</strong> pour définir les catégories, les prix et les
+                    quantités. Chaque billet reçoit un identifiant unique et un QR code.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Comment personnaliser l'apparence des billets ?</summary>
+                <div class="answer">
+                  <p>
+                    L'onglet <strong>Modèles de billet</strong> permet d'importer l'image de votre billet et de placer
+                    le QR code, le type, le prix et le numéro. Le rendu est utilisé pour les PDF et peut être adapté à
+                    vos formats d'impression.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Puis-je générer les billets en PDF et les imprimer ?</summary>
+                <div class="answer">
+                  <p>
+                    Oui. L'onglet <strong>PDF des billets</strong> génère des planches prêtes à imprimer, avec le QR
+                    code de chaque billet. Vous pouvez télécharger un lot complet ou uniquement les billets d'une
+                    catégorie.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Comment dupliquer un événement ?</summary>
+                <div class="answer">
+                  <p>
+                    Depuis la liste des événements, utilisez l'action <strong>Dupliquer</strong>. La copie reprend la
+                    fiche, les catégories et les prix, sans recopier les billets déjà émis. Vous pouvez ensuite ajuster
+                    la date et les quantités.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section class="faq-group" aria-labelledby="faq-controle">
+            <h2 id="faq-controle">Contrôle des entrées</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Comment fonctionne le scanner ?</summary>
+                <div class="answer">
+                  <p>
+                    L'agent ouvre <strong>/scanner/</strong> sur son téléphone, se connecte avec son compte, puis
+                    présente la caméra devant le QR code. Le billet s'affiche avec son type, son prix et son statut.
+                    L'agent confirme la validation ; le billet passe immédiatement à l'état « Utilisé ».
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Un billet peut-il être utilisé deux fois ?</summary>
+                <div class="answer">
+                  <p>
+                    Non. La validation est transactionnelle : dès le premier passage, le billet devient
+                    <strong>Utilisé</strong>. Un second scan affiche un refus clair, même si le QR code a été
+                    photographié ou partagé. Un billet d'un autre événement est également refusé.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Que faire si la caméra ne fonctionne pas ?</summary>
+                <div class="answer">
+                  <p>
+                    Le scanner propose une saisie manuelle du numéro de billet. Vous pouvez aussi utiliser le bouton
+                    <strong>Tester un billet démo</strong> pour vérifier le bon fonctionnement de l'interface. Sur
+                    téléphone, autorisez l'accès à la caméra et utilisez HTTPS.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Puis-je contrôler les entrées hors-ligne ?</summary>
+                <div class="answer">
+                  <p>
+                    Oui après le premier chargement de la page. Les billets et les validations sont enregistrés dans
+                    le stockage local du navigateur. Les autres onglets ouverts sur le même appareil voient les
+                    changements en direct. Pour plusieurs appareils, il faut une vraie base distante : ce n'est pas
+                    le cas de cette démonstration.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section class="faq-group" aria-labelledby="faq-donnees">
+            <h2 id="faq-donnees">Comptes, données et équipe</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Où sont stockées mes données ?</summary>
+                <div class="answer">
+                  <p>
+                    Toutes les données restent dans le <strong>localStorage</strong> du navigateur, sous la clé
+                    <code>tb_db_v1</code>. Aucune donnée n'est envoyée à un serveur Billetterie QR. Les données ne
+                    sont donc pas partagées entre appareils et disparaissent si vous videz le stockage du navigateur.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Comment inviter un agent de contrôle ?</summary>
+                <div class="answer">
+                  <p>
+                    Le propriétaire ou un organisateur ouvre <strong>Équipe</strong>, saisit l'e-mail de l'agent et
+                    choisit le rôle <strong>Agent de contrôle</strong>. L'agent peut ensuite se connecter uniquement
+                    au scanner avec ses identifiants.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Puis-je sauvegarder mes données ?</summary>
+                <div class="answer">
+                  <p>
+                    Oui. Dans l'administration, ouvrez <strong>Mon profil → Sauvegarde &amp; restauration</strong> pour
+                    télécharger un fichier JSON contenant toutes les données locales. Ce fichier permet de restaurer
+                    la démonstration sur le même navigateur ou de la transférer.
+                  </p>
+                  <p>
+                    La restauration remplace les données existantes et déconnecte les sessions en cours.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Comment réinitialiser la démonstration ?</summary>
+                <div class="answer">
+                  <p>
+                    Utilisez le lien <strong>Réinitialiser la démo</strong> dans le pied de page de l'accueil, ou le
+                    bouton équivalent dans la boîte des comptes de démonstration. Toutes les modifications locales sont
+                    effacées et les données JSON d'origine sont rechargées.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section class="faq-group" aria-labelledby="faq-abonnement">
+            <h2 id="faq-abonnement">Abonnement et support</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Comment changer de plan ?</summary>
+                <div class="answer">
+                  <p>
+                    Le propriétaire ouvre l'onglet <strong>Abonnement</strong>, choisit un plan et envoie la demande.
+                    Le super-admin active ensuite le plan pour la durée choisie depuis la console plateforme. Le temps
+                    restant de l'abonnement en cours n'est pas perdu.
+                  </p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Comment annuler ou obtenir de l'aide ?</summary>
+                <div class="answer">
+                  <p>
+                    Cette démonstration ne prélève aucun paiement : il n'y a donc rien à annuler. Pour une question,
+                    un bug ou une demande d'activation, écrivez à
+                    <a href="mailto:contact@billetterie.mg">contact@billetterie.mg</a>.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <div class="callout brand faq-cta">
+            <div>
+              <strong>Vous ne trouvez pas votre réponse ?</strong>
+              <p>Décrivez votre besoin : nous revenons vers vous avec une réponse claire.</p>
+            </div>
+            <a class="btn" href="mailto:contact@billetterie.mg">Nous contacter</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-ft" aria-labelledby="ft-title">
+      <div class="wrap">
+        <div class="ft-grid">
+          <div class="ft-brand">
+            <a class="brand" href="../" aria-label="Billetterie QR, accueil">
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <path
+                  fill="#1d4ed8"
+                  d="M6 8h28a2 2 0 0 1 2 2v6a4 4 0 0 0 0 8v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6a4 4 0 0 0 0-8v-6a2 2 0 0 1 2-2z"
+                />
+                <path stroke="#fff" stroke-width="2" stroke-dasharray="2.5 3" d="M26 11v18" />
+                <rect x="10" y="14" width="4" height="4" fill="#fff" />
+                <rect x="16" y="14" width="4" height="4" fill="#fff" />
+                <rect x="10" y="20" width="4" height="4" fill="#fff" />
+                <rect x="17" y="21" width="3" height="3" fill="#f59e0b" />
+              </svg>
+              Billetterie QR
+            </a>
+            <h2 id="ft-title" class="sr-only">Pied de page</h2>
+            <p>La billetterie à QR code qui se contrôle sur le terrain, même quand le réseau vacille.</p>
+            <span class="ft-badge">Démo 100 % navigateur</span>
+            <p class="ft-contact">
+              <a href="mailto:contact@billetterie.mg">contact@billetterie.mg</a>
+              <span>Antananarivo, Madagascar</span>
+            </p>
+          </div>
+
+          <nav class="ft-col" aria-labelledby="ft-produit">
+            <h2 id="ft-produit">Produit</h2>
+            <ul>
+              <li><a href="../">Accueil</a></li>
+              <li><a href="../#evenement">Événements</a></li>
+              <li><a href="../billet/">E-billet</a></li>
+              <li><a href="../#tarifs">Tarifs</a></li>
+              <li><a href="../admin/">Administration</a></li>
+            </ul>
+          </nav>
+
+          <nav class="ft-col" aria-labelledby="ft-ressources">
+            <h2 id="ft-ressources">Ressources</h2>
+            <ul>
+              <li><a href="./">FAQ &amp; aide</a></li>
+              <li><a href="../scanner/">Scanner</a></li>
+              <li><a href="../profil/">Mon profil</a></li>
+              <li><a href="../super/">Console plateforme</a></li>
+            </ul>
+          </nav>
+
+          <nav class="ft-col" aria-labelledby="ft-legal">
+            <h2 id="ft-legal">Légal</h2>
+            <ul>
+              <li><a href="../confidentialite/">Politique de confidentialité</a></li>
+              <li><a href="../mentions-legales/">Mentions légales</a></li>
+              <li><a href="mailto:contact@billetterie.mg">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="ft-bottom">
+          <p>© 2026 Billetterie QR · Projet de démonstration, Antananarivo, Madagascar.</p>
+          <nav aria-label="Liens de pied de page">
+            <a href="./">FAQ</a>
+            <a href="../confidentialite/">Confidentialité</a>
+            <a href="../mentions-legales/">Mentions légales</a>
+            <a href="#contenu">Haut de page ↑</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        const input = document.getElementById("faqSearch");
+        const count = document.getElementById("faqCount");
+        const items = [...document.querySelectorAll("details.faq-item")];
+        const groups = [...document.querySelectorAll(".faq-group")];
+        const total = items.length;
+
+        const update = () => {
+          const q = input.value.trim().toLowerCase();
+          let visible = 0;
+          items.forEach((item) => {
+            const match = !q || item.textContent.toLowerCase().includes(q);
+            item.hidden = !match;
+            if (match) visible++;
+          });
+          groups.forEach((group) => {
+            group.hidden = ![...group.querySelectorAll("details.faq-item")].some((item) => !item.hidden);
+          });
+          count.textContent = q
+            ? `${visible} résultat${visible > 1 ? "s" : ""} sur ${total}`
+            : `${total} questions`;
+        };
+
+        input.addEventListener("input", update);
+        update();
+      })();
+    </script>
+    <script type="module" src="../js/pwa.js"></script>
+  </body>
+</html>

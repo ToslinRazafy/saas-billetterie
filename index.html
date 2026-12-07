@@ -1000,28 +1000,6 @@
         }
       }
 
-      footer {
-        padding: 0 0 48px;
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
-      footer .wrap {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 12px 24px;
-        border-top: 1.5px solid var(--line);
-        padding-top: 24px;
-      }
-      footer nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px;
-      }
-      footer nav a:hover {
-        color: var(--ink);
-      }
-
       /* ---------- Tarifs ---------- */
       .plans-grid {
         margin-top: 40px;
@@ -1142,37 +1120,6 @@
         color: var(--muted);
         font-variant-numeric: tabular-nums;
       }
-      .reset {
-        background: none;
-        border: 0;
-        padding: 0;
-        font: inherit;
-        color: inherit;
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        cursor: pointer;
-      }
-      .reset-confirm {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 0.9rem;
-      }
-      .reset-confirm button {
-        font: 600 0.85rem var(--f-text);
-        padding: 4px 10px;
-        border-radius: 8px;
-        border: 1px solid var(--line);
-        cursor: pointer;
-        background: #fff;
-        color: var(--ink);
-      }
-      .reset-confirm button.danger {
-        border-color: var(--ko);
-        background: var(--ko-bg);
-        color: var(--ko);
-      }
-
       @media (prefers-reduced-motion: reduce) {
         html {
           scroll-behavior: auto;
@@ -1189,6 +1136,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="css/footer.css" />
   </head>
   <body>
     <a class="skip" href="#contenu">Aller au contenu</a>
@@ -1214,6 +1162,7 @@
           <a href="#entree">Contrôle</a>
           <a href="billet/">E-billet</a>
           <a href="#tarifs">Tarifs</a>
+          <a href="faq/">FAQ</a>
           <a href="admin/">Connexion</a>
         </nav>
         <a class="btn" href="inscription/">Essai gratuit 14 jours</a>
@@ -1495,22 +1444,81 @@
       </div>
     </main>
 
-    <footer>
+    <footer class="site-ft" aria-labelledby="ft-title">
       <div class="wrap">
-        <span>Billetterie QR</span>
-        <nav aria-label="Accès">
-          <a href="admin/">Administration</a>
-          <a href="scanner/">Scanner</a>
-          <a href="billet/">E-billet</a>
-          <a href="profil/">Mon profil</a>
-          <a href="super/">Console plateforme</a>
-          <button class="reset" id="resetDemo" type="button">Réinitialiser la démo</button>
-          <span class="reset-confirm" id="resetConfirm" hidden>
-            <button type="button" class="danger" id="resetYes">Confirmer</button>
-            <button type="button" id="resetNo">Annuler</button>
-            <span id="resetErr" style="color:var(--ko)"></span>
-          </span>
-        </nav>
+        <div class="ft-grid">
+          <div class="ft-brand">
+            <a class="brand" href="./" aria-label="Billetterie QR, accueil">
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <path
+                  fill="#1d4ed8"
+                  d="M6 8h28a2 2 0 0 1 2 2v6a4 4 0 0 0 0 8v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6a4 4 0 0 0 0-8v-6a2 2 0 0 1 2-2z"
+                />
+                <path stroke="#fff" stroke-width="2" stroke-dasharray="2.5 3" d="M26 11v18" />
+                <rect x="10" y="14" width="4" height="4" fill="#fff" />
+                <rect x="16" y="14" width="4" height="4" fill="#fff" />
+                <rect x="10" y="20" width="4" height="4" fill="#fff" />
+                <rect x="17" y="21" width="3" height="3" fill="#f59e0b" />
+              </svg>
+              Billetterie QR
+            </a>
+            <h2 id="ft-title" class="sr-only">Pied de page</h2>
+            <p>La billetterie à QR code qui se contrôle sur le terrain, même quand le réseau vacille.</p>
+            <span class="ft-badge">Démo 100 % navigateur</span>
+            <p class="ft-contact">
+              <a href="mailto:contact@billetterie.mg">contact@billetterie.mg</a>
+              <span>Antananarivo, Madagascar</span>
+            </p>
+          </div>
+
+          <nav class="ft-col" aria-labelledby="ft-produit">
+            <h2 id="ft-produit">Produit</h2>
+            <ul>
+              <li><a href="#evenement">Événements</a></li>
+              <li><a href="#entree">Contrôle d’accès</a></li>
+              <li><a href="billet/">E-billet</a></li>
+              <li><a href="#tarifs">Tarifs</a></li>
+              <li><a href="admin/">Administration</a></li>
+            </ul>
+          </nav>
+
+          <nav class="ft-col" aria-labelledby="ft-ressources">
+            <h2 id="ft-ressources">Ressources</h2>
+            <ul>
+              <li><a href="faq/">FAQ &amp; aide</a></li>
+              <li><a href="scanner/">Scanner</a></li>
+              <li><a href="profil/">Mon profil</a></li>
+              <li><a href="super/">Console plateforme</a></li>
+              <li>
+                <button class="reset" id="resetDemo" type="button">Réinitialiser la démo</button>
+                <span class="reset-confirm" id="resetConfirm" hidden>
+                  <button type="button" class="danger" id="resetYes">Confirmer</button>
+                  <button type="button" id="resetNo">Annuler</button>
+                  <span id="resetErr"></span>
+                </span>
+              </li>
+            </ul>
+          </nav>
+
+          <nav class="ft-col" aria-labelledby="ft-legal">
+            <h2 id="ft-legal">Légal</h2>
+            <ul>
+              <li><a href="confidentialite/">Politique de confidentialité</a></li>
+              <li><a href="mentions-legales/">Mentions légales</a></li>
+              <li><a href="faq/">Aide &amp; FAQ</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="ft-bottom">
+          <p>© 2026 Billetterie QR · Projet de démonstration, Antananarivo, Madagascar.</p>
+          <nav aria-label="Liens de pied de page">
+            <a href="faq/">FAQ</a>
+            <a href="confidentialite/">Confidentialité</a>
+            <a href="mentions-legales/">Mentions légales</a>
+            <a href="#contenu">Haut de page ↑</a>
+          </nav>
+        </div>
       </div>
     </footer>
 
@@ -1758,5 +1766,6 @@
         }
       };
     </script>
+    <script type="module" src="js/pwa.js"></script>
   </body>
 </html>

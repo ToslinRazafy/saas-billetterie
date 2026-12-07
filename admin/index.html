@@ -7,6 +7,7 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="../icons/icon-192.png" />
     <link rel="apple-touch-icon" href="../icons/icon-192.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -1162,10 +1163,69 @@
         }
       }
 
-      /* --- Les 4 étapes pour préparer un événement --- */
+      /* --- Les 5 étapes pour préparer un événement --- */
+      .launch {
+        margin: 16px 0;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--surface);
+      }
+      .launch-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px 20px;
+        margin-bottom: 14px;
+      }
+      .launch-head h2 {
+        margin: 0;
+        font-size: 1.25rem;
+      }
+      .launch-head p {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .launch-meter {
+        min-width: 160px;
+        display: grid;
+        gap: 5px;
+      }
+      .launch-meter span {
+        color: var(--brand);
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .launch-meter .track {
+        height: 7px;
+        border-radius: 999px;
+        background: var(--paper-2);
+        overflow: hidden;
+      }
+      .launch-meter .track i {
+        display: block;
+        height: 100%;
+        width: 0;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--brand), #60a5fa);
+        transition: width 0.3s;
+      }
+      .launch.done {
+        border-color: color-mix(in srgb, var(--ok) 45%, var(--line));
+      }
+      .launch.done .launch-meter span {
+        color: var(--ok);
+      }
+      .launch.done .launch-meter .track i {
+        background: var(--ok);
+      }
       .steps {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
         gap: 10px;
         counter-reset: step;
       }
@@ -1214,6 +1274,17 @@
       }
       .steps button.on {
         border-color: var(--line);
+      }
+      .steps button.done {
+        border-color: color-mix(in srgb, var(--ok) 38%, var(--line));
+      }
+      .steps button.done::before {
+        content: "✓";
+        background: var(--ok-bg);
+        color: var(--ok);
+      }
+      .steps button.done small {
+        color: var(--ok);
       }
       @media (max-width: 1100px) {
         .steps {
@@ -2079,7 +2150,16 @@
         gap: 18px;
         align-items: start;
       }
-      @media (max-width: 860px) { .prof-grid { grid-template-columns: 1fr; } }
+      .prof-grid .span-2 { grid-column: 1 / -1; }
+      .backup-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .backup-actions input[type="file"] { display: none; }
+      @media (max-width: 860px) { .prof-grid { grid-template-columns: 1fr; } .prof-grid .span-2 { grid-column: auto; } }
       .kpi b, td, .rate-card { font-variant-numeric: tabular-nums; }
       .analytics-grid {
         display: grid;
@@ -2541,13 +2621,25 @@
               </div>
             </div>
 
-            <nav class="nav steps" aria-label="Préparer l'événement">
-              <button type="button" data-tab="ev"><span>Créer un événement<small>Nom, date, lieu</small></span></button>
-              <button type="button" data-tab="mod"><span>Ajouter un modèle<small>L'image du billet</small></span></button>
-              <button type="button" data-tab="create"><span>Créer les billets<small>Type, prix, quantité</small></span></button>
-              <button type="button" data-tab="dl"><span>Télécharger le PDF<small>Prêt à imprimer</small></span></button>
-              <button type="button" data-tab="team"><span>Ajouter l'équipe<small>Accès au scanner</small></span></button>
-            </nav>
+            <section class="launch" id="launch" aria-labelledby="launchTitle">
+              <div class="launch-head">
+                <div>
+                  <h2 id="launchTitle">Préparer votre événement</h2>
+                  <p id="launchTxt" role="status">Suivez les étapes pour être prêt le jour J.</p>
+                </div>
+                <div class="launch-meter" aria-hidden="true">
+                  <span id="launchPct">0 %</span>
+                  <div class="track"><i id="launchBar"></i></div>
+                </div>
+              </div>
+              <nav class="nav steps" aria-label="Étapes de préparation">
+                <button type="button" data-tab="ev" data-step="ev"><span>Créer un événement<small>Nom, date, lieu</small></span></button>
+                <button type="button" data-tab="mod" data-step="mod"><span>Ajouter un modèle<small>L'image du billet</small></span></button>
+                <button type="button" data-tab="create" data-step="create"><span>Créer les billets<small>Type, prix, quantité</small></span></button>
+                <button type="button" data-tab="dl" data-step="dl"><span>Télécharger le PDF<small>Prêt à imprimer</small></span></button>
+                <button type="button" data-tab="team" data-step="team"><span>Ajouter l'équipe<small>Accès au scanner</small></span></button>
+              </nav>
+            </section>
 
             <div class="card rate-card">
               <h2>Taux d'entrée</h2>
@@ -3431,6 +3523,21 @@
                   </div>
                 </form>
               </div>
+
+              <div class="card span-2" id="backupCard" hidden>
+                <h2>Sauvegarde &amp; restauration</h2>
+                <p class="lede">
+                  Exportez toutes les données locales (organisations, événements, billets, équipe) dans un fichier
+                  JSON. Utile avant de vider le cache du navigateur ou pour changer d'appareil.
+                </p>
+                <div class="backup-actions">
+                  <button type="button" id="backupExport">Télécharger la sauvegarde</button>
+                  <button type="button" class="ghost" id="backupImportBtn">Importer une sauvegarde</button>
+                  <input type="file" id="backupFile" accept="application/json,.json" />
+                </div>
+                <p class="note" id="backupMsg" role="status"></p>
+                <p class="note" id="storageMsg"></p>
+              </div>
             </div>
           </section>
         </div>
@@ -3598,6 +3705,7 @@
         serverTimestamp, query, orderBy, callable, PLANS_DATA, mountDemoHint, ready,
       } from "../js/backend.js";
       import { buildIcsEvent, computeStats } from "../js/logic.js";
+      import { exportBackup, importBackup, formatBytes, storageEstimate } from "../js/backup.js";
 
       await ready;
 
@@ -4131,10 +4239,61 @@
           $("profEmail").value = PROFILE.email || auth.currentUser.email || "";
           const isOwner = PROFILE.role === "proprietaire";
           $("profOrgWrap").hidden = !isOwner;
-          if (isOwner) $("profOrgNom").value = PROFILE.org?.nom || ORG?.Nom || "";
+          $("backupCard").hidden = !isOwner;
+          if (isOwner) {
+            $("profOrgNom").value = PROFILE.org?.nom || ORG?.Nom || "";
+            refreshStorageInfo();
+          }
           renderProfileSummary();
         } catch {}
       }
+
+      /* ---------- Sauvegarde & restauration (propriétaire) ---------- */
+      function backupMsg(t, cls) {
+        const el = $("backupMsg");
+        el.textContent = t;
+        el.className = "note" + (cls ? " " + cls : "");
+      }
+      async function refreshStorageInfo() {
+        const el = $("storageMsg");
+        if (!el) return;
+        const est = await storageEstimate();
+        if (!est || !est.quota) {
+          el.textContent = "Le navigateur ne fournit pas d'estimation d'espace.";
+          return;
+        }
+        const pct = Math.min(100, Math.round((est.usage / est.quota) * 100));
+        el.textContent = `Espace utilisé par ce site : ${formatBytes(est.usage)} sur ${formatBytes(est.quota)} (${pct} %).`;
+      }
+      $("backupExport").onclick = () => {
+        try {
+          const r = exportBackup();
+          backupMsg(
+            `Sauvegarde téléchargée (${formatBytes(r.bytes)}) : ${r.organisations} organisation(s), ${r.events} événement(s), ${r.tickets} billet(s).`,
+            "ok",
+          );
+          refreshStorageInfo();
+        } catch (err) {
+          backupMsg(err.message || "Export impossible.", "err");
+        }
+      };
+      $("backupImportBtn").onclick = () => $("backupFile").click();
+      $("backupFile").onchange = async (e) => {
+        const file = e.target.files?.[0];
+        e.target.value = "";
+        if (!file) return;
+        try {
+          const r = await importBackup(file);
+          if (!r) return;
+          backupMsg(
+            `Sauvegarde restaurée : ${r.organisations} organisation(s), ${r.events} événement(s), ${r.tickets} billet(s). Rechargement…`,
+            "ok",
+          );
+          setTimeout(() => location.reload(), 900);
+        } catch (err) {
+          backupMsg(err.message || "Restauration impossible.", "err");
+        }
+      };
       const profMsg = (t, cls) => {
         $("profMsg").textContent = t;
         $("profMsg").className = "note" + (cls ? " " + cls : "");
@@ -4344,6 +4503,40 @@
         }
       }
 
+      /* ---------- Parcours de préparation (onboarding) ---------- */
+      function renderLaunch() {
+        const box = $("launch");
+        if (!box) return;
+        const agents = staff.filter((m) => m.Role && m.Role !== "proprietaire");
+        const steps = {
+          ev: events.length > 0,
+          mod: readyM && !modelsErr && models.length > 0,
+          create: tickets.length > 0,
+          dl: tickets.some((t) => t.QrTelecharge),
+          team: agents.length > 0 || staff.length > 1,
+        };
+        const total = Object.keys(steps).length;
+        const done = Object.values(steps).filter(Boolean).length;
+        const pct = Math.round((done / total) * 100);
+        box.querySelectorAll("[data-step]").forEach((btn) => {
+          const key = btn.dataset.step;
+          const hint = btn.querySelector("small");
+          if (!hint) return;
+          btn.dataset.hint ??= hint.textContent;
+          const ok = !!steps[key];
+          btn.classList.toggle("done", ok);
+          hint.textContent = ok ? "Terminé" : btn.dataset.hint;
+          btn.setAttribute("aria-label", `${hint.textContent} — ${ok ? "terminé" : "à faire"}`);
+        });
+        $("launchPct").textContent = pct + " %";
+        $("launchBar").style.width = pct + "%";
+        box.classList.toggle("done", done === total);
+        $("launchTxt").textContent =
+          done === total
+            ? "Tout est prêt : vous pouvez contrôler les entrées le jour J."
+            : `${done} étape${done > 1 ? "s" : ""} sur ${total} terminée${done > 1 ? "s" : ""} — continuez pour être prêt le jour J.`;
+      }
+
       /* ---------- Tableau de bord ---------- */
       function render() {
         if (!readyT) return;
@@ -4436,6 +4629,7 @@
         renderModels();
         renderEvents();
         renderDownloads();
+        renderLaunch();
       }
 
       /* ---------- Liste des billets (filtres + pagination) ---------- */
@@ -4848,6 +5042,7 @@
       const ROLE_FR = { proprietaire: "Propriétaire", organisateur: "Organisateur", agent: "Agent de contrôle" };
       function renderTeam() {
         if (!readyS) return;
+        renderLaunch();
         $("tEmpty").hidden = staff.length > 0;
         $("tRows").innerHTML = staff
           .sort((a, b) => String(a.Email).localeCompare(String(b.Email)))
@@ -4953,6 +5148,7 @@
             )
             .join("");
         if (events.some((e) => e.id === cur)) sel.value = cur;
+        renderLaunch();
         $("evDot").hidden = !(sel.value && active && sel.value === active.id);
         $("evEmpty").hidden = events.length > 0;
         $("evRows").innerHTML = events
@@ -6352,6 +6548,7 @@
    ===================================================================== */
       function renderModels() {
         if (!readyM) return;
+        renderLaunch();
         $("modErr").hidden = !modelsErr;
         $("modErr").textContent = modelsErr;
         const lots = new Map();
@@ -7294,5 +7491,6 @@
       } catch {}
       syncThemeBtn();
     </script>
+    <script type="module" src="../js/pwa.js"></script>
   </body>
 </html>

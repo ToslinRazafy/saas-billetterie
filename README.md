@@ -17,7 +17,20 @@ npm run build        # vérification + tests
 
 Il faut passer par un serveur (pas d'ouverture directe du fichier : les pages utilisent des modules ES).
 `localhost` suffit, même pour la caméra du scanner ; sur un téléphone, il faut du HTTPS.
-Internet reste nécessaire pour les polices Google et les bibliothèques QR / PDF (chargées depuis un CDN).
+Internet reste nécessaire au **premier** chargement pour les polices Google et les bibliothèques QR / PDF.
+Les pages principales sont ensuite mises en cache par le service worker.
+
+## Hors-ligne, installation et sauvegarde
+
+- **PWA / hors-ligne** : `sw.js` met en cache l'app shell (pages, styles, modules, données JSON). Après une
+  première visite en ligne, le scanner et l'administration restent utilisables sans réseau ; une page de secours
+  s'affiche pour les navigations non mises en cache. En cas de nouvelle version, une notification propose de
+  recharger (`js/pwa.js`).
+- **Installation** : le manifeste (`manifest.json`) et les boutons « Installer l'app » permettent d'ouvrir
+  l'application en plein écran sur Android / ordinateur ; sur iPhone, utiliser *Partager → Sur l'écran d'accueil*.
+- **Sauvegarde** : depuis `/admin/` → *Mon profil*, le propriétaire peut télécharger un export JSON complet de la
+  base locale (`js/backup.js`), puis le restaurer sur le même navigateur ou un autre appareil. La restauration
+  remplace les données existantes et déconnecte les sessions.
 
 ## Pages (routes à la racine `/`)
 
@@ -30,6 +43,9 @@ Internet reste nécessaire pour les polices Google et les bibliothèques QR / PD
 | `/billet/` | portail participant : affichage du e-billet QR en direct, statut temps réel, ajout au calendrier `.ics` et impression |
 | `/profil/` | espace personnel : informations du compte, changement de mot de passe et suivi de l'abonnement restant |
 | `/super/` | super-admin plateforme : organisations, activation des plans, suspension, limites |
+| `/faq/` | questions fréquentes avec recherche instantanée |
+| `/confidentialite/` | politique de confidentialité (données locales, cookies, droits) |
+| `/mentions-legales/` | mentions légales (éditeur, hébergement, responsabilité) |
 
 ## Comptes de démonstration
 
@@ -73,8 +89,13 @@ Chaque organisation est isolée : toutes ses données sont sous `Organisations/{
 ## Architecture
 
 ```
-index.html, manifest.json
+index.html, manifest.json, sw.js
 admin/, inscription/, scanner/, super/, billet/, profil/   les pages (HTML + JS)
+faq/, confidentialite/, mentions-legales/                  pages de contenu
+css/
+  auth.css      mise en page des écrans de connexion
+  footer.css    pied de page commun
+  content.css   pages FAQ et légales
 data/
   plans.json    plans et limites (copie de référence, testée contre plans.js)
   seed.json     mock data : organisations, équipes, événements, billets, modèles
@@ -87,6 +108,8 @@ js/
   logic.js      logique pure : plans, limites, accès, rôles, statistiques, export .ics
   plans.js      plans et prix (module JS utilisé par la logique)
   seed.js       chargement de `data/seed.json` et écriture dans localStorage
+  pwa.js        enregistrement du service worker, état hors-ligne, mises à jour
+  backup.js     export / import JSON de la base locale et estimation d'espace
 .github/workflows/ci.yml   CI/CD GitHub Actions (lint, tests, vérification des routes, déploiement Pages)
 scripts/serve.js           serveur statique sans dépendance (protège scripts/, test/, etc.)
 test/                      tests Node (npm test)
@@ -110,9 +133,11 @@ pour brancher plus tard un vrai serveur, il suffit de réimplémenter `backend.j
 ## Limites à connaître
 
 - **C'est une démonstration locale.** Les données restent dans le navigateur qui les a créées (rien n'est partagé
-  entre appareils) et les mots de passe ne sont pas chiffrés. À ne pas utiliser en production.
+  entre appareils) et les mots de passe ne sont que hachés côté client, sans serveur d'authentification. À ne pas
+  utiliser en production.
 - Le `localStorage` est limité (≈ 5 Mo) : les images de modèles sont compressées (≈ 400 Ko max), et un message clair
   s'affiche si l'espace est plein. « Réinitialiser la démo » (accueil ou boîte des comptes de démo) remet tout à zéro.
+  Exportez régulièrement une sauvegarde depuis *Mon profil* avant de vider le cache du navigateur.
 - L'assistant IA est **simulé** : il extrait nom, date, lieu, capacité et catégories de la phrase, et rédige l'analyse
   à partir des chiffres de l'événement. Aucun appel à un fournisseur d'IA.
 - Un compte (e-mail) appartient à une seule organisation.
