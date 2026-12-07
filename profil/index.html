@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
+    <meta name="robots" content="noindex" />
+    <title>Mon profil &amp; sécurité — Billetterie QR</title>
+    <link rel="icon" href="../icons/icon-192.png" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Khand:wght@500;600;700&family=Hind:wght@400;500;600;700&family=Fragment+Mono&display=swap"
+    />
+    <style>
+      :root {
+        --bg: #f6f8fb;
+        --surface: #ffffff;
+        --sunk: #eef2f7;
+        --ink: #0f172a;
+        --muted: #475569;
+        --line: #e2e8f0;
+        --brand: #1d4ed8;
+        --brand-strong: #1e40af;
+        --brand-soft: #dbeafe;
+        --on-brand: #ffffff;
+        --ok: #047857;
+        --okbg: #d1fae5;
+        --ko: #b91c1c;
+        --kobg: #fee2e2;
+        --wait: #b45309;
+        --waitbg: #fef3c7;
+        --ring: color-mix(in srgb, var(--brand) 38%, transparent);
+        --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 32px -18px rgba(15, 23, 42, 0.2);
+        --f-head: Khand, "Arial Narrow", system-ui, sans-serif;
+        --f-text: Hind, system-ui, -apple-system, "Segoe UI", sans-serif;
+        --f-mono: "Fragment Mono", ui-monospace, Menlo, monospace;
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        --bg: #0b1120;
+        --surface: #111827;
+        --sunk: #0f172a;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --line: #1e293b;
+        --brand: #60a5fa;
+        --brand-strong: #93c5fd;
+        --brand-soft: #1e293b;
+        --on-brand: #0b1120;
+        --ok: #34d399;
+        --okbg: #064e3b;
+        --ko: #f87171;
+        --kobg: #450a0a;
+        --wait: #fbbf24;
+        --waitbg: #451a03;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+        color-scheme: dark;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100svh; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font: 400 1rem/1.5 var(--f-text);
+        -webkit-font-smoothing: antialiased;
+      }
+      [hidden] { display: none !important; }
+      h1, h2, h3 {
+        font-family: var(--f-head);
+        font-weight: 700;
+        line-height: 1.08;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .num { font-variant-numeric: tabular-nums; }
+      :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 8px; }
+
+      /* ===== Split Login ===== */
+      .auth {
+        min-height: 100svh;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        background: var(--surface);
+      }
+      .auth-media {
+        position: relative;
+        min-height: 100svh;
+        overflow: hidden;
+        background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 100%);
+      }
+      .auth-media img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .auth-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.18) 0%, rgba(15, 23, 42, 0.52) 52%, rgba(11, 17, 32, 0.94) 100%);
+      }
+      .auth-cap {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: clamp(28px, 4.5vw, 52px);
+        color: #f8fafc;
+        max-width: 540px;
+      }
+      .auth-kicker { margin: 0 0 10px; font-size: 0.875rem; font-weight: 600; color: #bfdbfe; }
+      .auth-cap h2 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); margin: 0 0 12px; color: #fff; }
+      .auth-cap p { margin: 0 0 16px; color: rgba(241, 245, 249, 0.9); line-height: 1.5; }
+      .auth-meta { font-size: 0.875rem; color: rgba(219, 234, 254, 0.84); }
+
+      .auth-panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(24px, 5vw, 56px);
+        background: var(--surface);
+      }
+      .auth-card { width: min(100%, 460px); margin-inline: auto; display: grid; gap: 16px; }
+      .auth-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.875rem;
+      }
+      .auth-top a { color: var(--muted); text-decoration: none; font-weight: 600; white-space: nowrap; }
+      .auth-top a:hover { color: var(--brand); text-decoration: underline; }
+
+      .seg {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 4px;
+        background: var(--sunk);
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        width: fit-content;
+      }
+      .seg button {
+        min-height: 36px;
+        padding: 5px 13px;
+        font-size: 0.875rem;
+        border-radius: 8px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .seg button:hover { color: var(--ink); }
+      .seg button.on {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      }
+
+      /* ===== App Header & Shell ===== */
+      .wrap { width: min(1040px, 100% - 32px); margin-inline: auto; }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font: 700 1.4rem/1 var(--f-head);
+        text-decoration: none;
+        color: var(--ink);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .top nav {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .top nav a {
+        text-decoration: none;
+        color: var(--muted);
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .top nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+      .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+      @media (max-width: 780px) { .top nav { display: none; } }
+
+      /* ===== Buttons & Forms ===== */
+      input, select, button { font: inherit; }
+      input, select {
+        min-height: 46px;
+        padding: 10px 13px;
+        border-radius: 11px;
+        border: 1px solid var(--line);
+        background: var(--sunk);
+        color: var(--ink);
+        width: 100%;
+        min-width: 0;
+        transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      }
+      input:hover, select:hover {
+        border-color: color-mix(in srgb, var(--muted) 40%, var(--line));
+      }
+      input:focus, select:focus {
+        outline: none;
+        background: var(--surface);
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px var(--ring);
+      }
+      input[readonly] { opacity: 0.78; cursor: default; }
+      label { display: flex; flex-direction: column; gap: 6px; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+      .field-hint { font-size: 0.8125rem; font-weight: 400; color: var(--muted); line-height: 1.4; }
+
+      .btn, button[type="submit"] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 18px;
+        border-radius: 11px;
+        border: 1.5px solid var(--brand);
+        background: var(--brand);
+        color: var(--on-brand);
+        font: 600 0.95rem var(--f-text);
+        text-decoration: none;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      }
+      .btn:hover, button[type="submit"]:hover { background: var(--brand-strong); border-color: var(--brand-strong); }
+      .btn:active, button[type="submit"]:active { transform: translateY(1px); }
+      .btn:disabled, button[type="submit"]:disabled { opacity: 0.55; cursor: progress; transform: none; }
+      .btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+      .btn.ghost:hover { background: var(--sunk); }
+      .btn.sm { min-height: 36px; padding: 0 12px; font-size: 0.875rem; }
+
+      .pw { position: relative; display: block; }
+      .pw input { padding-right: 88px; }
+      .pw-eye {
+        position: absolute;
+        right: 6px;
+        top: 50%;
+        transform: translateY(-50%);
+        min-height: 34px;
+        padding: 4px 10px;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        border-radius: 8px;
+        border: 0;
+        background: transparent;
+        color: var(--brand);
+        cursor: pointer;
+      }
+      .pw-eye:hover { background: var(--brand-soft); }
+
+      main { display: grid; gap: 20px; padding-bottom: 56px; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px 24px;
+        box-shadow: var(--shadow);
+      }
+      .card h2 { font-size: 1.45rem; margin-bottom: 4px; }
+      .lede { margin: 0 0 16px; color: var(--muted); font-size: 0.95rem; max-width: 64ch; }
+
+      .prof-hero {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .prof-id { display: flex; align-items: center; gap: 16px; min-width: 0; }
+      .prof-av {
+        width: 62px;
+        height: 62px;
+        border-radius: 16px;
+        background: var(--brand);
+        color: var(--on-brand);
+        font-family: var(--f-head);
+        font-size: 1.75rem;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .prof-id h1 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin: 0; }
+      .prof-id p { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+      .sub-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .sub-stat {
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: var(--sunk);
+        border: 1px solid var(--line);
+        display: grid;
+        gap: 3px;
+      }
+      .sub-stat small { font-size: 0.8125rem; color: var(--muted); }
+      .sub-stat b { font-family: var(--f-head); font-size: 1.45rem; line-height: 1.05; font-variant-numeric: tabular-nums; }
+      .sub-stat .st-ok { color: var(--ok); }
+      .sub-stat .st-ko { color: var(--ko); }
+      .sub-stat .st-wait { color: var(--wait); }
+
+      .quota-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+      .q-row { display: grid; gap: 6px; }
+      .q-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.9rem; gap: 8px; }
+      .q-top span { color: var(--muted); }
+      .q-bar { height: 7px; border-radius: 99px; background: var(--sunk); overflow: hidden; }
+      .q-bar i { display: block; height: 100%; background: var(--brand); border-radius: 99px; }
+      .q-bar i.warn { background: var(--wait); }
+      .q-bar i.full { background: var(--ko); }
+
+      .cols-2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 20px; align-items: start; }
+      .form { display: flex; flex-direction: column; gap: 16px; }
+      .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .span-full { grid-column: 1 / -1; }
+      .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+      .form-msg { margin: 0; font-size: 0.92rem; font-weight: 600; padding: 10px 14px; border-radius: 10px; }
+      .form-msg:empty { display: none; }
+      .form-msg.ok { background: var(--okbg); color: var(--ok); }
+      .form-msg.err { background: var(--kobg); color: var(--ko); }
+
+      @media (max-width: 900px) {
+        .auth { grid-template-columns: 1fr; }
+        .auth-media { min-height: 210px; max-height: 240px; }
+        .auth-cap p, .auth-meta { display: none; }
+        .cols-2 { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 620px) {
+        .form-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- ===== Écran de connexion (si aucune session active) ===== -->
+    <section id="loginView" class="auth" hidden>
+      <div class="auth-media">
+        <img
+          src="../src/assets/images/auth_organizer_venue_1796637453533.jpg"
+          alt="Salle d'événement équipée pour l'accueil et la billetterie QR"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        />
+        <div class="auth-scrim" aria-hidden="true"></div>
+        <div class="auth-cap">
+          <p class="auth-kicker">Billetterie QR · Espace personnel</p>
+          <h2>Gérez vos informations et votre sécurité en un seul endroit.</h2>
+          <p>
+            Modifiez vos coordonnées, suivez l'abonnement restant de votre
+            organisation et mettez à jour votre mot de passe à tout moment.
+          </p>
+          <div class="auth-meta">Administration · Scanner · Super-admin</div>
+        </div>
+      </div>
+
+      <div class="auth-panel">
+        <div class="auth-card">
+          <div class="auth-top">
+            <a href="../">← Accueil</a>
+            <a href="../inscription/">Créer une organisation</a>
+          </div>
+          <div>
+            <h1 style="font-size: 2rem">Mon profil</h1>
+            <p class="lede" style="margin-bottom: 0">
+              Choisissez l'espace auquel vous souhaitez vous connecter :
+            </p>
+          </div>
+          <div class="seg" id="loginScopeBar" role="tablist" aria-label="Espace de connexion">
+            <button type="button" class="on" data-scope="admin">Administration</button>
+            <button type="button" data-scope="scanner">Scanner</button>
+            <button type="button" data-scope="super">Plateforme</button>
+          </div>
+          <form class="form" id="lf">
+            <label>
+              E-mail
+              <input type="email" id="lEmail" required autocomplete="username" placeholder="vous@exemple.com" />
+            </label>
+            <label>
+              Mot de passe
+              <span class="pw">
+                <input type="password" id="lPwd" required autocomplete="current-password" placeholder="••••••" />
+                <button type="button" class="pw-eye" data-for="lPwd" aria-pressed="false">Afficher</button>
+              </span>
+            </label>
+            <p class="form-msg err" id="lErr" role="alert"></p>
+            <button type="submit" id="lBtn">Se connecter</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Espace Profil connecté ===== -->
+    <div id="appView" class="wrap" hidden>
+      <header class="top">
+        <a class="brand" href="../">
+          <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true">
+            <path fill="currentColor" style="color: var(--brand)" d="M6 8h28a2 2 0 0 1 2 2v6a4 4 0 0 0 0 8v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6a4 4 0 0 0 0-8v-6a2 2 0 0 1 2-2z" />
+            <path stroke="#fff" stroke-width="2" stroke-dasharray="2.5 3" d="M26 11v18" />
+          </svg>
+          Billetterie QR
+        </a>
+        <nav aria-label="Navigation">
+          <a href="../">Accueil</a>
+          <a href="../admin/">Administration</a>
+          <a href="../scanner/">Scanner</a>
+          <a href="../billet/">E-billet</a>
+          <a href="../super/">Plateforme</a>
+        </nav>
+        <div class="top-actions">
+          <button class="btn ghost sm" id="themeBtn" type="button">Thème</button>
+          <button class="btn ghost sm" id="logoutBtn" type="button">Se déconnecter</button>
+        </div>
+      </header>
+
+      <main>
+        <!-- Sélecteur de session si plusieurs espaces sont connectés simultanément -->
+        <div id="sessionBarWrap" hidden style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+          <span style="font-size:0.9rem;color:var(--muted)">Plusieurs sessions sont actives dans ce navigateur :</span>
+          <div class="seg" id="sessionBar" role="tablist" aria-label="Session active"></div>
+        </div>
+
+        <!-- Carte d'identité -->
+        <section class="card">
+          <div class="prof-hero">
+            <div class="prof-id">
+              <div class="prof-av" id="profAv">U</div>
+              <div>
+                <h1 id="profTitle">Mon profil</h1>
+                <p id="profSub"></p>
+              </div>
+            </div>
+            <a class="btn" id="portalBtn" href="../admin/">Ouvrir mon espace</a>
+          </div>
+        </section>
+
+        <!-- Abonnement & quotas restants (pour comptes organisation) -->
+        <section class="card" id="subCard" hidden>
+          <div class="prof-hero" style="margin-bottom: 14px">
+            <div>
+              <h2>Abonnement &amp; capacité restante</h2>
+              <p class="lede" style="margin: 2px 0 0" id="subLead"></p>
+            </div>
+            <a class="btn ghost sm" id="subManageLink" href="../admin/#bill">Gérer l'abonnement</a>
+          </div>
+          <div class="sub-grid" id="subStats"></div>
+          <div class="quota-list" id="subQuotas"></div>
+        </section>
+
+        <div class="cols-2">
+          <!-- Informations personnelles -->
+          <section class="card">
+            <h2>Informations du profil</h2>
+            <p class="lede">
+              Ces informations identifient votre compte auprès de votre équipe.
+            </p>
+            <form class="form" id="profForm">
+              <div class="form-grid">
+                <label>
+                  Nom complet
+                  <input type="text" id="profNom" maxlength="80" placeholder="Ex. Rivo Rakoto" />
+                </label>
+                <label>
+                  Poste / fonction
+                  <input type="text" id="profPoste" maxlength="80" placeholder="Ex. Responsable billetterie" />
+                </label>
+                <label>
+                  Téléphone
+                  <input type="tel" id="profTel" maxlength="30" placeholder="Ex. +261 34 00 000 00" />
+                </label>
+                <label>
+                  E-mail (identifiant)
+                  <input type="email" id="profEmail" readonly />
+                </label>
+                <label class="span-full" id="profOrgWrap" hidden>
+                  Nom de l'organisation
+                  <input type="text" id="profOrgNom" maxlength="80" placeholder="Ex. Mada Events" />
+                  <span class="field-hint">Modifiable uniquement par le propriétaire de l'organisation.</span>
+                </label>
+              </div>
+              <p class="form-msg" id="profMsg" role="status"></p>
+              <div class="form-actions">
+                <button type="submit" id="profSave">Enregistrer les modifications</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Sécurité du mot de passe -->
+          <section class="card">
+            <h2>Mot de passe &amp; sécurité</h2>
+            <p class="lede">
+              Protégez votre accès en mettant régulièrement votre mot de passe à jour.
+            </p>
+            <form class="form" id="pwdForm">
+              <label>
+                Mot de passe actuel
+                <span class="pw">
+                  <input type="password" id="pwdCur" required autocomplete="current-password" placeholder="••••••" />
+                  <button type="button" class="pw-eye" data-for="pwdCur" aria-pressed="false">Afficher</button>
+                </span>
+              </label>
+              <label>
+                Nouveau mot de passe
+                <span class="pw">
+                  <input type="password" id="pwdNew" minlength="6" required autocomplete="new-password" placeholder="6 caractères minimum" />
+                  <button type="button" class="pw-eye" data-for="pwdNew" aria-pressed="false">Afficher</button>
+                </span>
+              </label>
+              <label>
+                Confirmer le nouveau mot de passe
+                <span class="pw">
+                  <input type="password" id="pwdConf" minlength="6" required autocomplete="new-password" placeholder="Répéter le mot de passe" />
+                  <button type="button" class="pw-eye" data-for="pwdConf" aria-pressed="false">Afficher</button>
+                </span>
+              </label>
+              <p class="form-msg" id="pwdMsg" role="status"></p>
+              <div class="form-actions">
+                <button type="submit" id="pwdSave">Mettre à jour le mot de passe</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script type="module">
+      import {
+        getAuth, signInWithEmailAndPassword, signOut,
+        callable, PLANS_DATA, mountDemoHint, ready, DB_KEY,
+      } from "../js/backend.js";
+
+      await ready;
+
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      const nf = (n) => new Intl.NumberFormat("fr-FR").format(Number(n) || 0);
+      const SCOPES = ["admin", "scanner", "super"];
+      const SCOPE_LABELS = { admin: "Administration", scanner: "Scanner", super: "Plateforme" };
+      const SCOPE_LINKS = { admin: "../admin/", scanner: "../scanner/", super: "../super/" };
+      const ROLES_FR = {
+        proprietaire: "Propriétaire",
+        organisateur: "Organisateur",
+        agent: "Agent de contrôle",
+        superadmin: "Super-administrateur",
+      };
+
+      const myProfileFn = callable("myProfile");
+      const updateProfileFn = callable("updateProfile");
+      const changePasswordFn = callable("changePassword");
+
+      let loginScope = "admin";
+      let activeScope = null;
+      let currentProfile = null;
+
+      /* ---------- Thème ---------- */
+      const rootEl = document.documentElement;
+      function syncThemeBtn() {
+        const dark = rootEl.getAttribute("data-theme") === "dark";
+        $("themeBtn").textContent = dark ? "Clair" : "Sombre";
+      }
+      $("themeBtn").onclick = () => {
+        const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", next); } catch {}
+        rootEl.setAttribute("data-theme", next);
+        syncThemeBtn();
+      };
+      syncThemeBtn();
+
+      /* ---------- Afficher / masquer mot de passe ---------- */
+      document.querySelectorAll(".pw-eye").forEach((b) => {
+        const inp = $(b.dataset.for);
+        if (!inp) return;
+        b.onclick = () => {
+          const show = inp.type === "password";
+          inp.type = show ? "text" : "password";
+          b.textContent = show ? "Masquer" : "Afficher";
+          b.setAttribute("aria-pressed", String(show));
+        };
+      });
+
+      /* ---------- Demo hint dynamique selon l'espace choisi ---------- */
+      function refreshDemoBox() {
+        const form = $("lf");
+        const next = form.nextElementSibling;
+        if (next && next.tagName === "DETAILS") next.remove();
+        delete form.dataset.demo;
+        mountDemoHint(loginScope, form);
+      }
+      document.querySelectorAll("#loginScopeBar button").forEach((b) => {
+        b.onclick = () => {
+          loginScope = b.dataset.scope;
+          document.querySelectorAll("#loginScopeBar button").forEach((x) => x.classList.toggle("on", x === b));
+          refreshDemoBox();
+        };
+      });
+
+      /* ---------- Détection des sessions actives ---------- */
+      function getActiveScopes() {
+        const res = [];
+        for (const s of SCOPES) {
+          if (getAuth(s).currentUser) res.push(s);
+        }
+        return res;
+      }
+
+      async function bootView() {
+        const active = getActiveScopes();
+        if (!active.length) {
+          activeScope = null;
+          $("appView").hidden = true;
+          $("loginView").hidden = false;
+          refreshDemoBox();
+          return;
+        }
+        if (!activeScope || !active.includes(activeScope)) {
+          activeScope = active[0];
+        }
+        $("loginView").hidden = true;
+        $("appView").hidden = false;
+
+        if (active.length > 1) {
+          $("sessionBar").innerHTML = active
+            .map((s) => `<button type="button" class="${s === activeScope ? "on" : ""}" data-s="${s}">${SCOPE_LABELS[s]}</button>`)
+            .join("");
+          $("sessionBar").querySelectorAll("button").forEach((btn) => {
+            btn.onclick = () => {
+              activeScope = btn.dataset.s;
+              bootView();
+            };
+          });
+          $("sessionBarWrap").hidden = false;
+        } else {
+          $("sessionBarWrap").hidden = true;
+        }
+
+        await loadProfile();
+      }
+
+      async function loadProfile() {
+        if (!activeScope) return;
+        getAuth(activeScope);
+        try {
+          const p = (await myProfileFn()).data;
+          currentProfile = p;
+          renderProfile(p);
+        } catch {
+          await signOut(getAuth(activeScope));
+          bootView();
+        }
+      }
+
+      function renderProfile(p) {
+        const label = p.nom || p.email || "U";
+        const parts = label.split(/[\s@._-]+/).filter(Boolean);
+        $("profAv").textContent = ((parts[0]?.[0] || "U") + (parts[1]?.[0] || "")).toUpperCase();
+        $("profTitle").textContent = p.nom || p.email;
+        $("profSub").textContent =
+          (ROLES_FR[p.role] || p.role) +
+          (p.poste ? " · " + p.poste : "") +
+          " · " + p.email +
+          " · Session " + SCOPE_LABELS[activeScope];
+
+        $("portalBtn").href = SCOPE_LINKS[activeScope] || "../admin/";
+        $("portalBtn").textContent = "Ouvrir " + SCOPE_LABELS[activeScope];
+
+        $("profNom").value = p.nom || "";
+        $("profPoste").value = p.poste || "";
+        $("profTel").value = p.telephone || "";
+        $("profEmail").value = p.email || "";
+
+        const isOwner = p.role === "proprietaire" && !!p.org;
+        $("profOrgWrap").hidden = !isOwner;
+        if (isOwner) $("profOrgNom").value = p.org.nom || "";
+
+        if (p.org) {
+          const o = p.org;
+          const pName = (PLANS_DATA[o.plan] || {}).nom || o.plan || "Essai";
+          const finStr = o.accesFin ? new Date(o.accesFin).toLocaleDateString("fr-FR") : "—";
+          const statusCls = o.suspendu ? "st-ko" : o.etat === "ok" ? (o.joursRestants <= 5 ? "st-wait" : "st-ok") : "st-ko";
+          const statusTxt = o.suspendu ? "Suspendu" : o.etat === "ok" ? `${o.joursRestants} jour${o.joursRestants > 1 ? "s" : ""}` : "Expiré";
+
+          $("subLead").textContent = `${o.nom} · Échéance le ${finStr}${o.planDemande ? " · Changement de forfait demandé" : ""}`;
+          $("subManageLink").hidden = p.role !== "proprietaire";
+
+          const L = o.limites || {};
+          const U = o.usage || {};
+          const remB = L.billets === null ? "Illimité" : nf(Math.max(0, L.billets - (U.billets || 0)));
+          const remEv = L.evenements === null ? "Illimité" : nf(Math.max(0, L.evenements - (U.evenements || 0)));
+
+          $("subStats").innerHTML = `
+            <div class="sub-stat"><small>Forfait actif</small><b>${esc(pName)}</b></div>
+            <div class="sub-stat"><small>Temps restant</small><b class="${statusCls}">${esc(statusTxt)}</b></div>
+            <div class="sub-stat"><small>Billets restants</small><b>${remB}</b></div>
+            <div class="sub-stat"><small>Événements restants</small><b>${remEv}</b></div>
+          `;
+
+          const bars = [
+            ["Billets", U.billets || 0, L.billets, o.plan === "essai" ? "essai" : "ce mois"],
+            ["Événements", U.evenements || 0, L.evenements, "total"],
+            ["Agents de contrôle", U.agents || 0, L.agents, "total"],
+            ["Assistant IA", U.ia || 0, L.ia, "ce mois"],
+          ];
+          $("subQuotas").innerHTML = bars
+            .map(([lbl, used, max, unit]) => {
+              const pct = max ? Math.min(100, Math.round((used / max) * 100)) : 0;
+              const rem = max === null ? "Illimité" : `${nf(Math.max(0, max - used))} restant(s) · ${nf(used)}/${nf(max)}`;
+              const cls = pct >= 100 ? "full" : pct >= 80 ? "warn" : "";
+              return `<div class="q-row">
+                <div class="q-top"><b>${esc(lbl)} (${esc(unit)})</b><span class="num">${rem}</span></div>
+                ${max !== null ? `<div class="q-bar"><i class="${cls}" style="width:${pct}%"></i></div>` : ""}
+              </div>`;
+            })
+            .join("");
+          $("subCard").hidden = false;
+        } else {
+          $("subCard").hidden = true;
+        }
+      }
+
+      /* ---------- Connexion / déconnexion ---------- */
+      $("lf").onsubmit = async (e) => {
+        e.preventDefault();
+        $("lErr").textContent = "";
+        $("lBtn").disabled = true;
+        getAuth(loginScope);
+        try {
+          await signInWithEmailAndPassword(getAuth(loginScope), $("lEmail").value.trim(), $("lPwd").value);
+          activeScope = loginScope;
+          $("lPwd").value = "";
+          await bootView();
+        } catch (err) {
+          $("lErr").textContent = err.message || "Identifiants incorrects.";
+        }
+        $("lBtn").disabled = false;
+      };
+
+      $("logoutBtn").onclick = async () => {
+        if (!activeScope) return;
+        await signOut(getAuth(activeScope));
+        await bootView();
+      };
+
+      /* ---------- Mise à jour profil & mot de passe ---------- */
+      $("profForm").onsubmit = async (e) => {
+        e.preventDefault();
+        if (!activeScope || !currentProfile) return;
+        getAuth(activeScope);
+        $("profMsg").textContent = "";
+        $("profMsg").className = "form-msg";
+        $("profSave").disabled = true;
+        try {
+          const payload = {
+            nom: $("profNom").value.trim(),
+            poste: $("profPoste").value.trim(),
+            telephone: $("profTel").value.trim(),
+          };
+          if (currentProfile.role === "proprietaire" && currentProfile.org) {
+            payload.orgNom = $("profOrgNom").value.trim();
+          }
+          const res = (await updateProfileFn(payload)).data;
+          currentProfile.nom = res.nom;
+          currentProfile.poste = res.poste;
+          currentProfile.telephone = res.telephone;
+          if (res.orgNom && currentProfile.org) currentProfile.org.nom = res.orgNom;
+          renderProfile(currentProfile);
+          $("profMsg").textContent = "Profil enregistré avec succès.";
+          $("profMsg").className = "form-msg ok";
+        } catch (err) {
+          $("profMsg").textContent = err.message || "Enregistrement impossible.";
+          $("profMsg").className = "form-msg err";
+        }
+        $("profSave").disabled = false;
+      };
+
+      $("pwdForm").onsubmit = async (e) => {
+        e.preventDefault();
+        if (!activeScope) return;
+        getAuth(activeScope);
+        $("pwdMsg").textContent = "";
+        $("pwdMsg").className = "form-msg";
+        const cur = $("pwdCur").value;
+        const next = $("pwdNew").value;
+        const conf = $("pwdConf").value;
+        if (next.length < 6) {
+          $("pwdMsg").textContent = "Le nouveau mot de passe doit contenir au moins 6 caractères.";
+          $("pwdMsg").className = "form-msg err";
+          return;
+        }
+        if (next !== conf) {
+          $("pwdMsg").textContent = "Les deux nouveaux mots de passe ne correspondent pas.";
+          $("pwdMsg").className = "form-msg err";
+          return;
+        }
+        $("pwdSave").disabled = true;
+        try {
+          await changePasswordFn({ currentPassword: cur, newPassword: next });
+          $("pwdForm").reset();
+          $("pwdMsg").textContent = "Mot de passe modifié avec succès.";
+          $("pwdMsg").className = "form-msg ok";
+        } catch (err) {
+          $("pwdMsg").textContent = err.message || "Modification impossible.";
+          $("pwdMsg").className = "form-msg err";
+        }
+        $("pwdSave").disabled = false;
+      };
+
+      addEventListener("storage", (e) => {
+        if (e.key === DB_KEY || (e.key && e.key.startsWith("tb_sess_"))) bootView();
+      });
+
+      await bootView();
+    </script>
+  </body>
+</html>

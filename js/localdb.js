@@ -296,6 +296,18 @@ export function createAuthUser(email, password) {
   return uid;
 }
 export const deleteAuthUser = (uid) => applyOps([{ op: "delete", path: "_Auth/" + uid }], { internal: true });
+export function verifyAuthPassword(uid, password) {
+  load();
+  const u = docs["_Auth/" + uid];
+  return !!u && u.Hash === hash(String(password ?? ""));
+}
+export function setAuthPassword(uid, newPassword) {
+  load();
+  if (!docs["_Auth/" + uid]) throw fail("not-found", "Compte d'authentification introuvable.");
+  const pwd = String(newPassword || "");
+  if (pwd.length < 6) throw fail("auth/weak-password", "Mot de passe trop faible (6 caractères minimum).");
+  applyOps([{ op: "update", path: "_Auth/" + uid, data: { Hash: hash(pwd) } }], { internal: true });
+}
 
 const authObj = {};
 Object.defineProperty(authObj, "currentUser", { get: () => currentUser() });

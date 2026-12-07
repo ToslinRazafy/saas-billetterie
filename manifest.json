@@ -1,12 +1,11 @@
 {
- "name": "Contrôle des billets",
- "short_name": "Scanner",
+ "name": "Billetterie QR",
+ "short_name": "Billetterie",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "orientation": "portrait",
- "background_color": "#f5f3f9",
- "theme_color": "#f5f3f9",
+ "background_color": "#f6f8fb",
+ "theme_color": "#1d4ed8",
  "lang": "fr",
  "icons": [
   {

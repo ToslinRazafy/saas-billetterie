@@ -229,4 +229,50 @@ function sanitizeInsights(raw) {
   };
 }
 
-export { clampStr, sanitizeDraft, computeStats, sanitizeInsights };
+/** Génère un fichier calendrier iCalendar (.ics) pour un événement. */
+function buildIcsEvent(ev, uid = "") {
+  const o = ev && typeof ev === "object" ? ev : {};
+  const escIcs = (s) =>
+    String(s ?? "")
+      .replace(/\\/g, "\\\\")
+      .replace(/\r?\n/g, "\\n")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,");
+  const dateStr = /^\d{4}-\d{2}-\d{2}$/.test(String(o.Date || ""))
+    ? String(o.Date).replace(/-/g, "")
+    : new Date().toISOString().slice(0, 10).replace(/-/g, "");
+  const dtEnd = (() => {
+    const y = Number(dateStr.slice(0, 4)), m = Number(dateStr.slice(4, 6)) - 1, d = Number(dateStr.slice(6, 8));
+    const next = new Date(Date.UTC(y, m, d + 1));
+    return next.toISOString().slice(0, 10).replace(/-/g, "");
+  })();
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Billetterie QR//FR",
+    "CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT",
+    `UID:${escIcs(uid || dateStr + "-billetterie-qr")}@billetterie.local`,
+    `DTSTAMP:${stamp}`,
+    `DTSTART;VALUE=DATE:${dateStr}`,
+    `DTEND;VALUE=DATE:${dtEnd}`,
+    `SUMMARY:${escIcs(o.Nom || "Événement")}`,
+    o.Lieu ? `LOCATION:${escIcs(o.Lieu)}` : null,
+    o.Description ? `DESCRIPTION:${escIcs(o.Description)}` : null,
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ]
+    .filter(Boolean)
+    .join("\r\n");
+}
+
+/** Prépare les champs d'un événement dupliqué (sans billets ni statut actif). */
+function duplicateEventPayload(ev) {
+  const clean = sanitizeEventInput(ev);
+  const baseNom = clean.Nom || "Événement";
+  const nom = (baseNom.endsWith("(copie)") ? baseNom : `${baseNom} (copie)`).slice(0, 80);
+  return { ...clean, Nom: nom };
+}
+
+export { clampStr, sanitizeDraft, computeStats, sanitizeInsights, buildIcsEvent, duplicateEventPayload };

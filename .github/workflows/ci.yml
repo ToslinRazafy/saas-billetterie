@@ -1,62 +1,78 @@
-name: CI/CD
+name: CI / CD — Billetterie QR
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
+    branches: [main, master]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  test:
-    name: Tests
+  ci:
+    name: Vérification (Lint, Tests & Routes)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm test
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
 
-  build:
-    name: Build du site
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Installer Node.js 22
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: npm run build
-      - name: Vérifier les routes
+          node-version: 22
+
+      - name: Vérifier la syntaxe JS (lint)
+        run: npm run lint
+
+      - name: Lancer la suite de tests
+        run: npm test
+
+      - name: Vérifier les routes à la racine (sans /public)
         run: |
-          test -f _site/index.html
-          for route in inscription admin scanner super; do
-            test -f "_site/$route/index.html"
+          if [ -d "public" ]; then
+            echo "Erreur : le dossier public/ ne doit plus exister."
+            exit 1
+          fi
+          for f in index.html manifest.json admin/index.html inscription/index.html scanner/index.html super/index.html billet/index.html profil/index.html data/seed.json data/plans.json js/backend.js src/assets/images/auth_organizer_venue_1796637453533.jpg src/assets/images/auth_scanner_gate_1796637452684.jpg src/assets/images/auth_signup_stage_1796637453606.jpg src/assets/images/auth_platform_ops_1796637453454.jpg; do
+            if [ ! -f "$f" ]; then
+              echo "Fichier manquant à la racine : $f"
+              exit 1
+            fi
           done
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
 
   deploy:
     name: Déploiement GitHub Pages
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: ci
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/configure-pages@v5
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Préparer le site statique (_)
+        run: |
+          mkdir -p _site
+          cp index.html manifest.json _site/
+          cp -r admin inscription scanner super billet profil data icons js src _site/
+          touch _site/.nojekyll
+
+      - name: Configurer GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Envoyer l'artefact Pages
+        uses: actions/upload-pages-artifact@v3
         with:
-          enablement: true
-      - id: deployment
+          path: _site
+
+      - name: Déployer sur GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4

@@ -155,9 +155,73 @@ test("IA simulée : brouillon d'événement et analyse, avec quota décompté", 
   assert.equal((await callable("myUsage")({})).data.ia, 5);
 });
 
-test("écoute en direct et réinitialisation de la démo", async () => {
+test("duplicateEvent : copie les catégories, reste inactif et respecte la limite du plan", async () => {
   await signOut(auth);
   await login("demo@billetterie.mg");
+  const { OrgId } = await me();
+  const src = (await callable("createEvent")({
+    Nom: "Soirée Source",
+    Capacite: 50,
+    Categories: [{ Type: "VIP", Prix: 25000, Quota: 10 }],
+  })).data;
+  const dup = (await callable("duplicateEvent")({ eventId: src.id })).data;
+  assert.equal(dup.nom, "Soirée Source (copie)");
+  const dupDoc = (await getDoc(doc(db, "Organisations", OrgId, "Evenements", dup.id))).data();
+  assert.equal(dupDoc.Actif, false);
+  assert.equal(dupDoc.Categories[0].Type, "VIP");
+
+  // Plan Essai (nouveau@x.mg a déjà 1 événement sur une limite de 2)
+  await signOut(auth);
+  await login("nouveau@x.mg", "motdepasse");
+  const myOrg = (await me()).OrgId;
+  const firstEv = (await getDocs(collection(db, "Organisations", myOrg, "Evenements"))).docs[0];
+  await callable("duplicateEvent")({ eventId: firstEv.id });
+  await assert.rejects(callable("duplicateEvent")({ eventId: firstEv.id }), { code: "resource-exhausted" });
+});
+
+test("profil : lecture, mise à jour (utilisateur, propriétaire, super-admin) et changement de mot de passe", async () => {
+  await signOut(auth);
+  await login("demo@billetterie.mg");
+  const p1 = (await callable("myProfile")({})).data;
+  assert.equal(p1.email, "demo@billetterie.mg");
+  assert.equal(p1.role, "proprietaire");
+  assert.ok(p1.org && p1.org.joursRestants >= 0);
+
+  await callable("updateProfile")({
+    nom: "Rakoto Jean",
+    telephone: "+261 34 00 111 22",
+    poste: "Directeur événementiel",
+    orgNom: "Mada Events Studio",
+  });
+  const p2 = (await callable("myProfile")({})).data;
+  assert.equal(p2.nom, "Rakoto Jean");
+  assert.equal(p2.telephone, "+261 34 00 111 22");
+  assert.equal(p2.org.nom, "Mada Events Studio");
+
+  await signOut(auth);
+  await login("orga@billetterie.mg");
+  await assert.rejects(callable("updateProfile")({ nom: "Orga", orgNom: "Interdit" }), { code: "permission-denied" });
+
+  await signOut(auth);
+  await login("super@billetterie.mg", "super123");
+  await callable("updateProfile")({ nom: "Admin Plateforme", poste: "Responsable opérations" });
+  const ps = (await callable("myProfile")({})).data;
+  assert.equal(ps.role, "superadmin");
+  assert.equal(ps.nom, "Admin Plateforme");
+
+  await signOut(auth);
+  await login("demo@billetterie.mg");
+  await assert.rejects(callable("changePassword")({ currentPassword: "wrong", newPassword: "newpass123" }), { code: "permission-denied" });
+  await assert.rejects(callable("changePassword")({ currentPassword: "demo123", newPassword: "123" }), { code: "invalid-argument" });
+  await callable("changePassword")({ currentPassword: "demo123", newPassword: "newpass123" });
+  await signOut(auth);
+  await assert.rejects(login("demo@billetterie.mg", "demo123"), { code: "auth/invalid-credential" });
+  await login("demo@billetterie.mg", "newpass123");
+});
+
+test("écoute en direct et réinitialisation de la démo", async () => {
+  await signOut(auth);
+  await login("demo@billetterie.mg", "newpass123");
   const { OrgId } = await me();
   const seen = [];
   const un = onSnapshot(collection(db, "Organisations", OrgId, "Modeles"), (s) => seen.push(s.size));

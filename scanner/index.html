@@ -13,12 +13,12 @@
     <meta name="apple-mobile-web-app-title" content="Scanner" />
     <meta
       name="theme-color"
-      content="#f5f3f9"
+      content="#f6f8fb"
       media="(prefers-color-scheme: light)"
     />
     <meta
       name="theme-color"
-      content="#121019"
+      content="#0b1120"
       media="(prefers-color-scheme: dark)"
     />
     <title>Contrôle des billets</title>
@@ -30,32 +30,32 @@
     <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
     <style>
       /* =====================================================================
-         Design « Jacaranda » : violet des jacarandas de Tana en accent,
+         Design « Cobalt Slate » : bleu cobalt sobre et ardoise,
          vert = entrée OK, rouge = refusé (jamais utilisés comme décor).
-         Titres : Khand (condensé, façon billet) · Texte : Hind · N° : Fragment Mono
+         Titres : Khand · Texte : Hind · N° : Fragment Mono
          ===================================================================== */
       :root {
-        --bg: #f5f3f9;
+        --bg: #f6f8fb;
         --surface: #ffffff;
-        --sunk: #efecf6;
-        --ink: #1c1730;
-        --muted: #655e7d;
-        --line: #e2deec;
-        --brand: #5b3bd8;
-        --brand-strong: #4a2bc0;
-        --brand-soft: #ebe5fd;
+        --sunk: #eef2f7;
+        --ink: #0f172a;
+        --muted: #475569;
+        --line: #e2e8f0;
+        --brand: #1d4ed8;
+        --brand-strong: #1e40af;
+        --brand-soft: #dbeafe;
         --on-brand: #ffffff;
-        --ok: #0a7a43;
-        --okbg: #dcf3e5;
-        --ko: #c0261b;
-        --kobg: #fde6e3;
-        --wait: #8a5a00;
-        --waitbg: #fbefcf;
-        --ring: color-mix(in srgb, var(--brand) 40%, transparent);
+        --ok: #047857;
+        --okbg: #d1fae5;
+        --ko: #b91c1c;
+        --kobg: #fee2e2;
+        --wait: #b45309;
+        --waitbg: #fef3c7;
+        --ring: color-mix(in srgb, var(--brand) 38%, transparent);
         --shadow:
-          0 1px 2px rgba(28, 23, 48, 0.05),
-          0 10px 30px -18px rgba(40, 24, 110, 0.28);
-        --shadow-lg: 0 30px 70px -24px rgba(30, 16, 80, 0.45);
+          0 1px 2px rgba(15, 23, 42, 0.05),
+          0 10px 30px -18px rgba(15, 23, 42, 0.22);
+        --shadow-lg: 0 30px 70px -24px rgba(15, 23, 42, 0.42);
         --r: 14px;
         --r-lg: 20px;
         --f-head: Khand, "Arial Narrow", system-ui, sans-serif;
@@ -65,22 +65,22 @@
         color-scheme: light;
       }
       :root[data-theme="dark"] {
-        --bg: #121019;
-        --surface: #1b1826;
-        --sunk: #16131f;
-        --ink: #eeebf7;
-        --muted: #a59fbc;
-        --line: #2e2a42;
-        --brand: #a690ff;
-        --brand-strong: #bba9ff;
-        --brand-soft: #2a2348;
-        --on-brand: #170f36;
-        --ok: #5fd69c;
-        --okbg: #123826;
-        --ko: #ff8f86;
-        --kobg: #441e1b;
-        --wait: #f1c76b;
-        --waitbg: #3a2e10;
+        --bg: #0b1120;
+        --surface: #111827;
+        --sunk: #0f172a;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --line: #1e293b;
+        --brand: #60a5fa;
+        --brand-strong: #93c5fd;
+        --brand-soft: #1e293b;
+        --on-brand: #0b1120;
+        --ok: #34d399;
+        --okbg: #064e3b;
+        --ko: #f87171;
+        --kobg: #450a0a;
+        --wait: #fbbf24;
+        --waitbg: #451a03;
         --shadow:
           0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
         --shadow-lg: 0 30px 70px -20px rgba(0, 0, 0, 0.8);
@@ -473,21 +473,22 @@
         cursor: progress;
       }
 
-      /* ===== Champs ===== */
+      /* ===== Champs & Formulaires ===== */
       input,
       select {
         font: inherit;
         font-size: 16px;
-        min-height: 48px;
-        padding: 11px 14px 9px;
-        border-radius: 12px;
+        min-height: 46px;
+        padding: 10px 13px;
+        border-radius: 11px;
         border: 1px solid var(--line);
-        background: var(--surface);
+        background: var(--sunk);
         color: var(--ink);
         min-width: 0;
         width: 100%;
         transition:
           border-color 0.15s,
+          background 0.15s,
           box-shadow 0.15s;
       }
       input:hover,
@@ -499,7 +500,7 @@
         -webkit-appearance: none;
         padding-right: 36px;
         cursor: pointer;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23857ea0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
         background-repeat: no-repeat;
         background-position: right 13px center;
       }
@@ -510,8 +511,13 @@
       input:focus,
       select:focus {
         outline: none;
+        background: var(--surface);
         border-color: var(--brand);
-        box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 16%, transparent);
+      }
+      input[readonly] {
+        opacity: 0.78;
+        cursor: default;
       }
       label {
         display: flex;
@@ -520,6 +526,56 @@
         font-size: 0.875rem;
         font-weight: 600;
         color: var(--ink);
+      }
+      .form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .span-full {
+        grid-column: 1 / -1;
+      }
+      .field-hint {
+        font-size: 0.8125rem;
+        font-weight: 400;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+      .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+      .form-msg {
+        margin: 0;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        padding: 10px 14px;
+        border-radius: 10px;
+      }
+      .form-msg:empty {
+        display: none;
+      }
+      .form-msg.ok {
+        background: var(--okbg);
+        color: var(--ok);
+      }
+      .form-msg.err {
+        background: var(--kobg);
+        color: var(--ko);
+      }
+      @media (max-width: 680px) {
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
       }
 
       /* ===== Cartes ===== */
@@ -548,6 +604,11 @@
         width: 100%;
         border-collapse: collapse;
         font-size: 0.9375rem;
+      }
+      td,
+      .price,
+      .kpi b {
+        font-variant-numeric: tabular-nums;
       }
       th,
       td {
@@ -781,32 +842,111 @@
         color: var(--muted);
       }
 
-      /* ===== Connexion ===== */
+      /* ===== Connexion (écran scindé image à gauche, formulaire à droite) ===== */
       .auth {
         min-height: 100svh;
         display: grid;
-        place-items: center;
-        padding: 24px 16px;
-        background:
-          radial-gradient(
-            120% 70% at 50% -10%,
-            color-mix(in srgb, var(--brand) 22%, transparent),
-            transparent 60%
-          ),
-          var(--bg);
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+        background: var(--surface);
+      }
+      .auth-media {
+        position: relative;
+        min-height: 100svh;
+        overflow: hidden;
+        background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 100%);
+      }
+      .auth-media img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .auth-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(15, 23, 42, 0.2) 0%,
+          rgba(15, 23, 42, 0.52) 52%,
+          rgba(11, 17, 32, 0.94) 100%
+        );
+      }
+      .auth-cap {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: clamp(28px, 4.5vw, 52px);
+        color: #f8fafc;
+        max-width: 560px;
+      }
+      .auth-kicker {
+        margin: 0 0 10px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #bfdbfe;
+      }
+      .auth-cap h2 {
+        font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+        line-height: 1.04;
+        margin: 0 0 12px;
+        color: #ffffff;
+        text-wrap: balance;
+      }
+      .auth-cap p {
+        margin: 0 0 16px;
+        color: rgba(241, 245, 249, 0.88);
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+      .auth-meta {
+        font-size: 0.875rem;
+        color: rgba(219, 234, 254, 0.84);
+      }
+      .auth-panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(24px, 5vw, 56px);
+        background: var(--surface);
       }
       .auth-card {
-        width: min(100%, 420px);
-        padding: 30px 28px 26px;
-        box-shadow: var(--shadow-lg);
+        width: min(100%, 440px);
+        margin-inline: auto;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
         position: relative;
       }
+      .auth-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 24px;
+        font-size: 0.875rem;
+      }
+      .auth-top a {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .auth-top a:hover {
+        color: var(--brand);
+        text-decoration: underline;
+      }
       .auth-card .brand {
-        padding: 0 0 6px;
-        font-size: 2.1rem;
+        padding: 0 0 8px;
+        font-size: 2.05rem;
         flex-direction: column;
         align-items: flex-start;
-        gap: 18px;
+        gap: 16px;
       }
       .auth-card .brand::before {
         width: 52px;
@@ -827,13 +967,30 @@
         display: flex;
         flex-direction: column;
         gap: 16px;
-        margin-top: 4px;
+        margin-top: 8px;
       }
       #lbtn {
         width: 100%;
         min-height: 52px;
         font-size: 1.0625rem;
         margin-top: 4px;
+      }
+      @media (max-width: 919px) {
+        .auth {
+          grid-template-columns: 1fr;
+        }
+        .auth-media {
+          min-height: 220px;
+          max-height: 260px;
+        }
+        .auth-cap p,
+        .auth-meta {
+          display: none;
+        }
+        .auth-panel {
+          justify-content: flex-start;
+          padding: 24px 18px 36px;
+        }
       }
 
       /* ===== Animation de succès (coche) ===== */
@@ -970,9 +1127,9 @@
       /* --- Caméra : viseur à coins + balayage --- */
       .cam {
         position: relative;
-        border-radius: 26px;
+        border-radius: 24px;
         overflow: hidden;
-        background: #0d0a16;
+        background: #090e1a;
         box-shadow: var(--shadow);
         height: min(64svh, 620px);
         min-height: 260px;
@@ -1012,7 +1169,7 @@
           linear-gradient(var(--c) 0 0) 100% 100% / var(--t) var(--l);
         background-repeat: no-repeat;
         border-radius: 6px;
-        box-shadow: 0 0 0 100vmax rgba(10, 6, 22, 0.42);
+        box-shadow: 0 0 0 100vmax rgba(9, 14, 26, 0.46);
       }
       .cam::after {
         content: "";
@@ -1026,10 +1183,10 @@
         pointer-events: none;
         background: linear-gradient(
           180deg,
-          rgba(166, 144, 255, 0),
-          rgba(166, 144, 255, 0.5) 85%,
-          rgba(230, 222, 255, 0.95) 86%,
-          rgba(166, 144, 255, 0) 88%
+          rgba(96, 165, 250, 0),
+          rgba(96, 165, 250, 0.55) 85%,
+          rgba(219, 234, 254, 0.95) 86%,
+          rgba(96, 165, 250, 0) 88%
         );
         background-size: 100% 30%;
         background-repeat: no-repeat;
@@ -1055,8 +1212,8 @@
         align-items: center;
         justify-content: center;
         gap: 14px;
-        color: #efeaff;
-        background: rgba(13, 10, 22, 0.82);
+        color: #f1f5f9;
+        background: rgba(9, 14, 26, 0.84);
         font-size: 1rem;
       }
 
@@ -1180,6 +1337,31 @@
         background: #ffd85c;
         color: #2b2100;
         border-color: #ffd85c;
+      }
+
+      /* --- Saisie manuelle & test rapide --- */
+      .manual-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .manual-bar input {
+        flex: 1;
+        min-width: 180px;
+        font-family: var(--f-mono);
+        font-size: 0.9375rem;
+      }
+      .history-hd {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .history-hd h2 {
+        margin: 0;
       }
 
       /* --- Carte billet (talon perforé) --- */
@@ -1475,7 +1657,8 @@
         gap: 6px;
         max-width: 48vw;
         padding: 6px 12px 5px;
-        border-radius: 999px;
+        border-radius: 9px;
+        border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
         background: var(--brand-soft);
         color: var(--brand-strong);
         font-weight: 700;
@@ -1487,9 +1670,72 @@
       .evchip.none {
         background: var(--waitbg);
         color: var(--wait);
+        border-color: color-mix(in srgb, var(--wait) 25%, transparent);
+      }
+
+      /* ===== Vue Profil ===== */
+      #view-profile {
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .prof-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+      }
+      .prof-av {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        background: var(--brand);
+        color: var(--on-brand);
+        font-family: var(--f-head);
+        font-size: 1.6rem;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .prof-meta {
+        flex: 1;
+        min-width: 200px;
+      }
+      .prof-meta h2 {
+        margin: 0 0 2px;
+      }
+      .prof-meta p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9375rem;
+      }
+      .prof-sub-box {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+      .prof-sub-box div {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .prof-sub-box small {
+        font-size: 0.8125rem;
+        color: var(--muted);
+      }
+      .prof-sub-box b {
+        font-family: var(--f-head);
+        font-size: 1.3rem;
+        font-variant-numeric: tabular-nums;
       }
     </style>
-    <link rel="stylesheet" href="../css/auth.css" />
     <script>
       // Applique le thème (choix enregistré ou système) avant le rendu : évite tout flash
       (function () {
@@ -1516,70 +1762,72 @@
     </div>
 
     <!-- ===== Connexion du staff ===== -->
-    <div class="auth auth-split" id="auth" hidden>
-      <div class="auth-shell">
-        <aside class="auth-visual">
-          <div class="auth-brand">
-            <span class="mark">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16" stroke-linecap="round" />
-              </svg>
-            </span>
-            <span>Billetterie QR<small>Contrôle des billets</small></span>
+    <div class="auth" id="auth" hidden>
+      <div class="auth-media">
+        <img
+          src="../src/assets/images/auth_scanner_gate_1796637452684.jpg"
+          alt="Point de contrôle des billets à l'entrée d'un événement"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        />
+        <div class="auth-scrim" aria-hidden="true"></div>
+        <div class="auth-cap">
+          <p class="auth-kicker">Billetterie QR · Contrôle à la porte</p>
+          <h2>Un billet validé ne passe jamais deux fois.</h2>
+          <p>
+            Scannez depuis n'importe quel smartphone : réponse immédiate vert ou
+            rouge, refus automatique des doublons et bilan de session.
+          </p>
+          <div class="auth-meta">
+            Lecture QR instantanée · Saisie manuelle · Export CSV
           </div>
-          <div class="auth-art" data-auth-art></div>
-          <div class="auth-copy">
-            <h2>Chaque entrée, contrôlée en un scan.</h2>
-            <p>Un billet déjà utilisé ou émis pour un autre événement est refusé. Le bilan de session se met à jour à chaque validation.</p>
-            <ul class="auth-points">
-              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>QR codes uniques</li>
-              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>Anti double entrée</li>
-              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>Bilan en direct</li>
-            </ul>
+        </div>
+      </div>
+      <div class="auth-panel">
+        <div class="auth-card">
+          <div class="auth-top">
+            <a href="../">← Accueil</a>
+            <a href="../admin/">Administration</a>
           </div>
-        </aside>
-        <div class="auth-panel">
-          <div class="auth-card card">
-            <div class="auth-head">
-              <p class="auth-kicker">Équipe d'entrée</p>
-              <h2>Connexion au scanner</h2>
-              <p>Utilisez l'e-mail et le mot de passe fournis par votre organisateur.</p>
-            </div>
-            <form id="login">
-              <label
-                >E-mail<input
-                  type="email"
-                  id="email"
-                  placeholder="vous@exemple.com"
+          <div class="brand">Contrôle des billets</div>
+          <form id="login">
+            <p class="intro">
+              Réservé à l'équipe d'entrée. Utilisez l'e-mail et le mot de passe
+              donnés par l'organisateur.
+            </p>
+            <label
+              >E-mail<input
+                type="email"
+                id="email"
+                placeholder="vous@exemple.com"
+                required
+                autocomplete="username"
+                inputmode="email"
+                autocapitalize="off"
+                spellcheck="false"
+            /></label>
+            <label
+              >Mot de passe<span class="pw"
+                ><input
+                  type="password"
+                  id="pwd"
+                  placeholder="••••••"
                   required
-                  autocomplete="username"
-                  inputmode="email"
-                  autocapitalize="off"
-                  spellcheck="false"
-              /></label>
-              <label
-                >Mot de passe<span class="pw"
-                  ><input
-                    type="password"
-                    id="pwd"
-                    placeholder="••••••"
-                    required
-                    autocomplete="current-password"
-                  /><button
-                    type="button"
-                    class="pw-eye"
-                    data-for="pwd"
-                    aria-pressed="false"
-                    title="Afficher le mot de passe"
-                  >
-                    Afficher
-                  </button></span
-                ></label
-              >
-              <p id="lerr" role="alert"></p>
-              <button type="submit" id="lbtn">Se connecter</button>
-            </form>
-          </div>
+                  autocomplete="current-password"
+                /><button
+                  type="button"
+                  class="pw-eye"
+                  data-for="pwd"
+                  aria-pressed="false"
+                  title="Afficher le mot de passe"
+                >
+                  Afficher
+                </button></span
+              ></label
+            >
+            <p id="lerr" role="alert"></p>
+            <button type="submit" id="lbtn">Se connecter</button>
+          </form>
         </div>
       </div>
     </div>
@@ -1621,6 +1869,20 @@
               <path d="M8 16v-4M12 16V8M16 16v-6" stroke-linecap="round" /></svg
             >Bilan
           </button>
+          <button data-view="profile">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="4" />
+              <path d="M5 20a7 7 0 0 1 14 0" stroke-linecap="round" /></svg
+            >Mon profil
+          </button>
         </nav>
         <div class="side-foot">
           <button class="ghost" id="install" hidden>Installer l'app</button>
@@ -1651,6 +1913,15 @@
           <h1 id="pageTitle">Scanner</h1>
           <div class="hdact">
             <span class="evchip" id="evChip" hidden></span>
+            <button
+              class="ghost sm"
+              id="soundBtn"
+              type="button"
+              aria-pressed="true"
+              title="Couper le son"
+            >
+              Son actif
+            </button>
             <button
               class="ghost sm"
               id="themeBtn"
@@ -1697,6 +1968,20 @@
                   <span id="torchLbl">Lampe</span>
                 </button>
               </div>
+              <form class="manual-bar" id="manualForm" autocomplete="off">
+                <input
+                  type="text"
+                  id="manualId"
+                  placeholder="N° de billet ou lien QR…"
+                  aria-label="Saisir un numéro de billet"
+                />
+                <button type="submit" class="ghost sm" id="manualBtn">
+                  Vérifier
+                </button>
+                <button type="button" class="ghost sm" id="demoScanBtn">
+                  Tester un billet démo
+                </button>
+              </form>
             </div>
 
             <div class="col scan-side">
@@ -1757,7 +2042,12 @@
               </div>
             </div>
             <div class="card history">
-              <h2>Derniers billets validés</h2>
+              <div class="history-hd">
+                <h2>Derniers billets validés</h2>
+                <button class="ghost sm" id="sCsv" type="button" disabled>
+                  Exporter CSV
+                </button>
+              </div>
               <div class="scroll">
                 <table class="stack">
                   <thead>
@@ -1776,6 +2066,101 @@
               <p class="note reset-note">
                 Ce bilan repart de zéro si vous fermez ou rechargez la page.
               </p>
+            </div>
+          </section>
+
+          <!-- ===== Vue Profil ===== -->
+          <section id="view-profile" hidden>
+            <div class="card">
+              <div class="prof-head">
+                <div class="prof-av" id="profAv">AG</div>
+                <div class="prof-meta">
+                  <h2 id="profTitle">Mon profil</h2>
+                  <p id="profSub">Agent de contrôle</p>
+                </div>
+                <a class="ghost sm" href="../profil/" style="text-decoration:none;display:inline-flex;align-items:center;padding:8px 13px;border-radius:11px;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:0.875rem">Page profil complète</a>
+              </div>
+              <div class="prof-sub-box" id="profOrgBox" hidden>
+                <div>
+                  <small>Organisation</small>
+                  <b id="profOrgNom">—</b>
+                </div>
+                <div>
+                  <small>Forfait actif</small>
+                  <b id="profOrgPlan">—</b>
+                </div>
+                <div>
+                  <small>Abonnement restant</small>
+                  <b id="profOrgDays">—</b>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Informations personnelles</h2>
+              <p class="lede">
+                Mettez à jour votre nom et vos coordonnées visibles par votre organisation.
+              </p>
+              <form class="form" id="profForm">
+                <div class="form-grid">
+                  <label>
+                    Nom complet
+                    <input type="text" id="profNom" maxlength="80" placeholder="Ex. Rivo Rakoto" />
+                  </label>
+                  <label>
+                    Poste / porte assignée
+                    <input type="text" id="profPoste" maxlength="80" placeholder="Ex. Entrée Principale" />
+                  </label>
+                  <label>
+                    Téléphone
+                    <input type="tel" id="profTel" maxlength="30" placeholder="Ex. +261 34 00 000 00" />
+                  </label>
+                  <label>
+                    Adresse e-mail (identifiant)
+                    <input type="email" id="profEmail" readonly />
+                  </label>
+                </div>
+                <p class="form-msg" id="profMsg" role="status"></p>
+                <div class="form-actions">
+                  <button type="submit" id="profSave">Enregistrer le profil</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2>Sécurité du compte</h2>
+              <p class="lede">
+                Modifiez votre mot de passe d'accès au scanner.
+              </p>
+              <form class="form" id="pwdForm">
+                <div class="form-grid">
+                  <label class="span-full">
+                    Mot de passe actuel
+                    <span class="pw">
+                      <input type="password" id="pwdCur" required autocomplete="current-password" placeholder="••••••" />
+                      <button type="button" class="pw-eye" data-for="pwdCur" aria-pressed="false">Afficher</button>
+                    </span>
+                  </label>
+                  <label>
+                    Nouveau mot de passe
+                    <span class="pw">
+                      <input type="password" id="pwdNew" minlength="6" required autocomplete="new-password" placeholder="6 caractères min." />
+                      <button type="button" class="pw-eye" data-for="pwdNew" aria-pressed="false">Afficher</button>
+                    </span>
+                  </label>
+                  <label>
+                    Confirmer le nouveau mot de passe
+                    <span class="pw">
+                      <input type="password" id="pwdConf" minlength="6" required autocomplete="new-password" placeholder="Répéter le mot de passe" />
+                      <button type="button" class="pw-eye" data-for="pwdConf" aria-pressed="false">Afficher</button>
+                    </span>
+                  </label>
+                </div>
+                <p class="form-msg" id="pwdMsg" role="status"></p>
+                <div class="form-actions">
+                  <button type="submit" id="pwdSave">Mettre à jour le mot de passe</button>
+                </div>
+              </form>
             </div>
           </section>
         </div>
@@ -1812,6 +2197,20 @@
               <path d="M8 16v-4M12 16V8M16 16v-6" stroke-linecap="round" /></svg
             >Bilan
           </button>
+          <button data-view="profile">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="4" />
+              <path d="M5 20a7 7 0 0 1 14 0" stroke-linecap="round" /></svg
+            >Profil
+          </button>
         </nav>
       </main>
     </div>
@@ -1823,12 +2222,11 @@
       <div class="acts" id="aBtns"></div>
     </dialog>
 
-    <script type="module" src="../js/auth-visual.js"></script>
     <script type="module">
       import {
         getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut,
-        getDb, doc, getDoc, collection, query, where, limit, onSnapshot, runTransaction,
-        serverTimestamp, mountDemoHint, ready,
+        getDb, doc, getDoc, getDocs, collection, query, where, limit, onSnapshot, runTransaction,
+        serverTimestamp, callable, PLANS_DATA, mountDemoHint, ready,
       } from "../js/backend.js";
 
       await ready;
@@ -1851,7 +2249,10 @@
       /* ========================== */
 
       const auth = getAuth("scanner"),
-        db = getDb();
+        db = getDb(),
+        myProfileFn = callable("myProfile"),
+        updateProfileFn = callable("updateProfile"),
+        changePasswordFn = callable("changePassword");
 
       /* ---------- Multi-organisation : tout vit sous Organisations/{orgId}/... ---------- */
       let ORG_ID = null,
@@ -1983,10 +2384,34 @@
       // devant la caméra (la même image visible après validation est ignorée).
       let lastId = null;
 
+      // Préférence sonore persistée
+      let soundOn = true;
+      try {
+        soundOn = localStorage.getItem("scan_sound") !== "off";
+      } catch {}
+      function syncSoundBtn() {
+        const b = $("soundBtn");
+        if (!b) return;
+        b.textContent = soundOn ? "Son actif" : "Son coupé";
+        b.setAttribute("aria-pressed", String(soundOn));
+        b.title = soundOn ? "Couper le bip sonore" : "Activer le bip sonore";
+      }
+      if ($("soundBtn")) {
+        $("soundBtn").onclick = () => {
+          soundOn = !soundOn;
+          try {
+            localStorage.setItem("scan_sound", soundOn ? "on" : "off");
+          } catch {}
+          syncSoundBtn();
+        };
+        syncSoundBtn();
+      }
+
       // Retour sonore + vibration : vert = ok, rouge = refusé
       function feedback(ok) {
         try {
           navigator.vibrate?.(ok ? 60 : [120, 60, 120]);
+          if (!soundOn) return;
           actx ??= new (window.AudioContext || window.webkitAudioContext)();
           actx.resume?.();
           const o = actx.createOscillator(),
@@ -2061,14 +2486,16 @@
       };
 
       /* ---------- Navigation (sidebar) ---------- */
-      const TITLES = { scan: "Scanner", session: "Bilan" };
+      const TITLES = { scan: "Scanner", session: "Bilan", profile: "Mon profil" };
       function goView(name) {
         document
           .querySelectorAll(".nav button")
           .forEach((x) => x.classList.toggle("on", x.dataset.view === name));
         $("view-scan").hidden = name !== "scan";
         $("view-session").hidden = name !== "session";
+        $("view-profile").hidden = name !== "profile";
         $("pageTitle").textContent = TITLES[name] || "Scanner";
+        if (name === "profile" && auth.currentUser) loadProfile();
         closeMenu();
       }
       document
@@ -2115,6 +2542,7 @@
         $("sCount").textContent = session.length;
         $("sAmount").textContent = money(total);
         $("sEmpty").hidden = session.length > 0;
+        if ($("sCsv")) $("sCsv").disabled = session.length === 0;
         $("sRows").innerHTML = session
           .slice(0, 100)
           .map(
@@ -2122,6 +2550,28 @@
               `<tr><td data-l="Type"><b>${esc(s.type)}</b></td><td data-l="Prix">${money(s.prix)}</td><td data-l="Heure">${esc(s.time)}</td></tr>`,
           )
           .join("");
+      }
+      if ($("sCsv")) {
+        $("sCsv").onclick = () => {
+          if (!session.length) return;
+          const escCsv = (v) => `"${String(v ?? "").replaceAll('"', '""')}"`;
+          const lines = ["Id;Type;Prix_Ar;Heure;Evenement"];
+          session.forEach((s) =>
+            lines.push(
+              [s.id || "", s.type || "", s.prix ?? 0, s.time || "", activeEvent?.Nom || ""]
+                .map(escCsv)
+                .join(";"),
+            ),
+          );
+          const blob = new Blob(["\uFEFF" + lines.join("\n")], {
+            type: "text/csv;charset=utf-8",
+          });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `bilan-scan-${new Date().toISOString().slice(0, 10)}.csv`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        };
       }
 
       /* ---------- Afficher / masquer les mots de passe ---------- */
@@ -2237,7 +2687,101 @@
           },
         );
         startScanner();
+        loadProfile();
       });
+
+      /* ---------- Mon profil ---------- */
+      const ROLES_FR = { proprietaire: "Propriétaire", organisateur: "Organisateur", agent: "Agent de contrôle" };
+      let currentProfile = null;
+      function renderProfileSummary() {
+        if (!currentProfile) return;
+        const label = currentProfile.nom || currentProfile.email || "Compte";
+        const parts = label.split(/[\s@._-]+/).filter(Boolean);
+        $("profAv").textContent = ((parts[0]?.[0] || "U") + (parts[1]?.[0] || "")).toUpperCase();
+        $("profTitle").textContent = currentProfile.nom || currentProfile.email;
+        $("profSub").textContent = (ROLES_FR[currentProfile.role] || currentProfile.role) +
+          (currentProfile.poste ? " · " + currentProfile.poste : "") +
+          " · " + currentProfile.email;
+        if (currentProfile.org) {
+          const o = currentProfile.org;
+          const pName = (PLANS_DATA[o.plan] || {}).nom || o.plan || "—";
+          $("profOrgNom").textContent = o.nom || "—";
+          $("profOrgPlan").textContent = pName;
+          $("profOrgDays").textContent = o.suspendu
+            ? "Suspendu"
+            : o.etat === "ok"
+              ? `${o.joursRestants} jour${o.joursRestants > 1 ? "s" : ""} restant${o.joursRestants > 1 ? "s" : ""}`
+              : "Expiré";
+          $("profOrgBox").hidden = false;
+        } else {
+          $("profOrgBox").hidden = true;
+        }
+      }
+      async function loadProfile() {
+        try {
+          const p = (await myProfileFn()).data;
+          currentProfile = p;
+          $("profNom").value = p.nom || "";
+          $("profPoste").value = p.poste || "";
+          $("profTel").value = p.telephone || "";
+          $("profEmail").value = p.email || "";
+          renderProfileSummary();
+        } catch {}
+      }
+      $("profForm").onsubmit = async (e) => {
+        e.preventDefault();
+        $("profMsg").textContent = "";
+        $("profMsg").className = "form-msg";
+        await withBtn($("profSave"), "Enregistrement…", async () => {
+          try {
+            const res = (await updateProfileFn({
+              nom: $("profNom").value.trim(),
+              poste: $("profPoste").value.trim(),
+              telephone: $("profTel").value.trim(),
+            })).data;
+            if (currentProfile) {
+              currentProfile.nom = res.nom;
+              currentProfile.poste = res.poste;
+              currentProfile.telephone = res.telephone;
+              renderProfileSummary();
+            }
+            $("profMsg").textContent = "Profil mis à jour.";
+            $("profMsg").className = "form-msg ok";
+          } catch (err) {
+            $("profMsg").textContent = err.message || "Mise à jour impossible.";
+            $("profMsg").className = "form-msg err";
+          }
+        });
+      };
+      $("pwdForm").onsubmit = async (e) => {
+        e.preventDefault();
+        $("pwdMsg").textContent = "";
+        $("pwdMsg").className = "form-msg";
+        const cur = $("pwdCur").value;
+        const next = $("pwdNew").value;
+        const conf = $("pwdConf").value;
+        if (next.length < 6) {
+          $("pwdMsg").textContent = "Le nouveau mot de passe doit contenir au moins 6 caractères.";
+          $("pwdMsg").className = "form-msg err";
+          return;
+        }
+        if (next !== conf) {
+          $("pwdMsg").textContent = "Les deux nouveaux mots de passe ne correspondent pas.";
+          $("pwdMsg").className = "form-msg err";
+          return;
+        }
+        await withBtn($("pwdSave"), "Mise à jour…", async () => {
+          try {
+            await changePasswordFn({ currentPassword: cur, newPassword: next });
+            $("pwdForm").reset();
+            $("pwdMsg").textContent = "Mot de passe modifié avec succès.";
+            $("pwdMsg").className = "form-msg ok";
+          } catch (err) {
+            $("pwdMsg").textContent = err.message || "Modification impossible.";
+            $("pwdMsg").className = "form-msg err";
+          }
+        });
+      };
 
       /* Caméra arrière uniquement, démarrage automatique, sans aucun bouton */
       let starting = false;
@@ -2557,6 +3101,7 @@
           current[F.date] = new Date();
           current[F.par] = auth.currentUser.email;
           session.unshift({
+            id: validatedId,
             type: current[F.type] || "Billet",
             prix: current[F.prix],
             time: new Date().toLocaleTimeString("fr-FR"),
@@ -2631,6 +3176,53 @@
         } catch {}
       }
       $("again").onclick = resetScan;
+
+      /* ---------- Saisie manuelle & test rapide sans caméra ---------- */
+      $("manualForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const raw = $("manualId").value.trim();
+        if (!raw) return;
+        const id = extractId(raw);
+        if (!id) return;
+        scanPhase = "PROCESSING";
+        lastId = id;
+        await withBtn($("manualBtn"), "Recherche…", () => lookup(id));
+      };
+
+      $("demoScanBtn").onclick = async () => {
+        if (!ORG_ID) return;
+        await withBtn($("demoScanBtn"), "Recherche…", async () => {
+          const q = activeEvent
+            ? query(
+                ocol(COLLECTION),
+                where(F.evenement, "==", activeEvent.id),
+                where(F.statut, "==", STATUT_VALIDE),
+                limit(1),
+              )
+            : query(ocol(COLLECTION), limit(1));
+          let snap = await track(getDocs(q));
+          if (snap.empty && activeEvent) {
+            snap = await track(
+              getDocs(
+                query(
+                  ocol(COLLECTION),
+                  where(F.evenement, "==", activeEvent.id),
+                  limit(1),
+                ),
+              ),
+            );
+          }
+          if (snap.empty) {
+            msg("Aucun billet trouvé pour tester.", true);
+            return;
+          }
+          const d = snap.docs[0];
+          $("manualId").value = d.id;
+          scanPhase = "PROCESSING";
+          lastId = d.id;
+          await lookup(d.id);
+        });
+      };
 
       /* ---------- Thème clair / sombre (bascule manuelle) ---------- */
       const ICO_MOON =

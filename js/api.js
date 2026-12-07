@@ -3,7 +3,7 @@
  * quotas, équipe, abonnements, super-admin) et les exécute dans le navigateur, sur la base locale.
  * Appel depuis les pages : `const r = await callable("createEvent")({...})` -> `r.data`.
  */
-import { raw_ as db, Timestamp, fail, newId, currentUser, findAuthUser, createAuthUser, deleteAuthUser } from "./localdb.js";
+import { raw_ as db, Timestamp, fail, newId, currentUser, findAuthUser, createAuthUser, deleteAuthUser, verifyAuthPassword, setAuthPassword } from "./localdb.js";
 import * as T from "./logic.js";
 import { sanitizeDraft, computeStats, sanitizeInsights } from "./logic.js";
 
@@ -84,6 +84,21 @@ const FUNCS = {
     if (first) ops.push(set(`${c.base}/Config/scanner`, { EvenementId: id, Maj: now() }));
     db.apply(ops);
     return { id, actif: first };
+  },
+
+  duplicateEvent(req) {
+    const c = ctx(req, "manage");
+    const eventId = String(req.data?.eventId || "");
+    const src = eventId ? db.get(`${c.base}/Evenements/${eventId}`) : null;
+    if (!src) throw fail("not-found", "Événement source introuvable.");
+    const n = db.count(c.base + "/Evenements");
+    if (!T.checkLimit(c.limits.evenements, n, 1).ok) {
+      throw fail("resource-exhausted", `Limite de votre plan atteinte : ${c.limits.evenements} événement(s).`);
+    }
+    const copy = T.duplicateEventPayload(src);
+    const id = newId();
+    db.apply([set(`${c.base}/Evenements/${id}`, { ...copy, Actif: false, DateCreation: now() })]);
+    return { id, nom: copy.Nom };
   },
 
   createTickets(req) {
@@ -173,6 +188,101 @@ const FUNCS = {
       billets: (db.get(`${c.base}/Usage/${T.periodKey(c.org, t)}`) || {}).billets || 0,
       ia: (db.get(`${c.base}/Usage/${T.monthKey(t)}`) || {}).ia || 0,
     };
+  },
+
+  /* ---------- Profil & sécurité du compte ---------- */
+  myProfile(req) {
+    if (!req.auth) throw fail("unauthenticated", "Connexion requise.");
+    const u = db.get("Utilisateurs/" + req.auth.uid);
+    const sup = db.get("Superadmins/" + req.auth.uid);
+    if (!u && !sup) throw fail("not-found", "Profil introuvable.");
+    const t = Date.now();
+    if (u) {
+      const base = org$(u.OrgId);
+      const org = db.get(base);
+      const mem = db.get(`${base}/Membres/${req.auth.uid}`);
+      const st = org ? T.accessState({ ...org, AccesFin: ms(org.AccesFin) }, t) : null;
+      return {
+        uid: req.auth.uid,
+        email: req.auth.email,
+        nom: u.Nom || mem?.Nom || "",
+        telephone: u.Telephone || mem?.Telephone || "",
+        poste: u.Poste || mem?.Poste || "",
+        role: u.Role,
+        isSuper: !!sup,
+        org: org
+          ? {
+              id: u.OrgId,
+              nom: org.Nom,
+              plan: org.Plan,
+              planDemande: org.PlanDemande || null,
+              accesFin: ms(org.AccesFin),
+              suspendu: !!org.Suspendu,
+              etat: st.reason,
+              joursRestants: st.joursRestants,
+              limites: T.limitsOf(org),
+              usage: {
+                evenements: db.count(base + "/Evenements"),
+                agents: db.list(base + "/Membres").filter(([, m]) => m.Role === "agent").length,
+                billets: (db.get(`${base}/Usage/${T.periodKey(org, t)}`) || {}).billets || 0,
+                ia: (db.get(`${base}/Usage/${T.monthKey(t)}`) || {}).ia || 0,
+              },
+            }
+          : null,
+      };
+    }
+    return {
+      uid: req.auth.uid,
+      email: req.auth.email,
+      nom: sup.Nom || "",
+      telephone: sup.Telephone || "",
+      poste: sup.Poste || "Super-administrateur plateforme",
+      role: "superadmin",
+      isSuper: true,
+      org: null,
+    };
+  },
+
+  updateProfile(req) {
+    if (!req.auth) throw fail("unauthenticated", "Connexion requise.");
+    const u = db.get("Utilisateurs/" + req.auth.uid);
+    const sup = db.get("Superadmins/" + req.auth.uid);
+    if (!u && !sup) throw fail("not-found", "Profil introuvable.");
+    const clean = (v, max) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, max);
+    const nom = clean(req.data?.nom, 80);
+    const telephone = clean(req.data?.telephone, 30);
+    const poste = clean(req.data?.poste, 80);
+    const ops = [];
+    let orgNomOut;
+    if (u) {
+      ops.push(upd("Utilisateurs/" + req.auth.uid, { Nom: nom, Telephone: telephone, Poste: poste }));
+      if (db.get(`${org$(u.OrgId)}/Membres/${req.auth.uid}`)) {
+        ops.push(upd(`${org$(u.OrgId)}/Membres/${req.auth.uid}`, { Nom: nom, Telephone: telephone, Poste: poste }));
+      }
+      if (req.data?.orgNom !== undefined) {
+        if (u.Role !== "proprietaire") throw fail("permission-denied", "Seul le propriétaire peut renommer l'organisation.");
+        const orgNom = clean(req.data.orgNom, 80);
+        if (orgNom.length < 2) throw fail("invalid-argument", "Le nom de l'organisation doit contenir au moins 2 caractères.");
+        ops.push(upd(org$(u.OrgId), { Nom: orgNom }));
+        orgNomOut = orgNom;
+      }
+    }
+    if (sup) {
+      ops.push(upd("Superadmins/" + req.auth.uid, { Nom: nom, Telephone: telephone, Poste: poste }));
+    }
+    db.apply(ops);
+    return { ok: true, nom, telephone, poste, orgNom: orgNomOut };
+  },
+
+  changePassword(req) {
+    if (!req.auth) throw fail("unauthenticated", "Connexion requise.");
+    const cur = String(req.data?.currentPassword || "");
+    const next = String(req.data?.newPassword || "");
+    if (!cur) throw fail("invalid-argument", "Indiquez votre mot de passe actuel.");
+    if (!verifyAuthPassword(req.auth.uid, cur)) throw fail("permission-denied", "Mot de passe actuel incorrect.");
+    if (next.length < 6) throw fail("invalid-argument", "Le nouveau mot de passe doit contenir au moins 6 caractères.");
+    setAuthPassword(req.auth.uid, next);
+    return { ok: true };
   },
 
   /* ---------- Assistant IA (simulé localement, sans appel externe) ---------- */

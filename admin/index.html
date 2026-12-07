@@ -11,8 +11,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Admin billets" />
-    <meta name="theme-color" content="#f5f3f9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121019" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
     <title>Administration des billets</title>
     <link
       rel="stylesheet"
@@ -22,32 +22,32 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
       /* =====================================================================
-         Design « Jacaranda » : violet des jacarandas de Tana en accent,
+         Design « Cobalt Slate » : bleu cobalt exécutif, ardoise nette,
          vert = entrée OK, rouge = refusé (jamais utilisés comme décor).
          Titres : Khand (condensé, façon billet) · Texte : Hind · N° : Fragment Mono
          ===================================================================== */
       :root {
-        --bg: #f5f3f9;
+        --bg: #f6f8fb;
         --surface: #ffffff;
-        --sunk: #efecf6;
-        --ink: #1c1730;
-        --muted: #655e7d;
-        --line: #e2deec;
-        --brand: #5b3bd8;
-        --brand-strong: #4a2bc0;
-        --brand-soft: #ebe5fd;
+        --sunk: #eef2f7;
+        --ink: #0f172a;
+        --muted: #475569;
+        --line: #e2e8f0;
+        --brand: #1d4ed8;
+        --brand-strong: #1e40af;
+        --brand-soft: #dbeafe;
         --on-brand: #ffffff;
-        --ok: #0a7a43;
-        --okbg: #dcf3e5;
-        --ko: #c0261b;
-        --kobg: #fde6e3;
-        --wait: #8a5a00;
-        --waitbg: #fbefcf;
-        --ring: color-mix(in srgb, var(--brand) 40%, transparent);
+        --ok: #047857;
+        --okbg: #d1fae5;
+        --ko: #b91c1c;
+        --kobg: #fee2e2;
+        --wait: #b45309;
+        --waitbg: #fef3c7;
+        --ring: color-mix(in srgb, var(--brand) 36%, transparent);
         --shadow:
-          0 1px 2px rgba(28, 23, 48, 0.05),
-          0 10px 30px -18px rgba(40, 24, 110, 0.28);
-        --shadow-lg: 0 30px 70px -24px rgba(30, 16, 80, 0.45);
+          0 1px 2px rgba(15, 23, 42, 0.05),
+          0 10px 30px -18px rgba(15, 23, 42, 0.18);
+        --shadow-lg: 0 30px 70px -24px rgba(15, 23, 42, 0.36);
         --r: 14px;
         --r-lg: 20px;
         --f-head: Khand, "Arial Narrow", system-ui, sans-serif;
@@ -57,25 +57,25 @@
         color-scheme: light;
       }
       :root[data-theme="dark"] {
-        --bg: #121019;
-        --surface: #1b1826;
-        --sunk: #16131f;
-        --ink: #eeebf7;
-        --muted: #a59fbc;
-        --line: #2e2a42;
-        --brand: #a690ff;
-        --brand-strong: #bba9ff;
-        --brand-soft: #2a2348;
-        --on-brand: #170f36;
-        --ok: #5fd69c;
-        --okbg: #123826;
-        --ko: #ff8f86;
-        --kobg: #441e1b;
-        --wait: #f1c76b;
-        --waitbg: #3a2e10;
+        --bg: #0b1120;
+        --surface: #111827;
+        --sunk: #0f172a;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --line: #1e293b;
+        --brand: #60a5fa;
+        --brand-strong: #93c5fd;
+        --brand-soft: #1e293b;
+        --on-brand: #0b1120;
+        --ok: #34d399;
+        --okbg: #064e3b;
+        --ko: #f87171;
+        --kobg: #450a0a;
+        --wait: #fbbf24;
+        --waitbg: #451a03;
         --shadow:
-          0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
-        --shadow-lg: 0 30px 70px -20px rgba(0, 0, 0, 0.8);
+          0 1px 2px rgba(0, 0, 0, 0.45), 0 16px 40px -20px rgba(0, 0, 0, 0.72);
+        --shadow-lg: 0 30px 70px -20px rgba(0, 0, 0, 0.85);
         color-scheme: dark;
       }
       * {
@@ -467,43 +467,59 @@
 
       /* ===== Champs ===== */
       input,
-      select {
+      select,
+      textarea {
         font: inherit;
-        font-size: 16px;
-        min-height: 48px;
-        padding: 11px 14px 9px;
-        border-radius: 12px;
+        font-size: 15.5px;
+        min-height: 46px;
+        padding: 10px 14px 9px;
+        border-radius: 11px;
         border: 1px solid var(--line);
-        background: var(--surface);
+        background: var(--sunk);
         color: var(--ink);
         min-width: 0;
         width: 100%;
         transition:
+          background 0.15s,
           border-color 0.15s,
           box-shadow 0.15s;
       }
+      textarea {
+        min-height: 84px;
+        resize: vertical;
+        line-height: 1.5;
+      }
       input:hover,
-      select:hover {
-        border-color: color-mix(in srgb, var(--muted) 40%, var(--line));
+      select:hover,
+      textarea:hover {
+        border-color: color-mix(in srgb, var(--muted) 42%, var(--line));
       }
       select {
         appearance: none;
         -webkit-appearance: none;
         padding-right: 36px;
         cursor: pointer;
+        background-color: var(--sunk);
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23857ea0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
         background-repeat: no-repeat;
         background-position: right 13px center;
       }
-      input::placeholder {
+      input::placeholder,
+      textarea::placeholder {
         color: var(--muted);
-        opacity: 0.75;
+        opacity: 0.78;
       }
       input:focus,
-      select:focus {
+      select:focus,
+      textarea:focus {
         outline: none;
+        background-color: var(--surface);
         border-color: var(--brand);
-        box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent);
+      }
+      input[readonly] {
+        opacity: 0.78;
+        cursor: default;
       }
       label {
         display: flex;
@@ -512,6 +528,12 @@
         font-size: 0.875rem;
         font-weight: 600;
         color: var(--ink);
+      }
+      .field-hint {
+        font-size: 0.8125rem;
+        font-weight: 400;
+        color: var(--muted);
+        line-height: 1.35;
       }
 
       /* ===== Cartes ===== */
@@ -768,32 +790,111 @@
         color: var(--muted);
       }
 
-      /* ===== Connexion ===== */
+      /* ===== Connexion (écran scindé image à gauche, formulaire à droite) ===== */
       .auth {
         min-height: 100svh;
         display: grid;
-        place-items: center;
-        padding: 24px 16px;
-        background:
-          radial-gradient(
-            120% 70% at 50% -10%,
-            color-mix(in srgb, var(--brand) 22%, transparent),
-            transparent 60%
-          ),
-          var(--bg);
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+        background: var(--surface);
+      }
+      .auth-media {
+        position: relative;
+        min-height: 100svh;
+        overflow: hidden;
+        background: linear-gradient(145deg, #2b1866 0%, #150e2e 100%);
+      }
+      .auth-media img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .auth-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(16, 10, 34, 0.16) 0%,
+          rgba(16, 10, 34, 0.48) 52%,
+          rgba(14, 8, 28, 0.92) 100%
+        );
+      }
+      .auth-cap {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: clamp(28px, 4.5vw, 52px);
+        color: #f7f4ff;
+        max-width: 560px;
+      }
+      .auth-kicker {
+        margin: 0 0 10px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #d7cbff;
+      }
+      .auth-cap h2 {
+        font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+        line-height: 1.04;
+        margin: 0 0 12px;
+        color: #ffffff;
+        text-wrap: balance;
+      }
+      .auth-cap p {
+        margin: 0 0 16px;
+        color: rgba(244, 240, 254, 0.88);
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+      .auth-meta {
+        font-size: 0.875rem;
+        color: rgba(235, 229, 253, 0.8);
+      }
+      .auth-panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(24px, 5vw, 56px);
+        background: var(--surface);
       }
       .auth-card {
-        width: min(100%, 420px);
-        padding: 30px 28px 26px;
-        box-shadow: var(--shadow-lg);
+        width: min(100%, 440px);
+        margin-inline: auto;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
         position: relative;
       }
+      .auth-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 24px;
+        font-size: 0.875rem;
+      }
+      .auth-top a {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .auth-top a:hover {
+        color: var(--brand);
+        text-decoration: underline;
+      }
       .auth-card .brand {
-        padding: 0 0 6px;
-        font-size: 2.1rem;
+        padding: 0 0 8px;
+        font-size: 2.05rem;
         flex-direction: column;
         align-items: flex-start;
-        gap: 18px;
+        gap: 16px;
       }
       .auth-card .brand::before {
         width: 52px;
@@ -814,13 +915,30 @@
         display: flex;
         flex-direction: column;
         gap: 16px;
-        margin-top: 4px;
+        margin-top: 8px;
       }
       #lbtn {
         width: 100%;
         min-height: 52px;
         font-size: 1.0625rem;
         margin-top: 4px;
+      }
+      @media (max-width: 919px) {
+        .auth {
+          grid-template-columns: 1fr;
+        }
+        .auth-media {
+          min-height: 220px;
+          max-height: 260px;
+        }
+        .auth-cap p,
+        .auth-meta {
+          display: none;
+        }
+        .auth-panel {
+          justify-content: flex-start;
+          padding: 24px 18px 36px;
+        }
       }
 
       /* ===== Animation de succès (coche) ===== */
@@ -940,11 +1058,13 @@
         margin: 0 auto;
       }
       #create,
-      #team {
-        max-width: 860px;
+      #team,
+      #profile {
+        max-width: 960px;
       }
       #dash,
-      section#mod {
+      section#mod,
+      section#profile {
         display: flex;
         flex-direction: column;
         gap: 18px;
@@ -1304,20 +1424,48 @@
       }
       .form {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-        gap: 14px;
-        align-items: end;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 16px;
+        align-items: start;
       }
-      .form > button {
-        min-height: 48px;
+      .form .span-full {
+        grid-column: 1 / -1;
+      }
+      .form .span-2 {
+        grid-column: span 2;
+      }
+      @media (max-width: 680px) {
+        .form .span-2 {
+          grid-column: 1 / -1;
+        }
+      }
+      .form-actions {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 14px;
+        margin-top: 4px;
+        border-top: 1px solid var(--line);
+      }
+      .form-actions .note {
+        margin: 0;
+        flex: 1 1 220px;
+      }
+      .form-actions button[type="submit"] {
+        min-height: 46px;
+        padding-inline: 22px;
       }
       .fs-title {
         grid-column: 1 / -1;
-        margin: 0;
+        margin: 6px 0 -2px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--line);
         font-size: 1.15rem;
-        color: var(--muted);
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
+        color: var(--ink);
+        letter-spacing: 0.005em;
       }
       .note {
         margin: 12px 0 0;
@@ -1734,11 +1882,11 @@
 
       /* ===== IA + catégories ===== */
       .aibox {
-        border: 1px dashed color-mix(in srgb, var(--brand) 55%, transparent);
-        background: color-mix(in srgb, var(--brand-soft) 55%, transparent);
-        border-radius: 14px;
-        padding: 14px;
-        margin: 0 0 16px;
+        border: 1px solid color-mix(in srgb, var(--brand) 28%, var(--line));
+        background: color-mix(in srgb, var(--brand-soft) 45%, var(--surface));
+        border-radius: 16px;
+        padding: 16px 18px;
+        margin: 0 0 18px;
         display: grid;
         gap: 10px;
         justify-items: start;
@@ -1750,10 +1898,10 @@
         width: 100%;
         margin-top: 6px;
         font: inherit;
-        padding: 10px 12px;
-        border-radius: 10px;
+        padding: 10px 13px;
+        border-radius: 11px;
         border: 1px solid var(--line);
-        background: var(--surface, var(--bg));
+        background: var(--surface);
         color: inherit;
         resize: vertical;
       }
@@ -1761,17 +1909,11 @@
         margin: 0;
       }
       .aitag {
-        justify-self: start;
-        width: fit-content;
         display: inline-block;
-        padding: 2px 8px 1px;
-        border-radius: 999px;
-        font-size: 0.75rem;
-        font-weight: 800;
-        letter-spacing: 0.06em;
-        background: var(--brand);
-        color: #fff;
-        vertical-align: 1px;
+        color: var(--brand);
+        font-weight: 700;
+        font-size: 0.875rem;
+        margin-right: 6px;
       }
       .aibox .note {
         margin: 0;
@@ -1826,23 +1968,196 @@
         word-break: break-all;
       }
     
-      .orgname { margin: -6px 0 10px; padding: 0 4px; font-size: .8rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .orgbar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0 0 14px; padding: 10px 14px; border-radius: var(--r); background: var(--brand-soft); color: var(--ink); border: 1px solid var(--line); }
+      .orgname { margin: -6px 0 10px; padding: 0 8px; font-size: .84rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .side-sub {
+        margin-top: auto;
+        margin-bottom: 10px;
+        padding: 12px;
+        border-radius: 13px;
+        background: var(--sunk);
+        border: 1px solid var(--line);
+        display: grid;
+        gap: 8px;
+        font-size: 0.84rem;
+      }
+      .side-sub.ko { background: var(--kobg); border-color: color-mix(in srgb, var(--ko) 30%, var(--line)); }
+      .side-sub.wait { background: var(--waitbg); border-color: color-mix(in srgb, var(--wait) 30%, var(--line)); }
+      .side-sub-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+      .side-sub-top strong { font-family: var(--f-head); font-size: 1.05rem; color: var(--ink); }
+      .side-sub-days { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--brand); }
+      .side-sub.ko .side-sub-days { color: var(--ko); }
+      .side-sub.wait .side-sub-days { color: var(--wait); }
+      .side-sub-bar { height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden; }
+      .side-sub-bar i { display: block; height: 100%; border-radius: 99px; background: var(--brand); transition: width 0.3s ease; }
+      .side-sub.ko .side-sub-bar i { background: var(--ko); }
+      .side-sub.wait .side-sub-bar i { background: var(--wait); }
+      .side-sub-meta { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; display: flex; justify-content: space-between; gap: 6px; }
+      .side-sub-btn {
+        width: 100%;
+        min-height: 36px;
+        padding: 5px 10px;
+        font-size: 0.82rem;
+        border-radius: 9px;
+      }
+      .sidebar .side-foot { margin-top: 0; }
+      .orgbar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0 0 14px; padding: 11px 14px; border-radius: var(--r); background: var(--brand-soft); color: var(--ink); border: 1px solid var(--line); }
       .orgbar.ko { background: var(--kobg); color: var(--ko); }
       .orgbar.wait { background: var(--waitbg); color: var(--wait); }
-      .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 8px 0 14px; }
-      .plan { border: 1px solid var(--line); border-radius: var(--r); padding: 14px; background: var(--surface); display: grid; gap: 8px; align-content: start; }
-      .plan.cur { border-color: var(--brand); box-shadow: 0 0 0 2px var(--ring); }
-      .plan h3 { margin: 0; }
-      .plan .pr { font-weight: 700; font-size: 1.15rem; }
-      .plan .pr small { font-weight: 400; color: var(--muted); }
-      .plan ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .9rem; }
-      .uses { display: grid; gap: 10px; margin: 8px 0 14px; }
-      .use { display: grid; grid-template-columns: minmax(130px, 200px) 1fr auto; gap: 10px; align-items: center; }
-      h3.sub { margin: 14px 0 0; font-size: 1rem; }
-      @media (max-width: 600px) { .use { grid-template-columns: 1fr; gap: 4px; } }
+
+      /* ===== Abonnement : synthèse + quotas restants + plans ===== */
+      .bill-summary {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin: 14px 0 18px;
+      }
+      @media (max-width: 900px) { .bill-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 520px) { .bill-summary { grid-template-columns: 1fr; } }
+      .bill-stat {
+        background: var(--sunk);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 13px 15px;
+        display: grid;
+        gap: 3px;
+      }
+      .bill-stat span { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+      .bill-stat b { font-family: var(--f-head); font-size: 1.5rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+      .bill-stat small { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .bill-stat.ok b { color: var(--ok); }
+      .bill-stat.ko b { color: var(--ko); }
+      .bill-stat.wait b { color: var(--wait); }
+      .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 10px 0 16px; }
+      .plan { border: 1px solid var(--line); border-radius: var(--r); padding: 16px; background: var(--surface); display: grid; gap: 10px; align-content: start; }
+      .plan.cur { border-color: var(--brand); box-shadow: 0 0 0 2px var(--ring); background: color-mix(in srgb, var(--brand-soft) 24%, var(--surface)); }
+      .plan h3 { margin: 0; font-size: 1.35rem; }
+      .plan .pr { font-weight: 700; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+      .plan .pr small { font-weight: 400; color: var(--muted); font-size: 0.88rem; }
+      .plan ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+      .uses { display: grid; gap: 12px; margin: 10px 0 18px; }
+      .use { display: grid; grid-template-columns: minmax(150px, 210px) 1fr minmax(140px, auto); gap: 12px; align-items: center; }
+      .use-num { text-align: right; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+      .use-num small { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+      h3.sub { margin: 18px 0 4px; font-size: 1.15rem; }
+      @media (max-width: 640px) { .use { grid-template-columns: 1fr; gap: 4px; } .use-num { text-align: left; } }
+
+      /* ===== Profil utilisateur ===== */
+      .prof-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .prof-id { display: flex; align-items: center; gap: 14px; min-width: 0; }
+      .prof-avatar {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: var(--brand-soft);
+        color: var(--brand);
+        font-family: var(--f-head);
+        font-weight: 700;
+        font-size: 1.5rem;
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .prof-meta h2 { margin: 0 0 2px; font-size: 1.45rem; }
+      .prof-meta p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+      .prof-sub-summary {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .prof-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+      @media (max-width: 860px) { .prof-grid { grid-template-columns: 1fr; } }
+      .kpi b, td, .rate-card { font-variant-numeric: tabular-nums; }
+      .analytics-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      @media (max-width: 860px) { .analytics-grid { grid-template-columns: 1fr; } }
+      .analytics-card h2 { font-size: 1.2rem; margin: 0 0 4px; }
+      .hchart {
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        height: 120px;
+        padding: 12px 0 4px;
+        border-bottom: 1px solid var(--line);
+      }
+      .hbar {
+        flex: 1;
+        min-width: 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        height: 100%;
+        justify-content: flex-end;
+      }
+      .hbar i {
+        display: block;
+        width: 100%;
+        max-width: 28px;
+        border-radius: 6px 6px 2px 2px;
+        background: var(--brand);
+        min-height: 4px;
+        transition: height 0.2s ease;
+      }
+      .hbar span {
+        font-size: 0.72rem;
+        color: var(--muted);
+        font-family: var(--f-mono);
+      }
+      .feed-list {
+        display: grid;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .feed-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: var(--sunk);
+        font-size: 0.875rem;
+      }
+      .feed-item small { color: var(--muted); }
+      .agent-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px dashed var(--line);
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .agent-list b { color: var(--ink); }
+      .pass-qr-wrap {
+        display: inline-grid;
+        place-items: center;
+        padding: 12px;
+        background: #ffffff;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        margin: 12px auto 6px;
+      }
     </style>
-    <link rel="stylesheet" href="../css/auth.css" />
     <script>
       // Applique le thème (choix enregistré ou système) avant le rendu : évite tout flash
       (function () {
@@ -1869,76 +2184,108 @@
     </div>
 
     <!-- ===== Connexion ===== -->
-    <div class="auth auth-split" id="auth" hidden>
-      <div class="auth-shell">
-        <aside class="auth-visual">
-          <div class="auth-brand">
-            <span class="mark">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16" stroke-linecap="round" />
-              </svg>
-            </span>
-            <span>Billetterie QR<small>Espace organisateur</small></span>
+    <div class="auth" id="auth" hidden>
+      <div class="auth-media">
+        <img
+          src="../src/assets/images/auth_organizer_venue_1796637453533.jpg"
+          alt="Salle de concert prête avant l'ouverture des portes"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        />
+        <div class="auth-scrim" aria-hidden="true"></div>
+        <div class="auth-cap">
+          <p class="auth-kicker">Billetterie QR · Administration</p>
+          <h2>Pilotez vos événements et vos billets en temps réel.</h2>
+          <p>
+            Créez vos catégories, générez des billets PDF avec QR code unique et
+            suivez le rythme des entrées à la porte.
+          </p>
+          <div class="auth-meta">
+            Quotas par catégorie · Modèles PDF · Suivi en direct
           </div>
-          <div class="auth-art" data-auth-art></div>
-          <div class="auth-copy">
-            <h2>Vos billets, vos entrées, en direct.</h2>
-            <p>Préparez les événements, générez les QR codes et suivez chaque validation depuis un seul tableau de bord.</p>
-            <ul class="auth-points">
-              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>Événements & billets</li>
-              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>Contrôle en temps réel</li>
-              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>Équipe & rôles</li>
-            </ul>
+        </div>
+      </div>
+      <div class="auth-panel">
+        <div class="auth-card">
+          <div class="auth-top">
+            <a href="../">← Accueil</a>
+            <a href="../scanner/">Ouvrir le scanner</a>
           </div>
-        </aside>
-        <div class="auth-panel">
-          <div class="auth-card card">
-            <div class="auth-head">
-              <p class="auth-kicker">Connexion</p>
-              <h2>Heureux de vous revoir</h2>
-              <p>Entrez vos identifiants pour ouvrir votre administration.</p>
-            </div>
-            <form id="login">
-              <label
-                >E-mail<input
-                  type="email"
-                  id="email"
+          <div class="brand">Administration des billets</div>
+          <p class="note">
+            Espace organisateur : préparez les billets et suivez les entrées en
+            direct.
+          </p>
+          <form id="login">
+            <label
+              >E-mail<input
+                type="email"
+                id="email"
+                placeholder="vous@exemple.com"
+                required
+                autocomplete="username"
+            /></label>
+            <label
+              >Mot de passe<span class="pw"
+                ><input
+                  type="password"
+                  id="pwd"
+                  placeholder="••••••"
                   required
-                  autocomplete="username"
-              /></label>
-              <label
-                >Mot de passe<span class="pw"
-                  ><input
-                    type="password"
-                    id="pwd"
-                    required
-                    autocomplete="current-password" /><button
-                    type="button"
-                    class="pw-eye"
-                    data-for="pwd"
-                    aria-pressed="false"
-                    title="Afficher le mot de passe"
-                  >
-                    Afficher</button
-                  ></span
-                ></label
-              >
-              <button type="submit" id="lbtn">Se connecter</button>
-            </form>
-            <p id="err" role="alert"></p>
-            <p class="note" style="margin-top: 12px">Pas encore d'organisation ? <a href="../inscription/">Essai gratuit de 14 jours</a></p>
-          </div>
+                  autocomplete="current-password" /><button
+                  type="button"
+                  class="pw-eye"
+                  data-for="pwd"
+                  aria-pressed="false"
+                  title="Afficher le mot de passe"
+                >
+                  Afficher</button
+                ></span
+              ></label
+            >
+            <button type="submit" id="lbtn">Se connecter</button>
+          </form>
+          <p id="err" role="alert"></p>
+          <p class="note" style="margin-top: 14px">
+            Pas encore d'organisation ?
+            <a href="../inscription/">Essai gratuit de 14 jours</a>
+          </p>
         </div>
       </div>
     </div>
 
     <!-- Compte sans organisation (agent, super-admin, ou compte orphelin) -->
     <div class="auth" id="noorg" hidden>
-      <div class="auth-card card">
-        <div class="brand" id="noorgTitle">Aucune organisation</div>
-        <p class="note" id="noorgText"></p>
-        <div id="noorgLinks" style="display: grid; gap: 8px"></div>
-        <button type="button" class="ghost" id="noorgOut" style="margin-top: 10px">Se déconnecter</button>
+      <div class="auth-media">
+        <img
+          src="../src/assets/images/auth_organizer_venue_1796637453533.jpg"
+          alt="Salle de concert prête avant l'ouverture des portes"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        />
+        <div class="auth-scrim" aria-hidden="true"></div>
+        <div class="auth-cap">
+          <p class="auth-kicker">Billetterie QR · Accès</p>
+          <h2>Redirection vers votre espace adapté.</h2>
+        </div>
+      </div>
+      <div class="auth-panel">
+        <div class="auth-card">
+          <div class="auth-top">
+            <a href="../">← Accueil</a>
+          </div>
+          <div class="brand" id="noorgTitle">Aucune organisation</div>
+          <p class="note" id="noorgText"></p>
+          <div id="noorgLinks" style="display: grid; gap: 8px"></div>
+          <button
+            type="button"
+            class="ghost"
+            id="noorgOut"
+            style="margin-top: 12px"
+          >
+            Se déconnecter
+          </button>
+        </div>
       </div>
     </div>
 
@@ -2046,7 +2393,9 @@
             >Équipe
           </button>
           <button data-tab="bill" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M3 10h18M7 15h3" /></svg>Abonnement</button>
+          <button data-tab="profile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" /><path d="M5 19.5c1.5-3.2 4-4.5 7-4.5s5.5 1.3 7 4.5" stroke-linecap="round" /></svg>Mon profil</button>
         </nav>
+        <div class="side-sub" id="sideSub" hidden></div>
         <div class="side-foot">
           <button class="ghost" id="install" hidden>Installer l'app</button>
           <button class="ghost" id="logout">Se déconnecter</button>
@@ -2213,8 +2562,24 @@
               ></p>
             </div>
 
+            <div class="analytics-grid" id="analyticsGrid">
+              <div class="card analytics-card">
+                <h2>Flux des entrées par heure</h2>
+                <p class="note" style="margin: 0">Répartition horaire des validations (heure locale UTC+3).</p>
+                <div class="hchart" id="hourlyChart"></div>
+                <p class="note" id="hourlyEmpty" hidden style="margin: 10px 0 0">Aucune entrée validée pour l'instant.</p>
+              </div>
+              <div class="card analytics-card">
+                <h2>Derniers passages à l'entrée</h2>
+                <p class="note" style="margin: 0">Mises à jour en direct depuis les scanners.</p>
+                <div class="feed-list" id="liveFeed"></div>
+                <p class="note" id="feedEmpty" hidden style="margin: 10px 0 0">Aucun passage enregistré.</p>
+                <div class="agent-list" id="agentStats" hidden></div>
+              </div>
+            </div>
+
             <div class="card aibox" id="insBox">
-              <h2><span class="aitag">IA</span> Analyse de l'événement</h2>
+              <h2><span class="aitag">Assistant IA ·</span> Analyse de l'événement</h2>
               <p class="note" style="margin: 0 0 10px; display: block">
                 Résumé et conseils à partir des ventes et des entrées réelles de
                 l'événement choisi en haut.
@@ -2331,7 +2696,7 @@
             </p>
             <div class="aibox" id="aiBox">
               <label for="aiDesc"
-                ><span class="aitag">IA</span> Décrivez votre événement, l'IA
+                ><span class="aitag">Assistant IA ·</span> Décrivez votre événement, l'IA
                 prépare la fiche et les catégories de billets
                 <textarea
                   id="aiDesc"
@@ -2346,7 +2711,8 @@
               <p class="note" id="aiDraftMsg" role="status"></p>
             </div>
             <form class="form" id="evForm">
-              <label
+              <h3 class="fs-title">Informations de l'événement</h3>
+              <label class="span-2"
                 >Nom de l'événement<input
                   id="evNom"
                   required
@@ -2370,23 +2736,25 @@
                   step="1"
                   inputmode="numeric"
                   placeholder="Illimitée"
-              /></label>
-              <label style="grid-column: 1 / -1"
+              /><span class="field-hint">Laissez vide pour ne pas plafonner.</span></label>
+              <label class="span-full"
                 >Description (facultatif)<input
                   id="evDesc"
                   maxlength="300"
                   placeholder="Quelques mots sur l'événement"
               /></label>
-              <div id="evCats" class="chips" style="grid-column: 1 / -1" hidden></div>
-              <button type="submit" id="evBtn">Créer l'événement</button>
+              <div id="evCats" class="chips span-full" hidden></div>
+              <div class="form-actions">
+                <p class="note" id="evMsg" role="status"></p>
+                <button type="submit" id="evBtn">Créer l'événement</button>
+              </div>
             </form>
-            <p class="note" id="evMsg" role="status"></p>
             <div class="warn" id="orphanBox" hidden>
               <span id="orphanTxt"></span>
               <select id="orphanEv" aria-label="Événement de rattachement"></select>
               <button type="button" class="sm" id="orphanBtn">Rattacher</button>
             </div>
-            <div class="scroll">
+            <div class="scroll" style="margin-top: 18px">
               <table class="stack">
                 <thead>
                   <tr>
@@ -2412,22 +2780,22 @@
             <p class="lede">Choisissez le type, le prix et le nombre de billets. Chaque billet reçoit son propre QR code.</p>
             <p class="note" id="cEvNote" style="margin-top:-8px"></p>
             <form class="form" id="cform">
+              <label class="span-full"
+                >Événement concerné<select id="cEvent" required></select></label>
+              <div id="cCats" class="chips span-full" hidden></div>
               <label
-                >Événement<select id="cEvent" required></select></label>
-              <div id="cCats" class="chips" style="grid-column: 1 / -1" hidden></div>
-              <label
-                >Type<input id="cType" value="Standard" required list="types"
+                >Type de billet<input id="cType" value="Standard" required list="types" placeholder="Standard, VIP…"
               /></label>
               <datalist id="types"></datalist>
               <label
-                >Prix<input
+                >Prix (Ar)<input
                   id="cPrix"
                   type="number"
                   min="0"
                   step="any"
                   value="0"
                   required
-              /></label>
+              /><span class="field-hint">0 pour une invitation ou entrée gratuite.</span></label>
               <label
                 >Quantité<input
                   id="cQty"
@@ -2436,17 +2804,19 @@
                   max="2000"
                   value="1"
                   required
-              /></label>
-              <button type="submit" id="cBtn" disabled>Créer les billets</button>
+              /><span class="field-hint">Jusqu'à 2 000 billets par lot.</span></label>
+              <div class="form-actions">
+                <p class="note" id="cFmtNote"></p>
+                <button type="submit" id="cBtn" disabled>Créer les billets</button>
+              </div>
             </form>
-            <p class="note" id="cFmtNote" style="margin-top: 4px"></p>
             <div class="warn" id="cNeed" hidden>
               <span id="cNeedTxt"></span>
               <button type="button" class="sm" id="cNeedBtn" hidden>
                 Ajouter le modèle…
               </button>
             </div>
-            <div id="cResult" hidden>
+            <div id="cResult" hidden style="margin-top: 12px">
               <p class="note ok" id="cResTxt" style="margin-bottom: 8px"></p>
             </div>
           </section>
@@ -2724,11 +3094,12 @@
                 pour en créer un.
               </p>
               <form class="form" id="modForm" style="margin-top: 14px">
+                <h3 class="fs-title">Nouveau modèle</h3>
                 <label
-                  >Type<input id="mType" list="types" value="Standard" required
+                  >Type de billet<input id="mType" list="types" value="Standard" required
                 /></label>
                 <label
-                  >Prix<input
+                  >Prix (Ar)<input
                     id="mPrix"
                     type="number"
                     min="0"
@@ -2736,7 +3107,10 @@
                     value="0"
                     required
                 /></label>
-                <button type="submit" class="ghost">Créer un modèle</button>
+                <div class="form-actions">
+                  <span class="note" style="margin: 0">Importez ensuite le visuel et placez le QR code.</span>
+                  <button type="submit" class="ghost">Créer un modèle</button>
+                </div>
               </form>
             </div>
 
@@ -2872,6 +3246,7 @@
             <h2>Équipe</h2>
             <p class="lede">Les <b>agents de contrôle</b> se connectent au scanner pour valider les billets. Les <b>organisateurs</b> gèrent événements, billets et modèles (le propriétaire seul gère l'abonnement).</p>
             <form class="form" id="tForm">
+              <h3 class="fs-title">Ajouter un membre</h3>
               <label
                 >Rôle<select id="tRole"><option value="agent">Agent de contrôle</option><option value="organisateur">Organisateur</option></select></label
               >
@@ -2879,6 +3254,7 @@
                 >E-mail<input
                   id="tEmail"
                   type="email"
+                  placeholder="membre@exemple.com"
                   required
                   autocomplete="off"
               /></label>
@@ -2888,6 +3264,7 @@
                     id="tPwd"
                     type="password"
                     minlength="6"
+                    placeholder="••••••"
                     required
                     autocomplete="off" /><button
                     type="button"
@@ -2900,14 +3277,16 @@
                   ></span
                 ></label
               >
-              <button type="submit" id="tBtn">Ajouter</button>
+              <div class="form-actions">
+                <p class="note" id="tMsg" role="status"></p>
+                <button type="submit" id="tBtn">Ajouter le membre</button>
+              </div>
             </form>
-            <p class="note" id="tMsg" role="status"></p>
-            <div class="scroll">
+            <div class="scroll" style="margin-top: 16px">
               <table class="stack">
                 <thead>
                   <tr>
-                    <th>E-mail</th>
+                    <th>Membre</th>
                     <th>Rôle</th>
                     <th>Ajouté le</th>
                     <th></th>
@@ -2923,13 +3302,136 @@
 
           <!-- ===== Abonnement (propriétaire) ===== -->
           <section id="bill" class="card" hidden>
-            <h2>Abonnement</h2>
+            <h2>Abonnement &amp; temps restant</h2>
             <p class="lede" id="billNow"></p>
-            <h3 class="sub">Utilisation</h3>
+            <div class="bill-summary" id="billSummary"></div>
+            <h3 class="sub">Espace et quotas restants</h3>
             <div id="billUse" class="uses">Chargement…</div>
-            <h3 class="sub">Plans</h3>
+            <h3 class="sub">Changer de forfait</h3>
             <div id="billPlans" class="plans"></div>
             <p class="note">Le règlement se fait en dehors de l'application. Après votre demande, le plan est activé dès réception du paiement ; vos données sont conservées même si l'abonnement expire (lecture seule).</p>
+          </section>
+
+          <!-- ===== Mon profil ===== -->
+          <section id="profile" hidden>
+            <div class="card prof-head">
+              <div class="prof-id">
+                <div class="prof-avatar" id="profAvatar" aria-hidden="true">U</div>
+                <div class="prof-meta">
+                  <h2 id="profHeadName">Mon profil</h2>
+                  <p id="profHeadSub"></p>
+                </div>
+              </div>
+              <div class="prof-sub-summary" id="profSubSummary"></div>
+            </div>
+
+            <div class="prof-grid">
+              <div class="card">
+                <h2>Informations personnelles</h2>
+                <p class="lede">Ces coordonnées identifient votre compte au sein de l'organisation.</p>
+                <form class="form" id="profForm">
+                  <label
+                    >Nom complet<input
+                      id="profNom"
+                      maxlength="80"
+                      placeholder="Ex. Rakoto Jean"
+                  /></label>
+                  <label
+                    >Téléphone<input
+                      id="profTel"
+                      type="tel"
+                      maxlength="30"
+                      placeholder="+261 34 00 000 00"
+                  /></label>
+                  <label class="span-full"
+                    >Poste / fonction<input
+                      id="profPoste"
+                      maxlength="80"
+                      placeholder="Ex. Responsable billetterie"
+                  /></label>
+                  <label class="span-full"
+                    >Adresse e-mail<input
+                      id="profEmail"
+                      type="email"
+                      readonly
+                  /><span class="field-hint">L'adresse de connexion ne peut pas être modifiée ici.</span></label>
+                  <label class="span-full" id="profOrgWrap" hidden
+                    >Nom de l'organisation<input
+                      id="profOrgNom"
+                      maxlength="80"
+                      placeholder="Nom de votre structure"
+                  /><span class="field-hint">Visible sur les e-billets et dans la console.</span></label>
+                  <div class="form-actions">
+                    <p class="note" id="profMsg" role="status"></p>
+                    <button type="submit" id="profBtn">Enregistrer le profil</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card">
+                <h2>Sécurité du compte</h2>
+                <p class="lede">Mettez à jour votre mot de passe d'accès à l'administration.</p>
+                <form class="form" id="pwdForm">
+                  <label class="span-full"
+                    >Mot de passe actuel<span class="pw"
+                      ><input
+                        id="pwdCur"
+                        type="password"
+                        required
+                        autocomplete="current-password"
+                        placeholder="••••••" /><button
+                        type="button"
+                        class="pw-eye"
+                        data-for="pwdCur"
+                        aria-pressed="false"
+                      >
+                        Afficher</button
+                      ></span
+                    ></label
+                  >
+                  <label class="span-full"
+                    >Nouveau mot de passe (6 car. min.)<span class="pw"
+                      ><input
+                        id="pwdNew"
+                        type="password"
+                        minlength="6"
+                        required
+                        autocomplete="new-password"
+                        placeholder="••••••" /><button
+                        type="button"
+                        class="pw-eye"
+                        data-for="pwdNew"
+                        aria-pressed="false"
+                      >
+                        Afficher</button
+                      ></span
+                    ></label
+                  >
+                  <label class="span-full"
+                    >Confirmer le nouveau mot de passe<span class="pw"
+                      ><input
+                        id="pwdConf"
+                        type="password"
+                        minlength="6"
+                        required
+                        autocomplete="new-password"
+                        placeholder="••••••" /><button
+                        type="button"
+                        class="pw-eye"
+                        data-for="pwdConf"
+                        aria-pressed="false"
+                      >
+                        Afficher</button
+                      ></span
+                    ></label
+                  >
+                  <div class="form-actions">
+                    <p class="note" id="pwdMsg" role="status"></p>
+                    <button type="submit" id="pwdBtn">Changer le mot de passe</button>
+                  </div>
+                </form>
+              </div>
+            </div>
           </section>
         </div>
 
@@ -3013,6 +3515,7 @@
                 d="M16.5 5a3.2 3.2 0 1 1 0 6.2M18 14.8c2 .7 3.2 2.1 3.8 4.2"
               /></svg>Équipe</button>
           <button data-tab="bill" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M3 10h18M7 15h3" /></svg>Abo.</button>
+          <button data-tab="profile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" /><path d="M5 19.5c1.5-3.2 4-4.5 7-4.5s5.5 1.3 7 4.5" stroke-linecap="round" /></svg>Profil</button>
         </nav>
       </main>
     </div>
@@ -3041,14 +3544,12 @@
     </dialog>
 
     <!-- Modifier un événement -->
-    <dialog id="dlgEv">
+    <dialog id="dlgEv" style="width: min(94vw, 540px)">
       <h2>Modifier l'événement</h2>
-      <form id="evEditForm" style="display: grid; gap: 12px; text-align: left">
-        <label>Nom<input id="eeNom" required maxlength="80" /></label>
+      <form class="form" id="evEditForm" style="text-align: left; margin-top: 10px">
+        <label class="span-full">Nom<input id="eeNom" required maxlength="80" /></label>
         <label>Date<input id="eeDate" type="date" /></label>
-        <label>Lieu<input id="eeLieu" maxlength="80" /></label>
-        <label
-          >Capacité (billets max.)<input
+        <label>Capacité (billets max.)<input
             id="eeCap"
             type="number"
             min="1"
@@ -3056,11 +3557,14 @@
             inputmode="numeric"
             placeholder="Illimitée"
         /></label>
-        <label>Description<input id="eeDesc" maxlength="300" /></label>
-        <p class="note err" id="eeErr" role="alert"></p>
-        <div class="acts">
-          <button type="submit" id="eeOk">Enregistrer</button>
-          <button type="button" class="ghost" id="eeNo">Annuler</button>
+        <label class="span-full">Lieu<input id="eeLieu" maxlength="80" /></label>
+        <label class="span-full">Description<input id="eeDesc" maxlength="300" /></label>
+        <div class="form-actions">
+          <p class="note err" id="eeErr" role="alert"></p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <button type="button" class="ghost" id="eeNo">Annuler</button>
+            <button type="submit" id="eeOk">Enregistrer</button>
+          </div>
         </div>
       </form>
     </dialog>
@@ -3072,13 +3576,28 @@
       <div class="acts" id="aBtns"></div>
     </dialog>
 
-    <script type="module" src="../js/auth-visual.js"></script>
+    <!-- Aperçu E-billet & validation manuelle -->
+    <dialog id="dlgPass" style="text-align: center">
+      <h2 id="passTitle">E-billet</h2>
+      <p id="passSub" style="margin: 0"></p>
+      <div class="pass-qr-wrap" id="passQr"></div>
+      <p id="passMeta" style="font-family: var(--f-mono); font-size: 0.85rem; margin: 4px 0 0"></p>
+      <p id="passMsg" class="note" role="status" style="margin: 8px 0 0; justify-content: center"></p>
+      <div class="acts" style="justify-content: center">
+        <button type="button" id="passValBtn" style="background: var(--ok); color: #fff">Valider l'entrée</button>
+        <a class="btn ghost" id="passOpenLink" href="../billet/" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600">Ouvrir la page e-billet</a>
+        <button type="button" class="ghost" id="passCopyBtn">Copier le lien</button>
+        <button type="button" class="ghost" id="passCloseBtn">Fermer</button>
+      </div>
+    </dialog>
+
     <script type="module">
       import {
         getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut,
         getDb, getDoc, collection, doc, onSnapshot, updateDoc, setDoc, deleteDoc, writeBatch,
         serverTimestamp, query, orderBy, callable, PLANS_DATA, mountDemoHint, ready,
       } from "../js/backend.js";
+      import { buildIcsEvent, computeStats } from "../js/logic.js";
 
       await ready;
 
@@ -3098,11 +3617,15 @@
       const col = (n) => collection(db, "Organisations", ORG_ID, n);
       const dref = (n, id) => doc(db, "Organisations", ORG_ID, n, id);
       const createEventFn = callable("createEvent");
+      const duplicateEventFn = callable("duplicateEvent");
       const createTicketsFn = callable("createTickets");
       const addMemberFn = callable("addMember");
       const removeMemberFn = callable("removeMember");
       const requestPlanFn = callable("requestPlan");
       const myUsageFn = callable("myUsage");
+      const myProfileFn = callable("myProfile");
+      const updateProfileFn = callable("updateProfile");
+      const changePasswordFn = callable("changePassword");
       const $ = (id) => document.getElementById(id);
       const esc = (s) =>
         String(s ?? "").replace(
@@ -3428,6 +3951,36 @@
         const opt = $("tRole")?.querySelector('option[value="organisateur"]');
         if (opt) opt.hidden = opt.disabled = !owner;
       }
+      let lastUsage = null;
+      function renderSideSub() {
+        const el = $("sideSub");
+        if (!el || !ORG || !PLANS) return;
+        const acc = accessOf(ORG);
+        const lim = limitsOfOrg();
+        const totalDays = ORG.Plan === "essai" ? (PLANS.essai?.dureeJours || 14) : 30;
+        const pctTime = acc.open ? Math.min(100, Math.max(4, Math.round((acc.days / totalDays) * 100))) : 0;
+        const cls = !acc.open ? "side-sub ko" : (ORG.Plan === "essai" || acc.days <= 7 ? "side-sub wait" : "side-sub");
+        const dayLabel = !acc.open
+          ? (ORG.Suspendu ? "Suspendu" : "Expiré")
+          : `${acc.days} j restant${acc.days > 1 ? "s" : ""}`;
+        const usedT = lastUsage ? lastUsage.billets : null;
+        const maxT = lim.billets;
+        const remT = usedT !== null && maxT != null ? Math.max(0, maxT - usedT) : null;
+        const quotaTxt = maxT == null
+          ? "Billets illimités"
+          : remT !== null
+            ? `${fmtLim(remT)} billet${remT > 1 ? "s" : ""} restant${remT > 1 ? "s" : ""}`
+            : `Plafond : ${fmtLim(maxT)} billets`;
+        el.className = cls;
+        el.hidden = false;
+        el.innerHTML =
+          `<div class="side-sub-top"><strong>${esc(planName(ORG.Plan))}</strong><span class="side-sub-days">${esc(dayLabel)}</span></div>` +
+          `<div class="side-sub-bar"><i style="width:${pctTime}%"></i></div>` +
+          `<div class="side-sub-meta"><span>${esc(quotaTxt)}</span>${ORG.PlanDemande ? `<span>→ ${esc(planName(ORG.PlanDemande))}</span>` : ""}</div>` +
+          (ROLE === "proprietaire" ? `<button type="button" class="ghost sm side-sub-btn" id="sideSubBtn">Gérer l'abonnement</button>` : "");
+        const btn = $("sideSubBtn");
+        if (btn) btn.onclick = () => goTab("bill");
+      }
       function renderOrg() {
         if (!ORG) return;
         $("orgName").textContent = ORG.Nom + " · " + (ROLE_FR[ROLE] || "");
@@ -3445,29 +3998,55 @@
         }
         if (ORG.PlanDemande) html += " Demande de plan « " + esc(planName(ORG.PlanDemande)) + " » en attente d'activation.";
         if (html && ROLE === "proprietaire" && (!acc.open || ORG.Plan === "essai" || acc.days <= 7)) {
-          html += ' <button type="button" class="ghost sm" data-tab="bill">Abonnement</button>';
+          html += ' <button type="button" class="ghost sm" data-tab="bill">Voir l\'abonnement</button>';
         }
         bar.className = cls;
         bar.innerHTML = html;
         bar.hidden = !html;
         const b = bar.querySelector("button");
         if (b) b.onclick = () => goTab("bill");
+        renderSideSub();
         renderBill();
+        loadUsage();
+        renderProfileSummary();
       }
       const fmtLim = (v) => (v === null || v === undefined ? "Illimité" : new Intl.NumberFormat("fr-FR").format(v));
       function renderBill() {
         if (!ORG || !PLANS || ROLE !== "proprietaire") return;
         const acc = accessOf(ORG);
+        const pObj = PLANS[ORG.Plan] || PLANS.essai || {};
         const fin = msOf(ORG.AccesFin) ? new Date(msOf(ORG.AccesFin)).toLocaleDateString("fr-FR") : "—";
         $("billNow").innerHTML =
-          "<b>" + esc(planName(ORG.Plan)) + "</b> — " +
-          (acc.open ? "actif jusqu'au " + fin + " (" + acc.days + " j)" : esc(ACCESS_MSG[acc.reason] || "inactif")) +
-          (ORG.PlanDemande ? "<br>Demande en cours : « " + esc(planName(ORG.PlanDemande)) + " » (activation après règlement)." : "");
+          "Forfait <b>" + esc(planName(ORG.Plan)) + "</b> — " +
+          (acc.open ? "échéance le " + fin + " (" + acc.days + " jour" + (acc.days > 1 ? "s" : "") + " restant" + (acc.days > 1 ? "s" : "") + ")." : esc(ACCESS_MSG[acc.reason] || "accès inactif."));
+        const stLabel = !acc.open ? (ORG.Suspendu ? "Suspendu" : "Expiré") : acc.days <= 7 ? "Expire bientôt" : "Actif";
+        const stCls = !acc.open ? "ko" : acc.days <= 7 ? "wait" : "ok";
+        $("billSummary").innerHTML = `
+          <div class="bill-stat">
+            <span>Forfait actuel</span>
+            <b>${esc(planName(ORG.Plan))}</b>
+            <small>${pObj.prixAr ? money(pObj.prixAr) + " / mois" : "Essai gratuit"}</small>
+          </div>
+          <div class="bill-stat ${stCls}">
+            <span>Temps restant</span>
+            <b>${acc.open ? `${acc.days} j` : "0 j"}</b>
+            <small>${acc.open ? "Jusqu'au " + fin : "Échu le " + fin}</small>
+          </div>
+          <div class="bill-stat ${stCls}">
+            <span>État d'accès</span>
+            <b>${stLabel}</b>
+            <small>${acc.open ? "Création & scan actifs" : "Lecture seule uniquement"}</small>
+          </div>
+          <div class="bill-stat ${ORG.PlanDemande ? "wait" : ""}">
+            <span>Demande en cours</span>
+            <b>${ORG.PlanDemande ? esc(planName(ORG.PlanDemande)) : "Aucune"}</b>
+            <small>${ORG.PlanDemande ? "Activation après règlement" : "Vous êtes à jour"}</small>
+          </div>`;
         $("billPlans").innerHTML = Object.entries(PLANS)
           .filter(([k]) => k !== "essai")
           .map(([k, p]) => {
             const cur = ORG.Plan === k, ask = ORG.PlanDemande === k;
-            return `<div class="plan${cur ? " cur" : ""}"><h3>${esc(p.nom)}</h3><div class="pr">${money(p.prixAr)}<small> / mois</small></div><ul><li>${fmtLim(p.limites.evenements)} événements</li><li>${fmtLim(p.limites.billets)} billets / mois</li><li>${fmtLim(p.limites.agents)} agents de contrôle</li><li>${fmtLim(p.limites.ia)} requêtes IA / mois</li></ul><button type="button" data-plan="${k}"${cur || ask ? " disabled" : ""}>${cur ? "Plan actuel" : ask ? "Demande envoyée" : "Choisir ce plan"}</button></div>`;
+            return `<div class="plan${cur ? " cur" : ""}"><h3>${esc(p.nom)}</h3><div class="pr">${money(p.prixAr)}<small> / mois</small></div><ul><li>${fmtLim(p.limites.evenements)} événements</li><li>${fmtLim(p.limites.billets)} billets / mois</li><li>${fmtLim(p.limites.agents)} agents de contrôle</li><li>${fmtLim(p.limites.ia)} requêtes IA / mois</li></ul><button type="button" class="${cur || ask ? "ghost" : ""}" data-plan="${k}"${cur || ask ? " disabled" : ""}>${cur ? "Forfait actuel" : ask ? "Demande envoyée" : "Choisir ce plan"}</button></div>`;
           })
           .join("");
       }
@@ -3475,9 +4054,15 @@
         if (!ORG || !PLANS) return;
         try {
           const u = (await myUsageFn()).data, lim = limitsOfOrg();
+          lastUsage = u;
+          renderSideSub();
+          if (ROLE !== "proprietaire") return;
           const row = (label, used, max) => {
             const pct = max ? Math.min(100, Math.round((used / max) * 100)) : 0;
-            return `<div class="use"><span>${label}</span><div class="bar"><i style="width:${pct}%"></i></div><b>${fmtLim(used)} / ${fmtLim(max)}</b></div>`;
+            const rem = max != null ? Math.max(0, max - used) : null;
+            const barColor = pct >= 90 ? "var(--ko)" : pct >= 75 ? "var(--wait)" : "var(--brand)";
+            const remTxt = rem !== null ? `Restant : ${fmtLim(rem)}` : "Illimité";
+            return `<div class="use"><span>${label}</span><div class="bar"><i style="width:${pct}%; --bar:${barColor}"></i></div><div class="use-num"><b>${fmtLim(used)} / ${fmtLim(max)}</b><small>${remTxt}</small></div></div>`;
           };
           $("billUse").innerHTML =
             row("Événements", u.evenements, lim.evenements) +
@@ -3485,7 +4070,7 @@
             row("Agents de contrôle", u.agents, lim.agents) +
             row("Requêtes IA ce mois-ci", u.ia, lim.ia);
         } catch (e) {
-          $("billUse").textContent = "Utilisation indisponible : " + e.message;
+          if ($("billUse")) $("billUse").textContent = "Utilisation indisponible : " + e.message;
         }
       }
       $("billPlans").onclick = async (e) => {
@@ -3509,6 +4094,94 @@
         }
       };
 
+      /* ---------- Profil & mot de passe ---------- */
+      let PROFILE = null;
+      function initialsOf(name, email) {
+        const src = String(name || email || "U").trim();
+        const parts = src.split(/[\s@._-]+/).filter(Boolean);
+        return parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : src.slice(0, 2).toUpperCase();
+      }
+      function renderProfileSummary() {
+        if (!PROFILE && !auth.currentUser) return;
+        const name = PROFILE?.nom || auth.currentUser?.email || "Utilisateur";
+        const email = PROFILE?.email || auth.currentUser?.email || "";
+        const orgLabel = ORG?.Nom || PROFILE?.org?.nom || "";
+        $("profAvatar").textContent = initialsOf(PROFILE?.nom, email);
+        $("profHeadName").textContent = name;
+        $("profHeadSub").textContent = `${ROLE_FR[ROLE] || ROLE || ""} · ${email}${orgLabel ? " · " + orgLabel : ""}`;
+        const subBox = $("profSubSummary");
+        if (ORG && PLANS) {
+          const acc = accessOf(ORG);
+          subBox.innerHTML =
+            `<span>Forfait <b>${esc(planName(ORG.Plan))}</b> · ${acc.open ? `${acc.days} j restants` : "Expiré"}</span>` +
+            (ROLE === "proprietaire" ? `<button type="button" class="ghost sm" id="profGoBill">Voir l'abonnement</button>` : "");
+          const gb = $("profGoBill");
+          if (gb) gb.onclick = () => goTab("bill");
+        } else {
+          subBox.innerHTML = "";
+        }
+      }
+      async function loadProfile() {
+        if (!auth.currentUser) return;
+        try {
+          PROFILE = (await myProfileFn()).data;
+          $("profNom").value = PROFILE.nom || "";
+          $("profTel").value = PROFILE.telephone || "";
+          $("profPoste").value = PROFILE.poste || "";
+          $("profEmail").value = PROFILE.email || auth.currentUser.email || "";
+          const isOwner = PROFILE.role === "proprietaire";
+          $("profOrgWrap").hidden = !isOwner;
+          if (isOwner) $("profOrgNom").value = PROFILE.org?.nom || ORG?.Nom || "";
+          renderProfileSummary();
+        } catch {}
+      }
+      const profMsg = (t, cls) => {
+        $("profMsg").textContent = t;
+        $("profMsg").className = "note" + (cls ? " " + cls : "");
+      };
+      const pwdMsg = (t, cls) => {
+        $("pwdMsg").textContent = t;
+        $("pwdMsg").className = "note" + (cls ? " " + cls : "");
+      };
+      $("profForm").onsubmit = async (e) => {
+        e.preventDefault();
+        profMsg("");
+        const payload = {
+          nom: $("profNom").value.trim(),
+          telephone: $("profTel").value.trim(),
+          poste: $("profPoste").value.trim(),
+        };
+        if (ROLE === "proprietaire" && !$("profOrgWrap").hidden) {
+          payload.orgNom = $("profOrgNom").value.trim();
+        }
+        try {
+          const res = await withBtn($("profBtn"), "Enregistrement…", () => updateProfileFn(payload));
+          PROFILE = { ...PROFILE, ...res.data, org: PROFILE?.org ? { ...PROFILE.org, nom: res.data.orgNom || PROFILE.org.nom } : null };
+          renderProfileSummary();
+          profMsg("Profil mis à jour avec succès.", "ok");
+          showCheck("Profil enregistré");
+        } catch (err) {
+          profMsg(err.message || "Mise à jour impossible.", "err");
+        }
+      };
+      $("pwdForm").onsubmit = async (e) => {
+        e.preventDefault();
+        pwdMsg("");
+        const cur = $("pwdCur").value;
+        const next = $("pwdNew").value;
+        const conf = $("pwdConf").value;
+        if (next.length < 6) return pwdMsg("Le nouveau mot de passe doit contenir au moins 6 caractères.", "err");
+        if (next !== conf) return pwdMsg("La confirmation ne correspond pas au nouveau mot de passe.", "err");
+        try {
+          await withBtn($("pwdBtn"), "Mise à jour…", () => changePasswordFn({ currentPassword: cur, newPassword: next }));
+          $("pwdForm").reset();
+          pwdMsg("Mot de passe modifié avec succès.", "ok");
+          showCheck("Mot de passe modifié");
+        } catch (err) {
+          pwdMsg(err.message || "Impossible de modifier le mot de passe.", "err");
+        }
+      };
+
       /* ---------- Navigation (sidebar) ---------- */
       const TITLES = {
         dash: "Tableau de bord",
@@ -3518,12 +4191,13 @@
         mod: "Modèles de billet",
         team: "Équipe",
         bill: "Abonnement",
+        profile: "Mon profil",
       };
       function goTab(name) {
         document
           .querySelectorAll(".nav button")
           .forEach((x) => x.classList.toggle("on", x.dataset.tab === name));
-        ["dash", "ev", "create", "dl", "mod", "team", "bill"].forEach(
+        ["dash", "ev", "create", "dl", "mod", "team", "bill", "profile"].forEach(
           (s) => ($(s).hidden = s !== name),
         );
         $("pageTitle").textContent = TITLES[name] || "Administration";
@@ -3531,6 +4205,7 @@
         if (name === "dl") schedulePreview();
         if (name === "mod") scheduleEd();
         if (name === "bill") loadUsage();
+        if (name === "profile") loadProfile();
       }
       document
         .querySelectorAll(".nav button")
@@ -3722,6 +4397,40 @@
         ]
           .map((k) => `<option value="${esc(k)}">`)
           .join("");
+
+        // Analytiques horaires + derniers passages + agents
+        const evObj = selEvent() ? events.find((x) => x.id === selEvent()) || {} : {};
+        const stats = computeStats(evObj, sc);
+        const hours = Object.entries(stats.entreesParHeure).sort((a, b) => Number(a[0]) - Number(b[0]));
+        const maxH = Math.max(1, ...hours.map(([, v]) => v));
+        $("hourlyEmpty").hidden = hours.length > 0;
+        $("hourlyChart").hidden = hours.length === 0;
+        $("hourlyChart").innerHTML = hours
+          .map(
+            ([h, count]) =>
+              `<div class="hbar" title="${String(h).padStart(2, "0")}h : ${count} entrée(s)"><i style="height:${Math.max(8, Math.round((count / maxH) * 90))}px"></i><span>${String(h).padStart(2, "0")}h</span></div>`,
+          )
+          .join("");
+
+        const recentUsed = sc
+          .filter((t) => t.Statut === "Utilisé")
+          .sort((a, b) => ts(b.DateValidation) - ts(a.DateValidation))
+          .slice(0, 5);
+        $("feedEmpty").hidden = recentUsed.length > 0;
+        $("liveFeed").innerHTML = recentUsed
+          .map((t) => {
+            const when = t.DateValidation?.toDate
+              ? t.DateValidation.toDate().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
+              : "—";
+            return `<div class="feed-item"><div><b>${esc(t.Type || "Billet")}</b> · <small>${esc(t.EvenementNom || "")}</small></div><small>${esc(t.ValidePar || "Scanner")} · ${when}</small></div>`;
+          })
+          .join("");
+        const agents = Object.entries(stats.entreesParScanner).sort((a, b) => b[1] - a[1]);
+        $("agentStats").hidden = agents.length === 0;
+        $("agentStats").innerHTML = agents.length
+          ? "<span>Par agent :</span>" + agents.map(([em, n]) => `<span><b>${n}</b> ${esc(em)}</span>`).join("")
+          : "";
+
         rows();
         refreshDl();
         renderModels();
@@ -3766,7 +4475,7 @@
             return `<tr><td data-l="Type"><b>${esc(t.Type)}</b>${t.EvenementNom ? `<br><small style="color:var(--muted)">${esc(t.EvenementNom)}</small>` : ""}</td><td data-l="Prix">${money(px(t))}</td>
       <td data-l="Statut"><span class="tag ${esc(st)}">${esc(st)}</span></td>
       <td data-l="PDF"><span class="tag ${t.QrTelecharge ? "dl-yes" : "dl-no"}">${t.QrTelecharge ? "Téléchargé" : "Pas encore"}</span>${t.QrTelecharge && (t.TelechargePar || dl) ? `<br><small style="color:var(--muted)">${t.TelechargePar ? "par " + esc(t.TelechargePar) : ""}${t.TelechargePar && dl ? " · " : ""}${esc(dl)}</small>` : ""}</td><td data-l="Validé le">${d}${t.ValidePar ? `<br><small style="color:var(--muted)">par ${esc(t.ValidePar)}</small>` : ""}</td>
-      <td class="act"><button class="ghost sm" data-a="tog" data-id="${t.id}">${t.Statut === "Annulé" ? "Réactiver" : "Annuler"}</button>
+      <td class="act"><button class="ghost sm" data-a="pass" data-id="${t.id}">E-billet</button> <button class="ghost sm" data-a="tog" data-id="${t.id}">${t.Statut === "Annulé" ? "Réactiver" : "Annuler"}</button>
       <button class="ghost sm" data-a="del" data-id="${t.id}" aria-label="Supprimer">Supprimer</button></td></tr>`;
           })
           .join("");
@@ -3818,6 +4527,54 @@
         perPage = Number($("per").value) || 25;
         resetPage();
       };
+      addEventListener("keydown", (e) => {
+        if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "") && !$("dash").hidden) {
+          e.preventDefault();
+          $("q").focus();
+        }
+      });
+
+      let passTicketId = null;
+      function openPassModal(t) {
+        passTicketId = t.id;
+        const url = new URL("../billet/", location.href);
+        url.searchParams.set("org", ORG_ID);
+        url.searchParams.set("id", t.id);
+        $("passTitle").textContent = (t.Type || "Billet") + " · " + money(px(t));
+        $("passSub").textContent = (t.EvenementNom || "Événement") + " — " + (t.Statut || "Valide");
+        $("passMeta").textContent = "N° " + t.id;
+        $("passMsg").textContent = "";
+        const box = $("passQr");
+        box.innerHTML = "";
+        new QRCode(box, { text: t.id, width: 170, height: 170, correctLevel: QRCode.CorrectLevel.M });
+        $("passOpenLink").href = url.toString();
+        $("passValBtn").hidden = t.Statut !== "Valide";
+        $("passCopyBtn").onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(url.toString());
+            $("passMsg").textContent = "Lien de l'e-billet copié.";
+          } catch {
+            $("passMsg").textContent = url.toString();
+          }
+        };
+        $("passValBtn").onclick = async () => {
+          try {
+            await withBtn($("passValBtn"), "Validation…", () =>
+              updateDoc(dref(C, t.id), {
+                Statut: "Utilisé",
+                DateValidation: serverTimestamp(),
+                ValidePar: auth.currentUser?.email || "admin",
+              }),
+            );
+            $("dlgPass").close();
+            showCheck("Entrée validée");
+          } catch (err) {
+            $("passMsg").textContent = err.message || "Validation impossible.";
+          }
+        };
+        $("dlgPass").showModal();
+      }
+      $("passCloseBtn").onclick = () => $("dlgPass").close();
 
       $("rows").onclick = async (e) => {
         const b = e.target.closest("button");
@@ -3825,6 +4582,10 @@
         const t = tickets.find((x) => x.id === b.dataset.id);
         if (!t) return;
         try {
+          if (b.dataset.a === "pass") {
+            openPassModal(t);
+            return;
+          }
           if (b.dataset.a === "tog") {
             const back = t.Statut === "Annulé";
             const ok = await confirmPopup(
@@ -4094,7 +4855,9 @@
             const d = m.DateAjout?.toDate ? m.DateAjout.toDate().toLocaleDateString("fr-FR") : "";
             const removable =
               m.Role !== "proprietaire" && m.id !== auth.currentUser?.uid && (m.Role !== "organisateur" || ROLE === "proprietaire");
-            return `<tr><td data-l="E-mail">${esc(m.Email)}</td><td data-l="Rôle">${esc(ROLE_FR[m.Role] || m.Role)}</td><td data-l="Ajouté le">${d}</td><td class="act">${
+            const sub = [m.Email, m.Telephone].filter(Boolean).join(" · ");
+            const mainName = m.Nom ? `<b>${esc(m.Nom)}</b><br><small style="color:var(--muted)">${esc(sub)}</small>` : esc(m.Email);
+            return `<tr><td data-l="Membre">${mainName}</td><td data-l="Rôle">${esc(ROLE_FR[m.Role] || m.Role)}${m.Poste ? `<br><small style="color:var(--muted)">${esc(m.Poste)}</small>` : ""}</td><td data-l="Ajouté le">${d}</td><td class="act">${
               removable ? `<button class="ghost sm" data-uid="${esc(m.id)}" data-email="${esc(m.Email)}">Retirer l'accès</button>` : ""
             }</td></tr>`;
           })
@@ -4224,6 +4987,12 @@
               '<button class="ghost sm" data-a="edit" data-id="' +
               esc(e.id) +
               '">Modifier</button> ' +
+              '<button class="ghost sm" data-a="dup" data-id="' +
+              esc(e.id) +
+              '">Dupliquer</button> ' +
+              '<button class="ghost sm" data-a="ics" data-id="' +
+              esc(e.id) +
+              '" title="Ajouter au calendrier">.ics</button> ' +
               '<button class="ghost sm" data-a="del" data-id="' +
               esc(e.id) +
               '">Supprimer</button></td></tr>'
@@ -4396,6 +5165,24 @@
         }
         if (b.dataset.a === "edit") {
           openEvEdit(ev);
+          return;
+        }
+        if (b.dataset.a === "dup") {
+          try {
+            const r = await withBtn(b, "Copie…", () => duplicateEventFn({ eventId: ev.id }));
+            showCheck("Événement dupliqué");
+            evMsg("Événement « " + (r.data?.nom || "") + " » créé par duplication.", "ok");
+          } catch (err) {
+            notify("Duplication impossible", err.message);
+          }
+          return;
+        }
+        if (b.dataset.a === "ics") {
+          const ics = buildIcsEvent(ev, ev.id);
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+          a.download = (ev.Nom || "evenement").replace(/[^\w-]+/g, "_").toLowerCase() + ".ics";
+          a.click();
           return;
         }
         if (b.dataset.a === "del") {

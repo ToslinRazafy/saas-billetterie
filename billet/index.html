@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
+    <title>E-billet &amp; vérification — Billetterie QR</title>
+    <link rel="icon" href="../icons/icon-192.png" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Khand:wght@500;600;700&family=Hind:wght@400;500;600;700&family=Fragment+Mono&display=swap"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+      :root {
+        --bg: #f6f8fb;
+        --surface: #ffffff;
+        --sunk: #eef2f7;
+        --ink: #0f172a;
+        --muted: #475569;
+        --line: #e2e8f0;
+        --brand: #1d4ed8;
+        --brand-strong: #1e40af;
+        --brand-soft: #dbeafe;
+        --on-brand: #ffffff;
+        --sun: #f59e0b;
+        --ok: #047857;
+        --okbg: #d1fae5;
+        --ko: #b91c1c;
+        --kobg: #fee2e2;
+        --wait: #b45309;
+        --waitbg: #fef3c7;
+        --ring: color-mix(in srgb, var(--brand) 38%, transparent);
+        --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 18px 40px -22px rgba(15, 23, 42, 0.22);
+        --f-head: Khand, "Arial Narrow", system-ui, sans-serif;
+        --f-text: Hind, system-ui, -apple-system, "Segoe UI", sans-serif;
+        --f-mono: "Fragment Mono", ui-monospace, Menlo, monospace;
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        --bg: #0b1120;
+        --surface: #111827;
+        --sunk: #0f172a;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --line: #1e293b;
+        --brand: #60a5fa;
+        --brand-strong: #93c5fd;
+        --brand-soft: #1e293b;
+        --on-brand: #0b1120;
+        --ok: #34d399;
+        --okbg: #064e3b;
+        --ko: #f87171;
+        --kobg: #450a0a;
+        --wait: #fbbf24;
+        --waitbg: #451a03;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+        color-scheme: dark;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        background: var(--bg);
+        color: var(--ink);
+        font: 400 1rem/1.5 var(--f-text);
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { width: min(1040px, 100% - 32px); margin-inline: auto; }
+      :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 8px; }
+      [hidden] { display: none !important; }
+
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        padding: 18px 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font: 700 1.45rem/1 var(--f-head);
+        text-decoration: none;
+        color: var(--ink);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .top nav {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .top nav a {
+        text-decoration: none;
+        color: var(--muted);
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .top nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+      .top-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+      @media (max-width: 760px) { .top nav { display: none; } }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 18px;
+        border-radius: 12px;
+        border: 1.5px solid var(--brand);
+        background: var(--brand);
+        color: var(--on-brand);
+        font: 600 0.95rem var(--f-text);
+        text-decoration: none;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: transform 0.15s, background 0.15s;
+      }
+      .btn:hover { background: var(--brand-strong); border-color: var(--brand-strong); }
+      .btn:active { transform: translateY(1px); }
+      .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+      .btn.ghost:hover { background: var(--sunk); }
+      .btn.sm { min-height: 36px; padding: 0 12px; font-size: 0.875rem; }
+
+      main { padding: 12px 0 64px; display: grid; gap: 28px; }
+      h1 {
+        font: 700 clamp(2rem, 3.8vw, 3rem)/1.02 var(--f-head);
+        margin: 0;
+        text-wrap: balance;
+      }
+      .lede { color: var(--muted); margin: 8px 0 0; max-width: 60ch; }
+
+      .search-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 20px;
+        display: grid;
+        gap: 14px;
+      }
+      .search-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .search-row input {
+        flex: 1 1 240px;
+        min-height: 46px;
+        padding: 0 14px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--sunk);
+        color: var(--ink);
+        font: 400 1rem var(--f-mono);
+        transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      }
+      .search-row input:focus {
+        outline: none;
+        background: var(--surface);
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px var(--ring);
+      }
+      .samples {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .samples span { color: var(--muted); font-size: 0.875rem; }
+      .sample-btn {
+        min-height: 36px;
+        padding: 0 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--sunk);
+        color: var(--ink);
+        font: 500 0.85rem var(--f-text);
+        cursor: pointer;
+      }
+      .sample-btn:hover { border-color: var(--brand); color: var(--brand-strong); }
+
+      .pass-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+        gap: 24px;
+        align-items: start;
+      }
+      @media (max-width: 820px) { .pass-layout { grid-template-columns: 1fr; } }
+
+      /* Perforated Digital Ticket Pass */
+      .pass {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .pass-head {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        color: #ffffff;
+        padding: 24px 26px 22px;
+        display: grid;
+        gap: 8px;
+      }
+      .pass-org {
+        font-size: 0.875rem;
+        color: #bfdbfe;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .pass-title {
+        font: 700 clamp(1.75rem, 3vw, 2.35rem)/1.02 var(--f-head);
+        margin: 0;
+        color: #ffffff;
+      }
+      .pass-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        color: #e2e8f0;
+        font-size: 0.95rem;
+      }
+      .pass-perf {
+        position: relative;
+        height: 22px;
+        background: var(--surface);
+        display: flex;
+        align-items: center;
+        padding: 0 18px;
+      }
+      .pass-perf::before, .pass-perf::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        transform: translateY(-50%);
+      }
+      .pass-perf::before { left: -12px; }
+      .pass-perf::after { right: -12px; }
+      .pass-perf hr {
+        width: 100%;
+        border: 0;
+        border-top: 2px dashed var(--line);
+        margin: 0;
+      }
+      .pass-body {
+        padding: 18px 26px 26px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 22px;
+        align-items: center;
+      }
+      @media (max-width: 560px) { .pass-body { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+
+      .qr-box {
+        padding: 12px;
+        background: #ffffff;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        display: inline-grid;
+        place-items: center;
+      }
+      .pass-details { display: grid; gap: 10px; min-width: 0; }
+      .pass-cat {
+        font: 700 1.45rem/1.1 var(--f-head);
+        font-variant-numeric: tabular-nums;
+      }
+      .pass-price {
+        font: 700 1.85rem/1 var(--f-head);
+        color: var(--brand);
+        font-variant-numeric: tabular-nums;
+      }
+      .pass-id {
+        font: 400 0.875rem var(--f-mono);
+        color: var(--muted);
+        word-break: break-all;
+      }
+      .status-line {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.92rem;
+        width: fit-content;
+      }
+      .status-line.ok { background: var(--okbg); color: var(--ok); }
+      .status-line.ko { background: var(--kobg); color: var(--ko); }
+      .status-line.wait { background: var(--waitbg); color: var(--wait); }
+
+      .side-panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 20px;
+        display: grid;
+        gap: 14px;
+      }
+      .side-panel h2 { font: 700 1.3rem/1.1 var(--f-head); margin: 0; }
+      .side-panel p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+      .action-stack { display: grid; gap: 10px; }
+      .err { color: var(--ko); background: var(--kobg); padding: 12px 14px; border-radius: 12px; margin: 0; font-weight: 500; }
+
+      @media print {
+        .top, .search-card, .side-panel, #noPrint { display: none !important; }
+        body { background: #fff; color: #000; }
+        .pass-layout { grid-template-columns: 1fr; }
+        .pass { box-shadow: none; border: 1.5px solid #222; max-width: 620px; margin: 0 auto; }
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="../">
+          <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+            <path fill="currentColor" style="color: var(--brand)" d="M6 8h28a2 2 0 0 1 2 2v6a4 4 0 0 0 0 8v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6a4 4 0 0 0 0-8v-6a2 2 0 0 1 2-2z" />
+            <path stroke="#fff" stroke-width="2" stroke-dasharray="2.5 3" d="M26 11v18" />
+          </svg>
+          Billetterie QR
+        </a>
+        <nav aria-label="Navigation">
+          <a href="../">Accueil</a>
+          <a href="../admin/">Administration</a>
+          <a href="../scanner/">Scanner</a>
+          <a href="../super/">Plateforme</a>
+          <a href="../profil/">Mon profil</a>
+        </nav>
+        <div class="top-actions">
+          <button class="btn ghost sm" id="themeBtn" type="button">Thème</button>
+          <a class="btn" href="../inscription/">Créer un événement</a>
+        </div>
+      </header>
+
+      <main>
+        <section>
+          <h1>E-billet et vérification d'entrée</h1>
+          <p class="lede">
+            Affichez le QR code officiel d'un billet, vérifiez sa validité en direct et ajoutez l'événement à votre calendrier.
+          </p>
+        </section>
+
+        <section class="search-card">
+          <form class="search-row" id="lookupForm">
+            <input
+              id="ticketInput"
+              type="text"
+              placeholder="Collez ou saisissez le N° du billet (ex. 7Kq2mXp9aVt3)"
+              aria-label="Numéro du billet"
+              required
+            />
+            <button class="btn" type="submit">Afficher l'e-billet</button>
+          </form>
+          <div class="samples" id="sampleBar" hidden>
+            <span>Exemples de démonstration :</span>
+          </div>
+          <p class="err" id="errBox" hidden role="alert"></p>
+        </section>
+
+        <section class="pass-layout" id="passView" hidden>
+          <article class="pass" aria-label="E-billet officiel">
+            <div class="pass-head">
+              <div class="pass-org" id="pOrg"></div>
+              <h2 class="pass-title" id="pEvent"></h2>
+              <div class="pass-meta" id="pMeta"></div>
+            </div>
+            <div class="pass-perf"><hr /></div>
+            <div class="pass-body">
+              <div class="qr-box" id="qrMount" aria-label="QR code du billet"></div>
+              <div class="pass-details">
+                <div class="pass-cat" id="pType"></div>
+                <div class="pass-price" id="pPrice"></div>
+                <div class="pass-id" id="pId"></div>
+                <div class="status-line" id="pStatus" role="status"></div>
+                <div id="pDetail" style="font-size: 0.9rem; color: var(--muted)"></div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="side-panel">
+            <h2>Actions du participant</h2>
+            <p>
+              Ce billet est synchronisé en direct avec le scanner d'entrée. Présentez ce QR code à la porte le jour de l'événement.
+            </p>
+            <div class="action-stack">
+              <button class="btn" type="button" id="icsBtn">Ajouter au calendrier (.ics)</button>
+              <button class="btn ghost" type="button" id="printBtn">Imprimer cet e-billet</button>
+              <button class="btn ghost" type="button" id="copyLinkBtn">Copier le lien de partage</button>
+              <a class="btn ghost" href="../scanner/" id="openScannerLink">Ouvrir le scanner d'entrée</a>
+            </div>
+            <p id="actionNote" style="font-size: 0.875rem; color: var(--ok)" role="status"></p>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script type="module">
+      import { getDb, collection, doc, getDoc, getDocs, onSnapshot, ready } from "../js/backend.js";
+      import { buildIcsEvent } from "../js/logic.js";
+
+      await ready;
+      const db = getDb();
+      const $ = (id) => document.getElementById(id);
+      const money = (n) => new Intl.NumberFormat("fr-FR").format(Number(n) || 0) + " Ar";
+
+      let unsubPass = null;
+      let activePass = null;
+
+      async function findTicket(ticketId, hintOrgId) {
+        const cleanId = String(ticketId || "").trim();
+        if (!cleanId) return null;
+        if (hintOrgId) {
+          const snap = await getDoc(doc(db, "Organisations", hintOrgId, "Billets", cleanId));
+          if (snap.exists()) {
+            const orgSnap = await getDoc(doc(db, "Organisations", hintOrgId));
+            return { orgId: hintOrgId, org: orgSnap.data(), ticketId: snap.id, ticket: snap.data() };
+          }
+        }
+        const orgs = await getDocs(collection(db, "Organisations"));
+        for (const o of orgs.docs) {
+          const snap = await getDoc(doc(db, "Organisations", o.id, "Billets", cleanId));
+          if (snap.exists()) {
+            return { orgId: o.id, org: o.data(), ticketId: snap.id, ticket: snap.data() };
+          }
+        }
+        return null;
+      }
+
+      async function renderPass(orgId, ticketId) {
+        $("errBox").hidden = true;
+        const found = await findTicket(ticketId, orgId);
+        if (!found) {
+          $("passView").hidden = true;
+          $("errBox").textContent = "Aucun billet trouvé avec le numéro « " + ticketId + " ». Vérifiez l'identifiant ou choisissez un exemple ci-dessus.";
+          $("errBox").hidden = false;
+          return;
+        }
+        const evSnap = found.ticket.Evenement
+          ? await getDoc(doc(db, "Organisations", found.orgId, "Evenements", found.ticket.Evenement))
+          : null;
+        const ev = evSnap?.exists() ? evSnap.data() : { Nom: found.ticket.EvenementNom || "Événement" };
+        activePass = { ...found, event: ev };
+
+        const url = new URL(location.href);
+        url.searchParams.set("org", found.orgId);
+        url.searchParams.set("id", found.ticketId);
+        history.replaceState(null, "", url.toString());
+
+        $("pOrg").textContent = (found.org?.Nom || "Organisation") + " · Billet officiel";
+        $("pEvent").textContent = ev.Nom || found.ticket.EvenementNom || "Événement";
+        const metaParts = [ev.Date || "Date à confirmer", ev.Lieu || "Lieu à confirmer"].filter(Boolean);
+        $("pMeta").innerHTML = metaParts.map((p) => `<span>${p.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c])}</span>`).join("<span>·</span>");
+        $("pType").textContent = found.ticket.Type || "Standard";
+        $("pPrice").textContent = money(found.ticket.Prix);
+        $("pId").textContent = "N° " + found.ticketId;
+
+        const qrMount = $("qrMount");
+        qrMount.innerHTML = "";
+        new QRCode(qrMount, {
+          text: found.ticketId,
+          width: 176,
+          height: 176,
+          colorDark: "#0f172a",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M,
+        });
+
+        const paintStatus = (t) => {
+          const st = t.Statut || "Valide";
+          const line = $("pStatus");
+          if (st === "Valide") {
+            line.className = "status-line ok";
+            line.textContent = "✓ Billet valable · 1 entrée autorisée";
+            $("pDetail").textContent = "Ce QR code n'a pas encore été scanné.";
+          } else if (st === "Utilisé") {
+            line.className = "status-line ko";
+            line.textContent = "✕ Déjà utilisé · Entrée enregistrée";
+            const d = t.DateValidation?.toDate ? t.DateValidation.toDate().toLocaleString("fr-FR") : "";
+            $("pDetail").textContent = (d ? "Validé le " + d : "Déjà validé") + (t.ValidePar ? " par " + t.ValidePar : "") + ".";
+          } else {
+            line.className = "status-line wait";
+            line.textContent = "! Billet annulé";
+            $("pDetail").textContent = "Ce billet a été annulé par l'organisateur et ne permet plus d'entrer.";
+          }
+        };
+
+        paintStatus(found.ticket);
+        $("passView").hidden = false;
+
+        unsubPass?.();
+        unsubPass = onSnapshot(doc(db, "Organisations", found.orgId, "Billets", found.ticketId), (snap) => {
+          if (snap.exists()) paintStatus(snap.data());
+        });
+      }
+
+      async function loadDemoSamples() {
+        const orgs = await getDocs(collection(db, "Organisations"));
+        const mada = orgs.docs.find((o) => o.data().Nom === "Mada Events") || orgs.docs[0];
+        if (!mada) return;
+        const bSnap = await getDocs(collection(db, "Organisations", mada.id, "Billets"));
+        const byStatus = {
+          Valide: bSnap.docs.find((d) => d.data().Statut === "Valide"),
+          Utilisé: bSnap.docs.find((d) => d.data().Statut === "Utilisé"),
+          Annulé: bSnap.docs.find((d) => d.data().Statut === "Annulé"),
+        };
+        const bar = $("sampleBar");
+        let added = 0;
+        for (const [label, docSnap] of Object.entries(byStatus)) {
+          if (!docSnap) continue;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sample-btn";
+          btn.textContent = `${docSnap.data().Type} (${label})`;
+          btn.onclick = () => {
+            $("ticketInput").value = docSnap.id;
+            renderPass(mada.id, docSnap.id);
+          };
+          bar.append(btn);
+          added++;
+        }
+        if (added) bar.hidden = false;
+
+        const params = new URLSearchParams(location.search);
+        const qId = params.get("id");
+        const qOrg = params.get("org");
+        if (qId) {
+          $("ticketInput").value = qId;
+          await renderPass(qOrg, qId);
+        } else if (byStatus.Valide) {
+          $("ticketInput").value = byStatus.Valide.id;
+          await renderPass(mada.id, byStatus.Valide.id);
+        }
+      }
+
+      $("lookupForm").onsubmit = (e) => {
+        e.preventDefault();
+        renderPass(null, $("ticketInput").value);
+      };
+
+      $("icsBtn").onclick = () => {
+        if (!activePass) return;
+        const ics = buildIcsEvent(activePass.event, activePass.ticketId);
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+        a.download = `evenement_${activePass.ticketId.slice(0, 8)}.ics`;
+        a.click();
+        $("actionNote").textContent = "Fichier calendrier (.ics) téléchargé.";
+      };
+
+      $("printBtn").onclick = () => window.print();
+
+      $("copyLinkBtn").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(location.href);
+          $("actionNote").textContent = "Lien de l'e-billet copié dans le presse-papiers.";
+        } catch {
+          $("actionNote").textContent = location.href;
+        }
+      };
+
+      const themeBtn = $("themeBtn");
+      const syncTheme = () => {
+        const dark = document.documentElement.getAttribute("data-theme") === "dark";
+        themeBtn.textContent = dark ? "Clair" : "Sombre";
+      };
+      themeBtn.onclick = () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        localStorage.setItem("theme", next);
+        document.documentElement.setAttribute("data-theme", next);
+        syncTheme();
+      };
+      syncTheme();
+
+      await loadDemoSamples();
+    </script>
+  </body>
+</html>

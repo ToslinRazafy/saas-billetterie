@@ -4,343 +4,969 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#f5f3f9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121019" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
     <title>Console plateforme — Billetterie QR</title>
     <link rel="icon" href="../icons/icon-192.png" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@500;600;700&family=Hind:wght@400;500;600;700&display=swap" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Khand:wght@500;600;700&family=Hind:wght@400;500;600;700&family=Fragment+Mono&display=swap"
+    />
     <style>
       :root {
-        --bg: #f5f3f9; --surface: #fff; --sunk: #efecf6; --ink: #1c1730; --muted: #655e7d; --line: #e2deec;
-        --brand: #5b3bd8; --brand-strong: #4a2bc0; --brand-soft: #ebe5fd; --on-brand: #fff;
-        --ok: #0a7a43; --okbg: #dcf3e5; --ko: #c0261b; --kobg: #fde6e3; --wait: #8a5a00; --waitbg: #fbefcf;
-        --ring: color-mix(in srgb, var(--brand) 40%, transparent);
-        --shadow: 0 1px 2px rgba(28, 23, 48, .05), 0 12px 32px -20px rgba(40, 24, 110, .3);
-        --shadow-lg: 0 30px 70px -24px rgba(30, 16, 80, .45);
+        --bg: #f6f8fb;
+        --surface: #ffffff;
+        --sunk: #eef2f7;
+        --ink: #0f172a;
+        --muted: #475569;
+        --line: #e2e8f0;
+        --brand: #1d4ed8;
+        --brand-strong: #1e40af;
+        --brand-soft: #dbeafe;
+        --on-brand: #ffffff;
+        --ok: #047857;
+        --okbg: #d1fae5;
+        --ko: #b91c1c;
+        --kobg: #fee2e2;
+        --wait: #b45309;
+        --waitbg: #fef3c7;
+        --ring: color-mix(in srgb, var(--brand) 38%, transparent);
+        --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 30px -18px rgba(15, 23, 42, 0.18);
+        --shadow-lg: 0 28px 64px -22px rgba(15, 23, 42, 0.38);
         --f-head: Khand, "Arial Narrow", system-ui, sans-serif;
         --f-text: Hind, system-ui, -apple-system, "Segoe UI", sans-serif;
+        --f-mono: "Fragment Mono", ui-monospace, Menlo, monospace;
         color-scheme: light;
       }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-          --bg: #121019; --surface: #1b1826; --sunk: #16131f; --ink: #eeebf7; --muted: #a59fbc; --line: #2e2a42;
-          --brand: #a690ff; --brand-strong: #bba9ff; --brand-soft: #2a2348; --on-brand: #170f36;
-          --ok: #5fd69c; --okbg: #123826; --ko: #ff8f86; --kobg: #441e1b; --wait: #f1c76b; --waitbg: #3a2e10;
-          --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 40px -20px rgba(0, 0, 0, .7);
-          --shadow-lg: 0 30px 70px -20px rgba(0, 0, 0, .8);
-          color-scheme: dark;
-        }
+      :root[data-theme="dark"] {
+        --bg: #0b1120;
+        --surface: #111827;
+        --sunk: #0f172a;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --line: #1e293b;
+        --brand: #60a5fa;
+        --brand-strong: #93c5fd;
+        --brand-soft: #1e293b;
+        --on-brand: #0b1120;
+        --ok: #34d399;
+        --okbg: #064e3b;
+        --ko: #f87171;
+        --kobg: #450a0a;
+        --wait: #fbbf24;
+        --waitbg: #451a03;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
+        --shadow-lg: 0 30px 70px -20px rgba(0, 0, 0, 0.8);
+        color-scheme: dark;
       }
       * { box-sizing: border-box; }
-      body { margin: 0; min-height: 100svh; background: var(--bg); color: var(--ink); font: 400 1rem/1.5 var(--f-text); }
-      h1, h2, h3 { font-family: var(--f-head); font-weight: 700; letter-spacing: .005em; line-height: 1.1; }
+      html, body { margin: 0; min-height: 100svh; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font: 400 1rem/1.45 var(--f-text);
+        -webkit-font-smoothing: antialiased;
+      }
       [hidden] { display: none !important; }
-      :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 10px; }
+      h1, h2, h3 {
+        font-family: var(--f-head);
+        font-weight: 700;
+        line-height: 1.08;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .num, td, .kpi b { font-variant-numeric: tabular-nums; }
+      :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 8px; }
 
-      /* ---------- Application ---------- */
-      #app { min-height: 100svh; display: flex; flex-direction: column; }
-      .topbar {
-        position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
-        gap: 14px; padding: 12px clamp(16px, 4vw, 32px);
-        background: color-mix(in srgb, var(--bg) 84%, transparent);
-        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-        border-bottom: 1px solid var(--line);
+      /* ===== Marque ===== */
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: var(--f-head);
+        font-weight: 700;
+        font-size: 1.3rem;
+        line-height: 1;
+        padding: 4px 6px 14px;
       }
-      .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-      .brand .logo {
-        width: 44px; height: 44px; flex: none; border-radius: 13px; display: grid; place-items: center;
-        background: linear-gradient(150deg, #3a22a3, #7a5cff); color: #fff;
-        box-shadow: 0 10px 24px -12px var(--brand);
-      }
-      .brand b { display: block; font: 700 1.15rem/1 var(--f-head); }
-      .brand span { display: block; margin-top: 3px; font-size: .74rem; color: var(--muted); }
-      .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-      .who {
-        padding: 6px 11px; border-radius: 999px; background: var(--sunk); border: 1px solid var(--line);
-        font-size: .82rem; color: var(--muted); white-space: nowrap;
-      }
-      main.app {
-        width: min(1240px, 100%); margin: 0 auto; flex: 1;
-        padding: clamp(18px, 3vw, 30px) clamp(14px, 3vw, 28px) 52px;
-        display: grid; gap: 18px; align-content: start;
-      }
-
-      .card {
-        background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px;
-        box-shadow: var(--shadow);
-      }
-
-      /* ---------- Vue d'ensemble ---------- */
-      .hero {
-        position: relative; overflow: hidden;
+      .brand::before {
+        content: "";
+        width: 34px;
+        height: 24px;
+        flex: none;
+        border-radius: 5px;
         background:
-          radial-gradient(90% 130% at 100% 0%, color-mix(in srgb, var(--brand) 15%, transparent), transparent 58%),
-          var(--surface);
+          linear-gradient(90deg, transparent 64%, color-mix(in srgb, var(--on-brand) 55%, transparent) 64% 67%, transparent 67%),
+          var(--brand);
+        -webkit-mask:
+          radial-gradient(circle at 0 50%, #0000 4.5px, #000 5px) left / 51% 100% no-repeat,
+          radial-gradient(circle at 100% 50%, #0000 4.5px, #000 5px) right / 51% 100% no-repeat;
+        mask:
+          radial-gradient(circle at 0 50%, #0000 4.5px, #000 5px) left / 51% 100% no-repeat,
+          radial-gradient(circle at 100% 50%, #0000 4.5px, #000 5px) right / 51% 100% no-repeat;
+        transform: rotate(-8deg);
       }
-      .hero-head {
-        display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end;
-        margin-bottom: 20px;
-      }
-      .hero h1 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); margin: 0 0 4px; }
-      .hero p { margin: 0; color: var(--muted); font-size: .94rem; }
-      .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-      .search { position: relative; display: flex; align-items: center; }
-      .search svg { position: absolute; left: 11px; color: var(--muted); pointer-events: none; }
-      .search input { padding-left: 38px; min-width: 250px; }
 
-      input, select, button { font: inherit; }
-      input, select {
-        padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line);
-        background: var(--sunk); color: var(--ink);
+      /* ===== Boutons & champs ===== */
+      input, select, button, textarea { font: inherit; }
+      input, select, textarea {
+        min-height: 44px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--sunk);
+        color: var(--ink);
+        min-width: 0;
+        width: 100%;
+        transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
       }
-      input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+      input:hover, select:hover, textarea:hover {
+        border-color: color-mix(in srgb, var(--muted) 40%, var(--line));
+      }
+      input:focus, select:focus, textarea:focus {
+        outline: none;
+        background: var(--surface);
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent);
+      }
+      input[readonly] { opacity: 0.78; cursor: default; }
+      .form { display: flex; flex-direction: column; gap: 16px; }
+      .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .form-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 0.875rem; font-weight: 600; }
+      .span-full { grid-column: 1 / -1; }
+      .form-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 12px; border-top: 1px solid var(--line); }
+      .form-msg { margin: 0; font-size: 0.92rem; font-weight: 600; padding: 10px 14px; border-radius: 10px; }
+      .form-msg:empty { display: none; }
+      .form-msg.ok { background: var(--okbg); color: var(--ok); }
+      .form-msg.err { background: var(--kobg); color: var(--ko); }
+      .prof-head { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+      .prof-av { width: 56px; height: 56px; border-radius: 14px; background: var(--brand); color: var(--on-brand); font-family: var(--f-head); font-size: 1.6rem; font-weight: 700; display: grid; place-items: center; flex: none; }
+      .prof-meta { flex: 1; min-width: 200px; }
+      .prof-meta p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+      @media (max-width: 680px) { .form-grid { grid-template-columns: 1fr; } }
       button {
-        padding: 9px 15px; border-radius: 11px; border: 0; background: var(--brand); color: var(--on-brand);
-        font-weight: 600; cursor: pointer; transition: background .15s, transform .06s;
+        min-height: 42px;
+        padding: 8px 16px;
+        border-radius: 10px;
+        border: 0;
+        background: var(--brand);
+        color: var(--on-brand);
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background 0.15s, border-color 0.15s, transform 0.08s;
       }
       button:hover { background: var(--brand-strong); }
-      button:active { transform: scale(.98); }
-      button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+      button:active { transform: scale(0.98); }
+      button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+      button.ghost {
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
       button.ghost:hover { background: var(--sunk); }
-      button.sm { padding: 6px 11px; font-size: .82rem; border-radius: 9px; }
-      button:disabled { opacity: .55; cursor: progress; }
+      button.danger { background: var(--ko); color: #fff; }
+      button.danger:hover { background: color-mix(in srgb, var(--ko) 84%, #000); }
+      button.sm { min-height: 36px; padding: 6px 12px; font-size: 0.875rem; }
 
-      .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-      .kpi {
-        display: grid; grid-template-columns: auto 1fr; grid-template-areas: "ic b" "ic lbl" "hint hint";
-        gap: 0 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px;
+      .pw { position: relative; display: block; }
+      .pw input { width: 100%; padding-right: 88px; }
+      .pw-eye {
+        position: absolute;
+        right: 6px;
+        top: 50%;
+        transform: translateY(-50%);
+        min-height: 32px;
+        padding: 3px 10px;
+        font-size: 0.8125rem;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--brand);
+      }
+      .pw-eye:hover { background: var(--brand-soft); }
+
+      /* ===== Connexion scindée (image à gauche, formulaire à droite) ===== */
+      .auth {
+        min-height: 100svh;
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
         background: var(--surface);
       }
-      .kpi .ic {
-        grid-area: ic; align-self: center; width: 42px; height: 42px; border-radius: 12px;
-        display: grid; place-items: center; background: var(--brand-soft); color: var(--brand-strong);
+      .auth-media {
+        position: relative;
+        min-height: 100svh;
+        overflow: hidden;
+        background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 100%);
       }
-      .kpi .ic svg { width: 20px; height: 20px; }
-      .kpi b { grid-area: b; font: 700 1.7rem/1.1 var(--f-head); letter-spacing: -.01em; }
-      .kpi .lbl { grid-area: lbl; margin-top: 2px; font-size: .82rem; color: var(--muted); }
-      .kpi .hint {
-        grid-area: hint; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line);
-        font-size: .75rem; color: var(--muted);
+      .auth-media img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
       }
-      .kpi.ok .ic { background: var(--okbg); color: var(--ok); }
-      .kpi.wait .ic { background: var(--waitbg); color: var(--wait); }
-      .kpi.ko .ic { background: var(--kobg); color: var(--ko); }
-      .kpi.brand .ic { background: var(--brand); color: var(--on-brand); }
-      .kpi.brand b { color: var(--brand-strong); }
+      .auth-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.54) 50%, rgba(11, 17, 32, 0.94) 100%);
+      }
+      .auth-cap {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: clamp(28px, 4.5vw, 52px);
+        color: #f8fafc;
+        max-width: 560px;
+      }
+      .auth-kicker { margin: 0 0 10px; font-size: 0.875rem; font-weight: 600; color: #bfdbfe; }
+      .auth-cap h2 { font-size: clamp(1.9rem, 3.2vw, 2.75rem); margin: 0 0 12px; color: #fff; }
+      .auth-cap p { margin: 0 0 16px; color: rgba(241, 245, 249, 0.88); line-height: 1.5; }
+      .auth-meta { font-size: 0.875rem; color: rgba(219, 234, 254, 0.84); }
+      .auth-panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(24px, 5vw, 56px);
+        background: var(--surface);
+      }
+      .auth-card { width: min(100%, 440px); margin-inline: auto; }
+      .auth-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 24px;
+        font-size: 0.875rem;
+      }
+      .auth-top a { color: var(--muted); text-decoration: none; font-weight: 600; white-space: nowrap; }
+      .auth-top a:hover { color: var(--brand); text-decoration: underline; }
+      .auth-card .brand {
+        padding: 0 0 8px;
+        font-size: 2rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .auth-card .brand::before {
+        width: 50px;
+        height: 34px;
+        border-radius: 7px;
+      }
+      #lf { display: flex; flex-direction: column; gap: 15px; margin-top: 12px; }
+      #lf label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; font-weight: 600; }
+      #lf input { width: 100%; }
+      #lbtn { width: 100%; min-height: 50px; font-size: 1.05rem; margin-top: 4px; }
+      @media (max-width: 919px) {
+        .auth { grid-template-columns: 1fr; }
+        .auth-media { min-height: 210px; max-height: 250px; }
+        .auth-cap p, .auth-meta { display: none; }
+        .auth-panel { justify-content: flex-start; padding: 24px 18px 36px; }
+      }
 
-      /* ---------- Liste des organisations ---------- */
-      .orgs { padding: 0; overflow: hidden; }
-      .section-head {
-        display: flex; align-items: center; justify-content: space-between; gap: 12px;
-        padding: 18px 20px; border-bottom: 1px solid var(--line);
+      /* ===== Coquille Workspace SaaS ===== */
+      .shell { display: flex; min-height: 100svh; }
+      .sidebar {
+        width: 256px;
+        flex: none;
+        background: var(--surface);
+        border-right: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 18px 14px;
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        z-index: 40;
       }
-      .section-head h2 { margin: 0; font-size: 1.35rem; }
-      .section-head p { margin: 2px 0 0; font-size: .84rem; color: var(--muted); }
-      .table-wrap { overflow-x: auto; }
-      table { border-collapse: collapse; width: 100%; min-width: 900px; }
-      th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; font-size: .9rem; }
+      .s-role {
+        margin: -6px 6px 14px;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .sidebar .nav { display: flex; flex-direction: column; gap: 4px; }
+      .sidebar .nav button {
+        width: 100%;
+        min-height: 44px;
+        justify-content: flex-start;
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--muted);
+        font-weight: 600;
+        text-align: left;
+      }
+      .sidebar .nav button:hover { background: var(--sunk); color: var(--ink); }
+      .sidebar .nav button.on { background: var(--brand-soft); color: var(--brand-strong); }
+      .side-foot {
+        margin-top: auto;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .side-foot a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.9rem;
+        padding: 6px 8px;
+        border-radius: 8px;
+      }
+      .side-foot a:hover { color: var(--ink); background: var(--sunk); }
+
+      .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        min-height: 64px;
+        padding: 10px 28px;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .topbar-l { display: flex; align-items: center; gap: 12px; min-width: 0; }
+      .crumb {
+        font-family: var(--f-head);
+        font-size: 1.65rem;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .crumb small {
+        font-family: var(--f-text);
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--muted);
+        margin-right: 8px;
+      }
+      .topbar-r { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+      .hamburger {
+        display: none;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .scrim {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(12, 8, 28, 0.5);
+        z-index: 35;
+      }
+
+      .content {
+        padding: 24px 28px 48px;
+        width: 100%;
+        max-width: 1320px;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      /* ===== Cartes & KPIs (élévation simple, zéro carte imbriquée) ===== */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px 22px;
+      }
+      .card-hd {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .card-hd h2 { font-size: 1.4rem; }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .kpi {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .kpi-lbl { font-size: 0.875rem; color: var(--muted); font-weight: 500; }
+      .kpi b { font-family: var(--f-head); font-size: 2.15rem; line-height: 1.02; color: var(--ink); }
+      .kpi-sub { font-size: 0.82rem; color: var(--muted); }
+      .kpi-btn {
+        cursor: pointer;
+        text-align: left;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        color: inherit;
+        font-weight: inherit;
+        white-space: normal;
+      }
+      .kpi-btn:hover { background: var(--sunk); border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); }
+
+      /* ===== Grille analytique ===== */
+      .analytics {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px;
+      }
+      .dist-list { display: flex; flex-direction: column; gap: 12px; }
+      .dist-row { display: flex; flex-direction: column; gap: 5px; }
+      .dist-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        font-size: 0.92rem;
+      }
+      .dist-top b { font-weight: 600; }
+      .dist-bar {
+        height: 8px;
+        border-radius: 99px;
+        background: var(--sunk);
+        overflow: hidden;
+      }
+      .dist-bar i {
+        display: block;
+        height: 100%;
+        border-radius: 99px;
+        background: var(--brand);
+      }
+
+      .queue-list { display: flex; flex-direction: column; }
+      .queue-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .queue-row:last-child { border-bottom: 0; padding-bottom: 0; }
+      .queue-row:first-child { padding-top: 0; }
+      .queue-info { min-width: 0; }
+      .queue-info b { display: block; font-size: 0.95rem; }
+      .queue-info span { font-size: 0.85rem; color: var(--muted); }
+
+      /* ===== Barre d'outils & filtres ===== */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .seg {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 4px;
+        background: var(--sunk);
+        border-radius: 11px;
+      }
+      .seg button {
+        min-height: 34px;
+        padding: 5px 12px;
+        font-size: 0.86rem;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--muted);
+      }
+      .seg button:hover { color: var(--ink); background: transparent; }
+      .seg button.on {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 1px 2px rgba(20, 14, 48, 0.08);
+      }
+      .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .filters input[type="search"] { width: 220px; }
+
+      /* ===== Tableau haute densité ===== */
+      .scroll { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; min-width: 860px; }
+      th, td {
+        text-align: left;
+        padding: 11px 12px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: middle;
+        font-size: 0.92rem;
+      }
       th {
-        color: var(--muted); font-size: .72rem; font-weight: 700; text-transform: uppercase;
-        letter-spacing: .06em; background: var(--sunk); white-space: nowrap;
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 0.82rem;
+        background: var(--sunk);
+        border-bottom: 0;
+        white-space: nowrap;
       }
-      tbody tr { transition: background .12s; }
+      th:first-child { border-radius: 8px 0 0 8px; }
+      th:last-child { border-radius: 0 8px 8px 0; }
       tbody tr:hover { background: color-mix(in srgb, var(--brand) 4%, transparent); }
       tbody tr:last-child td { border-bottom: 0; }
-
-      .orgcell { display: flex; align-items: center; gap: 12px; min-width: 0; }
-      .avatar {
-        width: 40px; height: 40px; flex: none; border-radius: 12px; display: grid; place-items: center;
-        background: linear-gradient(150deg, #3a22a3, #7a5cff); color: #fff;
-        font: 700 .95rem/1 var(--f-head); letter-spacing: .03em;
+      .org-title {
+        background: none;
+        border: 0;
+        padding: 0;
+        min-height: 0;
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 0.98rem;
+        justify-content: flex-start;
+        white-space: normal;
+        text-align: left;
       }
-      .orgmeta { min-width: 0; }
-      .orgmeta b, .orgmeta span {
-        display: block; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      .org-title:hover { background: none; color: var(--brand); text-decoration: underline; }
+      .subline { display: block; font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+      .st { font-weight: 700; font-size: 0.88rem; }
+      .st.ok { color: var(--ok); }
+      .st.ko { color: var(--ko); }
+      .st.wait { color: var(--wait); }
+      .quota-bar {
+        width: 110px;
+        height: 5px;
+        border-radius: 99px;
+        background: var(--sunk);
+        overflow: hidden;
+        margin-top: 5px;
       }
-      .orgmeta b { font-weight: 700; }
-      .orgmeta span { font-size: .8rem; color: var(--muted); }
-      .orgmeta small { display: block; margin-top: 2px; font-size: .72rem; color: var(--muted); }
+      .quota-bar i { display: block; height: 100%; background: var(--brand); }
+      .row-acts { display: flex; gap: 6px; align-items: center; justify-content: flex-end; }
+      th.r, td.r { text-align: right; }
 
-      .pill {
-        display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
-        font-size: .76rem; font-weight: 700; white-space: nowrap;
-        background: var(--brand-soft); color: var(--brand-strong);
-      }
-      .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-      .pill.ok { background: var(--okbg); color: var(--ok); }
-      .pill.ko { background: var(--kobg); color: var(--ko); }
-      .pill.wait { background: var(--waitbg); color: var(--wait); }
-      .sub { margin-top: 6px; font-size: .76rem; color: var(--muted); }
-      .sub.pill { margin-top: 6px; }
-
-      .usage { margin-bottom: 8px; }
-      .usage:last-of-type { margin-bottom: 0; }
-      .usage-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: .74rem; color: var(--muted); }
-      .usage-top b { color: var(--ink); font-weight: 600; }
-      .track { height: 6px; border-radius: 999px; background: var(--sunk); overflow: hidden; }
-      .track i {
-        display: block; height: 100%; min-width: 4px; border-radius: inherit;
-        background: linear-gradient(90deg, var(--brand), color-mix(in srgb, var(--brand) 55%, #b9a6ff));
-      }
-      .track.inf i { background: repeating-linear-gradient(90deg, var(--brand) 0 6px, transparent 6px 10px); opacity: .55; }
-
-      .actionline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-      .actionline + .actionline { margin-top: 6px; }
-      .actionline select { max-width: 128px; }
-      .actionline input[type="number"] { width: 64px; }
-      .unit { font-size: .74rem; }
-
-      .empty { padding: 44px 20px; text-align: center; color: var(--muted); }
-      .empty b { display: block; margin-bottom: 4px; font: 700 1.3rem/1 var(--f-head); color: var(--ink); }
-      .err { margin: 0; }
+      .muted { color: var(--muted); }
+      .err { color: var(--ko); font-weight: 600; margin: 0; }
       .err:empty { display: none; }
-      .err:not(:empty) { background: var(--kobg); color: var(--ko); padding: 11px 14px; border-radius: 12px; font-weight: 600; }
-      #lerr { margin: 12px 0 0; color: var(--ko); font-size: .9rem; }
-      #lerr:empty { display: none; }
+      .err:not(:empty) { background: var(--kobg); padding: 10px 12px; border-radius: 10px; }
 
+      .empty-box {
+        padding: 32px 16px;
+        text-align: center;
+        color: var(--muted);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* ===== Modales ===== */
+      dialog {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--surface);
+        color: var(--ink);
+        padding: 24px;
+        width: min(94vw, 520px);
+        box-shadow: var(--shadow-lg);
+      }
+      dialog::backdrop { background: rgba(14, 8, 34, 0.56); backdrop-filter: blur(4px); }
+      dialog h2 { font-size: 1.55rem; margin: 0 0 6px; }
+      dialog p.lead { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; }
+      dialog .d-acts { display: flex; flex-direction: row-reverse; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+      dialog textarea {
+        width: 100%;
+        min-height: 96px;
+        font-family: var(--f-mono);
+        font-size: 0.85rem;
+      }
+      .m-sec {
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .m-sec:first-of-type { border-top: 0; padding-top: 4px; }
+      .m-sec h3 { font-size: 1.05rem; }
+      .m-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .m-row select { flex: 1; min-width: 140px; }
+      .m-row input[type="number"] { width: 88px; }
+
+      @media (max-width: 1024px) {
+        .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .analytics { grid-template-columns: 1fr; }
+      }
       @media (max-width: 860px) {
-        .who { display: none; }
-        .hero-head { align-items: stretch; }
-        .filters { width: 100%; }
-        .search { flex: 1 1 220px; }
-        .search input { width: 100%; min-width: 0; }
-        .filters select { flex: 1; }
-        table { min-width: 0; }
-        thead { display: none; }
-        tbody tr {
-          display: block; margin: 12px; padding: 6px 14px;
-          border: 1px solid var(--line); border-radius: 16px; background: var(--surface);
+        .sidebar {
+          position: fixed;
+          left: 0;
+          top: 0;
+          transform: translateX(-105%);
+          transition: transform 0.25s ease;
+          box-shadow: var(--shadow-lg);
         }
-        tbody td {
-          display: grid; grid-template-columns: 108px 1fr; gap: 10px; align-items: start;
-          padding: 9px 0; border: 0;
-        }
-        tbody td::before {
-          content: attr(data-l); padding-top: 3px; font-size: .7rem; font-weight: 700;
-          letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
-        }
-        tbody td[data-l="Actions"] { grid-template-columns: 1fr; }
-        tbody td[data-l="Actions"]::before { margin-bottom: 4px; }
-        .orgmeta b, .orgmeta span { max-width: none; }
-        .section-head { padding: 16px 18px; }
+        body.menu-open .sidebar { transform: none; }
+        body.menu-open .scrim { display: block; }
+        .hamburger { display: inline-flex; }
+        .topbar { padding: 10px 14px; }
+        .content { padding: 16px 14px 36px; }
+      }
+      @media (max-width: 540px) {
+        .kpis { grid-template-columns: 1fr; }
+        .filters input[type="search"] { width: 100%; }
       }
     </style>
-    <link rel="stylesheet" href="../css/auth.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
-    <!-- ===== Connexion super-admin ===== -->
-    <section id="login" class="auth auth-split" hidden>
-      <div class="auth-shell">
-        <aside class="auth-visual">
-          <div class="auth-brand">
-            <span class="mark">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M12 3 3 8l9 5 9-5-9-5Z" stroke-linejoin="round" />
-                <path d="M3 12l9 5 9-5M3 16l9 5 9-5" stroke-linejoin="round" />
-              </svg>
-            </span>
-            <span>Billetterie QR<small>Console plateforme</small></span>
+    <!-- ===== Écran de connexion super-admin ===== -->
+    <section id="login" class="auth" hidden>
+      <div class="auth-media">
+        <img
+          src="../src/assets/images/auth_platform_ops_1796637453454.jpg"
+          alt="Poste de supervision de la plateforme Billetterie QR"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        />
+        <div class="auth-scrim" aria-hidden="true"></div>
+        <div class="auth-cap">
+          <p class="auth-kicker">Billetterie QR · Administration plateforme</p>
+          <h2>Supervisez les organisations, forfaits et quotas globaux.</h2>
+          <p>
+            Activez les demandes d'abonnement, ajustez les limites sur mesure et
+            suivez l'activité de chaque locataire en temps réel.
+          </p>
+          <div class="auth-meta">Multi-organisations · Activation de plans · Contrôle d'accès</div>
+        </div>
+      </div>
+
+      <div class="auth-panel">
+        <div class="auth-card">
+          <div class="auth-top">
+            <a href="../">← Accueil</a>
+            <a href="../admin/">Espace organisateur</a>
           </div>
-          <div class="auth-art" data-auth-art></div>
-          <div class="auth-copy">
-            <h2>La plateforme sous contrôle.</h2>
-            <p>Activez les plans, prolongez les essais et gardez un œil sur chaque organisation depuis un seul endroit.</p>
-            <ul class="auth-points">
-              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>Organisations</li>
-              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>Plans & abonnements</li>
-              <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 7 2.5 2.5L11.5 3" stroke-linecap="round" stroke-linejoin="round" /></svg>Accès & limites</li>
-            </ul>
-          </div>
-        </aside>
-        <div class="auth-panel">
-          <div class="auth-card">
-            <div class="auth-head">
-              <p class="auth-kicker">Super-admin</p>
-              <h2>Connexion</h2>
-              <p>Réservé aux super-admins de la plateforme.</p>
-            </div>
-            <form id="lf">
-              <label>E-mail<input type="email" id="email" required autocomplete="username" /></label>
-              <label>Mot de passe<input type="password" id="pwd" required autocomplete="current-password" /></label>
-              <button type="submit">Se connecter</button>
-            </form>
-            <p class="err" id="lerr" role="alert"></p>
-            <p class="note" style="margin-top: 14px"><a href="../">← Retour au site</a></p>
-          </div>
+          <div class="brand">Console plateforme</div>
+          <p class="muted" style="margin: 0">
+            Accès réservé aux super-administrateurs de la plateforme.
+          </p>
+          <form id="lf">
+            <label>E-mail<input type="email" id="email" placeholder="super@billetterie.mg" required autocomplete="username" /></label>
+            <label>Mot de passe<span class="pw"><input type="password" id="pwd" placeholder="••••••" required autocomplete="current-password" /><button type="button" class="pw-eye" id="eyeBtn" data-for="pwd" aria-pressed="false">Afficher</button></span></label>
+            <button type="submit" id="lbtn">Accéder à la console</button>
+          </form>
+          <p class="err" id="lerr" role="alert" style="margin-top: 14px"></p>
         </div>
       </div>
     </section>
 
-    <!-- ===== Application ===== -->
-    <div id="app" hidden>
-      <header class="topbar">
-        <div class="brand">
-          <span class="logo">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M12 3 3 8l9 5 9-5-9-5Z" stroke-linejoin="round" />
-              <path d="M3 12l9 5 9-5M3 16l9 5 9-5" stroke-linejoin="round" />
-            </svg>
-          </span>
-          <div><b>Console plateforme</b><span>Billetterie QR · super-admin</span></div>
-        </div>
-        <div class="topbar-actions">
-          <span class="who" id="who"></span>
-          <button class="ghost sm" id="reload">Actualiser</button>
-          <button class="ghost sm" id="out">Se déconnecter</button>
-        </div>
-      </header>
+    <!-- ===== Console super-admin ===== -->
+    <div id="app" class="shell" hidden>
+      <div class="scrim" id="scrim"></div>
 
-      <main class="app">
-        <section class="card hero">
-          <div class="hero-head">
-            <div>
-              <h1>Vue d’ensemble</h1>
-              <p>Toutes les organisations, leurs plans et leurs accès.</p>
-            </div>
-            <div class="filters">
-              <div class="search">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" stroke-linecap="round" />
-                </svg>
-                <input type="search" id="q" placeholder="Rechercher une organisation…" aria-label="Rechercher une organisation" />
+      <aside class="sidebar" aria-label="Navigation plateforme">
+        <div class="brand">Billetterie QR</div>
+        <div class="s-role">Console plateforme</div>
+        <nav class="nav" role="tablist">
+          <button class="on" data-view="overview" type="button">Organisations & suivi</button>
+          <button data-view="plans" type="button">Forfaits & revenus</button>
+          <button data-view="profile" type="button">Mon profil</button>
+        </nav>
+        <div class="side-foot">
+          <a href="../profil/">Page profil complète</a>
+          <a href="../">Accueil public</a>
+          <a href="../admin/">Espace organisateur</a>
+          <a href="../scanner/">Scanner d'entrée</a>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-l">
+            <button class="hamburger" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+              </svg>
+            </button>
+            <h1 class="crumb" id="pageCrumb"><small>Plateforme /</small>Organisations</h1>
+          </div>
+          <div class="topbar-r">
+            <button class="ghost sm" id="themeBtn" type="button" aria-pressed="false">Thème</button>
+            <button class="ghost sm" id="reload" type="button">Actualiser</button>
+            <button class="ghost sm" id="out" type="button">Se déconnecter</button>
+          </div>
+        </header>
+
+        <div class="content">
+          <p class="err" id="err" role="alert"></p>
+
+          <!-- ===== Vue 1 : Organisations & suivi ===== -->
+          <section id="view-overview" style="display: grid; gap: 20px">
+            <div class="kpis" id="kpis"></div>
+
+            <div class="analytics">
+              <div class="card">
+                <div class="card-hd">
+                  <h2>Répartition par forfait</h2>
+                  <span class="muted num" id="distTotal"></span>
+                </div>
+                <div class="dist-list" id="distList"></div>
               </div>
-              <select id="fil" aria-label="Filtre">
-                <option value="">Toutes</option>
-                <option value="demande">Demandes de plan</option>
-                <option value="expire">Bloquées / expirées</option>
-                <option value="essai">En essai</option>
-              </select>
-            </div>
-          </div>
-          <div class="kpis" id="kpis"></div>
-        </section>
 
-        <section class="card orgs">
-          <div class="section-head">
-            <div>
-              <h2>Organisations</h2>
-              <p id="count"></p>
+              <div class="card">
+                <div class="card-hd">
+                  <h2>Actions prioritaires</h2>
+                  <span class="muted num" id="queueCount"></span>
+                </div>
+                <div class="queue-list" id="queueList"></div>
+              </div>
             </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Organisation</th><th>Plan</th><th>État</th><th>Utilisation</th><th>Actions</th></tr>
-              </thead>
-              <tbody id="rows"></tbody>
-            </table>
-          </div>
-          <div class="empty" id="empty" hidden>
-            <b>Aucune organisation</b>
-            <span>Aucun résultat ne correspond à votre recherche.</span>
-          </div>
-        </section>
 
-        <p class="err" id="err" role="alert"></p>
+            <div class="card">
+              <div class="card-hd">
+                <h2>Répertoire des organisations</h2>
+                <button class="ghost sm" id="exportCsv" type="button">Exporter CSV</button>
+              </div>
+
+              <div class="toolbar">
+                <div class="seg" role="tablist" aria-label="Filtre d'état">
+                  <button type="button" class="on" data-fil="">Toutes</button>
+                  <button type="button" data-fil="demande">Demandes</button>
+                  <button type="button" data-fil="essai">En essai</button>
+                  <button type="button" data-fil="expire">Expirées / Bloquées</button>
+                </div>
+
+                <div class="filters">
+                  <input type="search" id="q" placeholder="Nom ou e-mail…" aria-label="Rechercher une organisation" />
+                  <select id="fil" hidden aria-label="Filtre">
+                    <option value="">Toutes</option>
+                    <option value="demande">Demandes de plan</option>
+                    <option value="expire">Expirées</option>
+                    <option value="essai">En essai</option>
+                  </select>
+                  <select id="filPlan" aria-label="Filtrer par forfait">
+                    <option value="">Tous les forfaits</option>
+                  </select>
+                  <select id="sort" aria-label="Trier par">
+                    <option value="recent">Plus récentes</option>
+                    <option value="billets">Plus de billets</option>
+                    <option value="echeance">Échéance proche</option>
+                    <option value="nom">Nom A → Z</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Organisation</th>
+                      <th>Forfait</th>
+                      <th>Statut & échéance</th>
+                      <th>Utilisation</th>
+                      <th class="r">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rows"></tbody>
+                </table>
+              </div>
+
+              <div class="empty-box" id="empty" hidden>
+                <span>Aucune organisation ne correspond à ces filtres.</span>
+                <button class="ghost sm" id="clearFilters" type="button">Réinitialiser les filtres</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== Vue 2 : Forfaits & revenus ===== -->
+          <section id="view-plans" class="card" hidden>
+            <div class="card-hd">
+              <h2>Forfaits de la plateforme</h2>
+              <span class="muted num" id="mrrSummary"></span>
+            </div>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Forfait</th>
+                    <th class="r">Tarif mensuel</th>
+                    <th>Limites (Év. / Billets / Agents / IA)</th>
+                    <th class="r">Orgs actives</th>
+                    <th class="r">Demandes</th>
+                    <th class="r">Revenu mensuel</th>
+                  </tr>
+                </thead>
+                <tbody id="planRows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ===== Vue 3 : Mon profil ===== -->
+          <section id="view-profile" hidden style="display: grid; gap: 18px; max-width: 860px">
+            <div class="card">
+              <div class="prof-head">
+                <div class="prof-av" id="profAv">SA</div>
+                <div class="prof-meta">
+                  <h2 id="profTitle">Super-administrateur</h2>
+                  <p id="profSub">Plateforme Billetterie QR</p>
+                </div>
+                <a class="ghost sm" href="../profil/" style="text-decoration:none;display:inline-flex;align-items:center;padding:6px 12px;border-radius:10px;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:0.875rem">Page profil complète</a>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd">
+                <h2>Coordonnées du compte</h2>
+              </div>
+              <form class="form" id="profForm">
+                <div class="form-grid">
+                  <label>
+                    Nom complet
+                    <input type="text" id="profNom" maxlength="80" placeholder="Ex. Nadia Randria" />
+                  </label>
+                  <label>
+                    Fonction plateforme
+                    <input type="text" id="profPoste" maxlength="80" placeholder="Ex. Responsable plateforme" />
+                  </label>
+                  <label>
+                    Téléphone
+                    <input type="tel" id="profTel" maxlength="30" placeholder="Ex. +261 34 00 000 00" />
+                  </label>
+                  <label>
+                    E-mail super-admin
+                    <input type="email" id="profEmail" readonly />
+                  </label>
+                </div>
+                <p class="form-msg" id="profMsg" role="status"></p>
+                <div class="form-actions">
+                  <button type="submit" id="profSave">Enregistrer les modifications</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-hd">
+                <h2>Mot de passe & sécurité</h2>
+              </div>
+              <form class="form" id="pwdForm">
+                <div class="form-grid">
+                  <label class="span-full">
+                    Mot de passe actuel
+                    <span class="pw">
+                      <input type="password" id="pwdCur" required autocomplete="current-password" placeholder="••••••" />
+                      <button type="button" class="pw-eye" data-for="pwdCur" aria-pressed="false">Afficher</button>
+                    </span>
+                  </label>
+                  <label>
+                    Nouveau mot de passe
+                    <span class="pw">
+                      <input type="password" id="pwdNew" minlength="6" required autocomplete="new-password" placeholder="6 caractères min." />
+                      <button type="button" class="pw-eye" data-for="pwdNew" aria-pressed="false">Afficher</button>
+                    </span>
+                  </label>
+                  <label>
+                    Confirmer le nouveau mot de passe
+                    <span class="pw">
+                      <input type="password" id="pwdConf" minlength="6" required autocomplete="new-password" placeholder="Répéter le mot de passe" />
+                      <button type="button" class="pw-eye" data-for="pwdConf" aria-pressed="false">Afficher</button>
+                    </span>
+                  </label>
+                </div>
+                <p class="form-msg" id="pwdMsg" role="status"></p>
+                <div class="form-actions">
+                  <button type="submit" id="pwdSave">Mettre à jour le mot de passe</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
       </main>
     </div>
 
-    <script type="module" src="../js/auth-visual.js"></script>
+    <!-- Modale de gestion détaillée d'une organisation -->
+    <dialog id="dlgManage">
+      <h2 id="mTitle"></h2>
+      <p class="lead" id="mLead"></p>
+
+      <div class="m-sec">
+        <h3>Activer ou changer de forfait</h3>
+        <div class="m-row">
+          <select id="mPlan" aria-label="Forfait"></select>
+          <input type="number" id="mMois" min="1" max="24" value="1" aria-label="Durée en mois" />
+          <span class="muted">mois</span>
+          <button type="button" id="mActiver">Activer</button>
+        </div>
+      </div>
+
+      <div class="m-sec">
+        <h3>Prolonger l'accès en cours</h3>
+        <div class="m-row">
+          <input type="number" id="mJours" min="1" max="90" value="7" aria-label="Nombre de jours" />
+          <span class="muted">jours supplémentaires</span>
+          <button type="button" class="ghost" id="mProlonger">Prolonger</button>
+        </div>
+      </div>
+
+      <div class="m-sec">
+        <h3>Limites personnalisées (JSON)</h3>
+        <textarea id="mLimites" spellcheck="false" aria-label="Limites JSON"></textarea>
+        <p class="err" id="mLimErr" hidden></p>
+        <div class="m-row" style="justify-content: space-between">
+          <span class="muted" style="font-size: 0.82rem">Champs : evenements, billets, ia, agents (null = illimité)</span>
+          <button type="button" class="ghost sm" id="mSaveLim">Enregistrer les limites</button>
+        </div>
+      </div>
+
+      <div class="m-sec">
+        <h3>État d'accès</h3>
+        <div class="m-row" style="justify-content: space-between">
+          <span class="muted" id="mStateDesc"></span>
+          <button type="button" class="danger sm" id="mToggleSusp">Suspendre</button>
+        </div>
+      </div>
+
+      <div class="d-acts">
+        <button type="button" class="ghost" id="mClose">Fermer</button>
+      </div>
+    </dialog>
+
+    <!-- Modale de confirmation rapide -->
+    <dialog id="dlg">
+      <h2 id="dTitle"></h2>
+      <p class="lead" id="dText"></p>
+      <div class="d-acts">
+        <button id="dOk" type="button">Confirmer</button>
+        <button class="ghost" id="dCancel" type="button">Annuler</button>
+      </div>
+    </dialog>
+
     <script type="module">
       import {
         getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut,
@@ -349,222 +975,540 @@
 
       await ready;
 
-      const auth = getAuth("super"),
-        db = getDb();
+      const auth = getAuth("super"), db = getDb();
       const overviewFn = callable("superOverview");
       const updateFn = callable("superUpdateOrg");
+      const myProfileFn = callable("myProfile");
+      const updateProfileFn = callable("updateProfile");
+      const changePasswordFn = callable("changePassword");
       const $ = (id) => document.getElementById(id);
       const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
       const nf = (n) => new Intl.NumberFormat("fr-FR").format(Number(n) || 0);
       const money = (n) => nf(n) + " Ar";
       const lim = (v) => (v === null || v === undefined ? "∞" : nf(v));
       const day = (ms) => (ms ? new Date(ms).toLocaleDateString("fr-FR") : "—");
-      const initials = (s) =>
-        String(s || "?").trim().split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase() || "?";
 
-      const ICO = {
-        orgs: '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h1.5M13.5 9H15M9 13h1.5M13.5 13H15M9 17h1.5M13.5 17H15"/>',
-        actives: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.4 2.4 4.8-5.4"/>',
-        trial: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/>',
-        demands: '<path d="M4 5.5h16v13H4z"/><path d="m4.5 7 7.5 5.6L19.5 7"/>',
-        mrr: '<path d="M4 19.5V5"/><path d="M4 19.5h16"/><path d="M8 15.5v-3.5M12 15.5V8M16 15.5v-5"/>',
-        blocked: '<circle cx="12" cy="12" r="9"/><path d="m8.5 8.5 7 7"/>',
-      };
-      const KPI = (icon, value, label, hint, tone = "") =>
-        `<div class="kpi ${tone}"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICO[icon]}</svg></span><b>${value}</b><span class="lbl">${label}</span><span class="hint">${hint}</span></div>`;
+      let orgs = [], plans = {}, unsubOrgs = null, managedOrgId = null;
 
-      let orgs = [], plans = {}, unsubOrgs = null;
-
-      // La console reste à jour quand une autre application modifie la base
-      // (organisations, billets, membres…) : même onglet via onSnapshot,
-      // autres onglets via l'événement localStorage.
       addEventListener("storage", (e) => {
         if (e.key === DB_KEY && auth.currentUser) load();
       });
 
+      /* ---------- Thème ---------- */
+      const rootEl = document.documentElement;
+      function syncThemeBtn() {
+        const dark = rootEl.getAttribute("data-theme") === "dark";
+        $("themeBtn").textContent = dark ? "Mode clair" : "Mode sombre";
+        $("themeBtn").setAttribute("aria-pressed", String(dark));
+      }
+      $("themeBtn").onclick = () => {
+        const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", next); } catch {}
+        rootEl.setAttribute("data-theme", next);
+        syncThemeBtn();
+      };
+      syncThemeBtn();
+
+      /* ---------- Mot de passe visible ---------- */
+      document.querySelectorAll(".pw-eye").forEach((b) => {
+        const inp = $(b.dataset.for);
+        if (!inp) return;
+        b.onclick = () => {
+          const show = inp.type === "password";
+          inp.type = show ? "text" : "password";
+          b.textContent = show ? "Masquer" : "Afficher";
+          b.setAttribute("aria-pressed", String(show));
+        };
+      });
+
+      /* ---------- Navigation latérale ---------- */
+      function goView(v) {
+        document.querySelectorAll(".sidebar .nav button").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
+        $("view-overview").hidden = v !== "overview";
+        $("view-plans").hidden = v !== "plans";
+        $("view-profile").hidden = v !== "profile";
+        $("pageCrumb").innerHTML = v === "plans"
+          ? "<small>Plateforme /</small>Forfaits & revenus"
+          : v === "profile"
+            ? "<small>Plateforme /</small>Mon profil"
+            : "<small>Plateforme /</small>Organisations";
+        if (v === "profile" && auth.currentUser) loadProfile();
+        document.body.classList.remove("menu-open");
+        $("menuBtn").setAttribute("aria-expanded", "false");
+      }
+      document.querySelectorAll(".sidebar .nav button").forEach((b) => (b.onclick = () => goView(b.dataset.view)));
+      $("menuBtn").onclick = () => {
+        const open = document.body.classList.toggle("menu-open");
+        $("menuBtn").setAttribute("aria-expanded", String(open));
+      };
+      $("scrim").onclick = () => {
+        document.body.classList.remove("menu-open");
+        $("menuBtn").setAttribute("aria-expanded", "false");
+      };
+
+      /* ---------- Connexion ---------- */
       mountDemoHint("super", $("lf"));
       $("lf").onsubmit = async (e) => {
         e.preventDefault();
         $("lerr").textContent = "";
+        $("lbtn").disabled = true;
         try {
-          await signInWithEmailAndPassword(auth, $("email").value, $("pwd").value);
+          await signInWithEmailAndPassword(auth, $("email").value.trim(), $("pwd").value);
         } catch {
-          $("lerr").textContent = "Connexion refusée.";
+          $("lerr").textContent = "Connexion refusée : vérifiez vos identifiants super-admin.";
         }
+        $("lbtn").disabled = false;
       };
       $("out").onclick = () => signOut(auth);
       $("reload").onclick = load;
-      $("q").oninput = $("fil").onchange = render;
 
       onAuthStateChanged(auth, async (user) => {
         if (!user) {
           unsubOrgs?.();
           unsubOrgs = null;
-          $("who").textContent = "";
           $("login").hidden = false;
           $("app").hidden = true;
           return;
         }
         let ok = false;
-        try {
-          ok = (await getDoc(doc(db, "Superadmins", user.uid))).exists();
-        } catch {}
+        try { ok = (await getDoc(doc(db, "Superadmins", user.uid))).exists(); } catch {}
         if (!ok) {
           await signOut(auth);
           $("lerr").textContent = "Ce compte n’est pas super-admin de la plateforme.";
           return;
         }
-        $("who").textContent = user.email;
         $("login").hidden = true;
         $("app").hidden = false;
         unsubOrgs?.();
         unsubOrgs = onSnapshot(collection(db, "Organisations"), () => load());
+        loadProfile();
       });
 
+      /* ---------- Profil super-admin ---------- */
+      let currentProfile = null;
+      function renderProfileSummary() {
+        if (!currentProfile) return;
+        const label = currentProfile.nom || currentProfile.email || "SA";
+        const parts = label.split(/[\s@._-]+/).filter(Boolean);
+        $("profAv").textContent = ((parts[0]?.[0] || "S") + (parts[1]?.[0] || "A")).toUpperCase();
+        $("profTitle").textContent = currentProfile.nom || currentProfile.email;
+        $("profSub").textContent = (currentProfile.poste || "Super-administrateur plateforme") + " · " + currentProfile.email;
+      }
+      async function loadProfile() {
+        try {
+          const p = (await myProfileFn()).data;
+          currentProfile = p;
+          $("profNom").value = p.nom || "";
+          $("profPoste").value = p.poste || "";
+          $("profTel").value = p.telephone || "";
+          $("profEmail").value = p.email || "";
+          renderProfileSummary();
+        } catch {}
+      }
+      $("profForm").onsubmit = async (e) => {
+        e.preventDefault();
+        $("profMsg").textContent = "";
+        $("profMsg").className = "form-msg";
+        $("profSave").disabled = true;
+        try {
+          const res = (await updateProfileFn({
+            nom: $("profNom").value.trim(),
+            poste: $("profPoste").value.trim(),
+            telephone: $("profTel").value.trim(),
+          })).data;
+          if (currentProfile) {
+            currentProfile.nom = res.nom;
+            currentProfile.poste = res.poste;
+            currentProfile.telephone = res.telephone;
+            renderProfileSummary();
+          }
+          $("profMsg").textContent = "Profil super-administrateur enregistré.";
+          $("profMsg").className = "form-msg ok";
+        } catch (err) {
+          $("profMsg").textContent = err.message || "Erreur d'enregistrement.";
+          $("profMsg").className = "form-msg err";
+        }
+        $("profSave").disabled = false;
+      };
+      $("pwdForm").onsubmit = async (e) => {
+        e.preventDefault();
+        $("pwdMsg").textContent = "";
+        $("pwdMsg").className = "form-msg";
+        const cur = $("pwdCur").value;
+        const next = $("pwdNew").value;
+        const conf = $("pwdConf").value;
+        if (next.length < 6) {
+          $("pwdMsg").textContent = "Le nouveau mot de passe doit contenir au moins 6 caractères.";
+          $("pwdMsg").className = "form-msg err";
+          return;
+        }
+        if (next !== conf) {
+          $("pwdMsg").textContent = "Les deux nouveaux mots de passe ne correspondent pas.";
+          $("pwdMsg").className = "form-msg err";
+          return;
+        }
+        $("pwdSave").disabled = true;
+        try {
+          await changePasswordFn({ currentPassword: cur, newPassword: next });
+          $("pwdForm").reset();
+          $("pwdMsg").textContent = "Mot de passe modifié avec succès.";
+          $("pwdMsg").className = "form-msg ok";
+        } catch (err) {
+          $("pwdMsg").textContent = err.message || "Modification impossible.";
+          $("pwdMsg").className = "form-msg err";
+        }
+        $("pwdSave").disabled = false;
+      };
+
+      /* ---------- Chargement des données ---------- */
       async function load() {
         $("err").textContent = "";
         $("reload").disabled = true;
         try {
           const r = (await overviewFn()).data;
-          orgs = r.orgs;
-          plans = r.plans;
+          orgs = r.orgs || [];
+          plans = r.plans || {};
+          syncPlanFilters();
           render();
+          renderPlans();
+          if (managedOrgId && $("dlgManage").open) fillManageDialog(managedOrgId);
         } catch (e) {
           $("err").textContent = e.message;
         }
         $("reload").disabled = false;
       }
 
+      function syncPlanFilters() {
+        const cur = $("filPlan").value;
+        $("filPlan").innerHTML = '<option value="">Tous les forfaits</option>' +
+          Object.entries(plans).map(([k, p]) => `<option value="${esc(k)}">${esc(p.nom)}</option>`).join("");
+        $("filPlan").value = cur;
+      }
+
+      /* ---------- Filtres & tri ---------- */
+      function setFilter(val) {
+        $("fil").value = val;
+        document.querySelectorAll(".seg button").forEach((b) => b.classList.toggle("on", b.dataset.fil === val));
+        render();
+      }
+      document.querySelectorAll(".seg button").forEach((b) => (b.onclick = () => setFilter(b.dataset.fil)));
+      $("q").oninput = $("fil").onchange = $("filPlan").onchange = $("sort").onchange = render;
+      $("clearFilters").onclick = () => {
+        $("q").value = "";
+        $("filPlan").value = "";
+        $("sort").value = "recent";
+        setFilter("");
+      };
+
       const ETAT = {
-        ok: ["Actif", "ok"], essai_expire: ["Essai terminé", "ko"], abonnement_expire: ["Expiré", "ko"], suspendu: ["Suspendu", "ko"],
+        ok: ["Actif", "ok"],
+        essai_expire: ["Essai terminé", "ko"],
+        abonnement_expire: ["Expiré", "ko"],
+        suspendu: ["Suspendu", "ko"],
       };
 
-      const pct = (v, max) => (max === null || max === undefined ? null : Math.min(100, Math.round((Number(v) / Math.max(1, Number(max))) * 100)));
-      const usageBar = (label, value, max) => {
-        const p = pct(value, max);
-        return `<div class="usage"><div class="usage-top"><span>${label}</span><b>${nf(value)}${max == null ? " / ∞" : " / " + nf(max)}</b></div><div class="track${p == null ? " inf" : ""}"><i style="width:${p == null ? 22 : p}%"></i></div></div>`;
-      };
+      function getFiltered() {
+        const q = $("q").value.trim().toLowerCase();
+        const f = $("fil").value;
+        const fp = $("filPlan").value;
+        const sort = $("sort").value;
 
-      function render() {
-        const q = $("q").value.trim().toLowerCase(), f = $("fil").value;
         const list = orgs.filter((o) => {
           if (q && !(o.nom + " " + o.proprietaire).toLowerCase().includes(q)) return false;
-          if (f === "demande") return !!o.planDemande;
-          if (f === "expire") return o.etat !== "ok";
-          if (f === "essai") return o.plan === "essai";
+          if (f === "demande" && !o.planDemande) return false;
+          if (f === "expire" && o.etat === "ok") return false;
+          if (f === "essai" && o.plan !== "essai") return false;
+          if (fp && o.plan !== fp) return false;
           return true;
         });
 
-        const active = orgs.filter((o) => o.etat === "ok");
-        const trial = active.filter((o) => o.plan === "essai");
-        const demands = orgs.filter((o) => o.planDemande);
-        const blocked = orgs.filter((o) => o.etat !== "ok");
-        const mrr = active
-          .filter((o) => o.plan && o.plan !== "essai")
-          .reduce((sum, o) => sum + (Number(plans[o.plan]?.prixAr) || 0), 0);
+        list.sort((a, b) => {
+          if (sort === "billets") return b.billets - a.billets;
+          if (sort === "echeance") return (a.accesFin || 0) - (b.accesFin || 0);
+          if (sort === "nom") return String(a.nom || "").localeCompare(String(b.nom || ""), "fr");
+          return (b.creeLe || 0) - (a.creeLe || 0);
+        });
+        return list;
+      }
 
-        $("kpis").innerHTML = [
-          KPI("orgs", nf(orgs.length), "Organisations", `${active.length} active${active.length > 1 ? "s" : ""} · ${blocked.length} bloquée${blocked.length > 1 ? "s" : ""}`, ""),
-          KPI("actives", nf(active.length), "Actives", "Accès en cours", "ok"),
-          KPI("trial", nf(trial.length), "En essai", "Période gratuite", "brand"),
-          KPI("demands", nf(demands.length), "Demandes de plan", demands.length ? "à traiter" : "rien en attente", "wait"),
-          KPI("mrr", money(mrr), "Revenu mensuel", "abonnements actifs", "brand"),
-        ].join("");
+      function render() {
+        const activeOrgs = orgs.filter((o) => o.etat === "ok");
+        const mrr = activeOrgs.reduce((acc, o) => acc + ((plans[o.plan] || {}).prixAr || 0), 0);
+        const pending = orgs.filter((o) => o.planDemande);
+        const totalTickets = orgs.reduce((acc, o) => acc + (o.billets || 0), 0);
+        const totalEvents = orgs.reduce((acc, o) => acc + (o.evenements || 0), 0);
+        const pctActive = orgs.length ? Math.round((activeOrgs.length / orgs.length) * 100) : 0;
 
-        $("count").textContent = `${list.length} organisation${list.length > 1 ? "s" : ""} affichée${list.length > 1 ? "s" : ""}`;
+        $("kpis").innerHTML = `
+          <div class="kpi">
+            <span class="kpi-lbl">Organisations actives</span>
+            <b>${activeOrgs.length} / ${orgs.length}</b>
+            <span class="kpi-sub num">${pctActive} % du parc actif</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-lbl">Revenu mensuel estimé</span>
+            <b>${money(mrr)}</b>
+            <span class="kpi-sub">Forfaits payants actifs</span>
+          </div>
+          <button type="button" class="kpi-btn" id="kpiPendingBtn">
+            <span class="kpi-lbl">Demandes de forfait</span>
+            <b>${pending.length}</b>
+            <span class="kpi-sub">${pending.length ? "Cliquer pour filtrer" : "Aucune demande en attente"}</span>
+          </button>
+          <div class="kpi">
+            <span class="kpi-lbl">Volume plateforme</span>
+            <b>${nf(totalTickets)} billets</b>
+            <span class="kpi-sub num">${nf(totalEvents)} événements · ${nf(orgs.reduce((a, o) => a + (o.membres || 0), 0))} membres</span>
+          </div>
+        `;
+        $("kpiPendingBtn").onclick = () => setFilter("demande");
+
+        /* Répartition par forfait */
+        $("distTotal").textContent = `${orgs.length} org(s)`;
+        $("distList").innerHTML = Object.entries(plans).map(([k, p]) => {
+          const allPlan = orgs.filter((o) => o.plan === k);
+          const actPlan = allPlan.filter((o) => o.etat === "ok");
+          const pct = orgs.length ? Math.round((allPlan.length / orgs.length) * 100) : 0;
+          const rev = actPlan.length * (p.prixAr || 0);
+          return `<div class="dist-row">
+            <div class="dist-top">
+              <span><b>${esc(p.nom)}</b> · ${allPlan.length} (${pct} %)</span>
+              <span class="muted num">${p.prixAr ? money(rev) + " / mois" : "Gratuit"}</span>
+            </div>
+            <div class="dist-bar"><i style="width:${pct}%"></i></div>
+          </div>`;
+        }).join("");
+
+        /* Actions prioritaires */
+        const expiringTrials = orgs.filter((o) => o.plan === "essai" && !o.planDemande && (o.etat !== "ok" || o.joursRestants <= 5));
+        const queue = [
+          ...pending.map((o) => ({ kind: "demande", o })),
+          ...expiringTrials.map((o) => ({ kind: "essai", o })),
+        ].slice(0, 6);
+        $("queueCount").textContent = queue.length ? `${queue.length} à traiter` : "Tout est à jour";
+        $("queueList").innerHTML = queue.length
+          ? queue.map(({ kind, o }) => {
+              if (kind === "demande") {
+                const pName = (plans[o.planDemande] || {}).nom || o.planDemande;
+                return `<div class="queue-row">
+                  <div class="queue-info">
+                    <b>${esc(o.nom)}</b>
+                    <span>Demande le forfait ${esc(pName)} · ${esc(o.proprietaire)}</span>
+                  </div>
+                  <button type="button" class="sm" data-qact="approve" data-id="${esc(o.id)}">Approuver 1 mois</button>
+                </div>`;
+              }
+              return `<div class="queue-row">
+                <div class="queue-info">
+                  <b>${esc(o.nom)}</b>
+                  <span>${o.etat === "ok" ? `Essai se termine dans ${o.joursRestants} j` : "Essai expiré"} · ${esc(o.proprietaire)}</span>
+                </div>
+                <button type="button" class="ghost sm" data-qact="extend7" data-id="${esc(o.id)}">Prolonger +7 j</button>
+              </div>`;
+            }).join("")
+          : '<p class="muted" style="margin:6px 0 0">Aucune demande de forfait ni fin d’essai imminente.</p>';
+
+        /* Tableau principal */
+        const list = getFiltered();
         $("empty").hidden = list.length > 0;
-
         $("rows").innerHTML = list.map((o) => {
           const [lab, cls] = ETAT[o.etat] || [o.etat, ""];
-          const L = o.limites || {};
+          const L = o.limites;
+          const pctB = L.billets ? Math.min(100, Math.round((o.billets / L.billets) * 100)) : 0;
           const planName = (plans[o.plan] || {}).nom || o.plan;
-          const demName = (plans[o.planDemande] || {}).nom || o.planDemande;
-          const opts = Object.entries(plans)
-            .filter(([k]) => k !== "essai")
-            .map(([k, p]) => `<option value="${esc(k)}"${k === o.plan ? " selected" : ""}>${esc(p.nom)}</option>`)
-            .join("");
+          const reqName = o.planDemande ? ((plans[o.planDemande] || {}).nom || o.planDemande) : "";
           return `<tr data-id="${esc(o.id)}">
-            <td data-l="Organisation">
-              <div class="orgcell">
-                <span class="avatar" aria-hidden="true">${esc(initials(o.nom))}</span>
-                <div class="orgmeta">
-                  <b>${esc(o.nom)}</b>
-                  <span>${esc(o.proprietaire)}</span>
-                  <small>Créée le ${day(o.creeLe)}</small>
-                </div>
-              </div>
+            <td>
+              <button type="button" class="org-title" data-manage="${esc(o.id)}">${esc(o.nom)}</button>
+              <span class="subline">${esc(o.proprietaire)} · créée le ${day(o.creeLe)}</span>
             </td>
-            <td data-l="Plan">
-              <span class="pill"><span class="dot"></span>${esc(planName)}</span>
-              ${o.planDemande ? `<div class="sub"><span class="pill wait"><span class="dot"></span>Demande · ${esc(demName)}</span></div>` : ""}
+            <td>
+              <strong>${esc(planName)}</strong>
+              ${reqName ? `<span class="subline st wait">Demande : ${esc(reqName)}</span>` : ""}
             </td>
-            <td data-l="État">
-              <span class="pill ${cls}"><span class="dot"></span>${esc(lab)}</span>
-              <div class="sub">${o.etat === "ok" ? `Jusqu’au ${day(o.accesFin)} · ${o.joursRestants ?? 0} j` : `Fin le ${day(o.accesFin)}`}</div>
+            <td>
+              <span class="st ${cls}">${esc(lab)}</span>
+              <span class="subline">Jusqu’au ${day(o.accesFin)}${o.etat === "ok" ? ` (${o.joursRestants} j)` : ""}</span>
             </td>
-            <td data-l="Utilisation">
-              ${usageBar("Événements", o.evenements, L.evenements)}
-              ${usageBar("Billets", o.billets, L.billets)}
-              <div class="sub">${nf(o.membres)} membre${o.membres > 1 ? "s" : ""} · IA ${lim(L.ia)}${L.ia == null ? "" : "/mois"}</div>
+            <td>
+              <span>${o.evenements}/${lim(L.evenements)} év. · ${nf(o.billets)}/${lim(L.billets)} billets · ${o.membres} mbr</span>
+              ${L.billets ? `<div class="quota-bar"><i style="width:${pctB}%"></i></div>` : ""}
             </td>
-            <td data-l="Actions">
-              <div class="actionline">
-                <select data-f="plan" aria-label="Plan">${opts}</select>
-                <input type="number" data-f="mois" min="1" max="24" value="1" aria-label="Mois" />
-                <span class="unit muted">mois</span>
-                <button class="sm" data-a="activer">Activer</button>
-              </div>
-              <div class="actionline">
-                <input type="number" data-f="jours" min="1" max="90" value="7" aria-label="Jours" />
-                <span class="unit muted">jours</span>
-                <button class="ghost sm" data-a="prolongerEssai">Prolonger</button>
-                ${o.suspendu ? '<button class="ghost sm" data-a="reactiver">Réactiver</button>' : '<button class="ghost sm" data-a="suspendre">Suspendre</button>'}
-                <button class="ghost sm" data-a="limites">Limites…</button>
+            <td class="r">
+              <div class="row-acts">
+                ${o.planDemande ? `<button type="button" class="sm" data-qact="approve" data-id="${esc(o.id)}">Activer</button>` : ""}
+                <button type="button" class="ghost sm" data-manage="${esc(o.id)}">Gérer</button>
               </div>
             </td>
           </tr>`;
         }).join("");
       }
 
-      $("rows").onclick = async (e) => {
-        const b = e.target.closest("button[data-a]");
-        if (!b) return;
-        const tr = b.closest("tr"), o = orgs.find((x) => x.id === tr.dataset.id);
-        const val = (f) => tr.querySelector(`[data-f="${f}"]`).value;
-        const op = b.dataset.a;
-        const payload = { orgId: o.id, op };
-        let ask = "";
-        if (op === "activer") {
-          payload.plan = val("plan");
-          payload.mois = Number(val("mois"));
-          ask = `Activer « ${(plans[payload.plan] || {}).nom} » pour ${payload.mois} mois à « ${o.nom} » ?`;
-        } else if (op === "prolongerEssai") {
-          payload.jours = Number(val("jours"));
-          ask = `Ajouter ${payload.jours} jour(s) d’accès à « ${o.nom} » ?`;
-        } else if (op === "suspendre") ask = `Suspendre « ${o.nom} » ? Plus aucune création ni validation.`;
-        else if (op === "reactiver") ask = `Réactiver « ${o.nom} » ?`;
-        else if (op === "limites") {
-          const cur = JSON.stringify(o.limitesPerso || {});
-          const txt = prompt(
-            "Dérogations aux limites du plan (JSON, null = illimité, {} = aucune). Champs : evenements, billets, ia, agents.\nExemple : {\"billets\": 5000}",
-            cur,
-          );
-          if (txt === null) return;
-          try {
-            payload.limites = JSON.parse(txt);
-          } catch {
-            return alert("JSON invalide.");
-          }
-        }
-        if (ask && !confirm(ask)) return;
-        b.disabled = true;
+      function renderPlans() {
+        let totalAct = 0, totalReq = 0, totalMrr = 0;
+        const rowsHtml = Object.entries(plans).map(([k, p]) => {
+          const act = orgs.filter((o) => o.plan === k && o.etat === "ok").length;
+          const req = orgs.filter((o) => o.planDemande === k).length;
+          const rev = act * (p.prixAr || 0);
+          totalAct += act;
+          totalReq += req;
+          totalMrr += rev;
+          const L = p.limites || {};
+          return `<tr>
+            <td><strong>${esc(p.nom)}</strong></td>
+            <td class="r">${p.prixAr ? money(p.prixAr) : "Gratuit"}</td>
+            <td class="muted">${lim(L.evenements)} év. · ${lim(L.billets)} billets · ${lim(L.agents)} agents · ${lim(L.ia)} IA</td>
+            <td class="r">${nf(act)}</td>
+            <td class="r">${nf(req)}</td>
+            <td class="r"><strong>${money(rev)}</strong></td>
+          </tr>`;
+        }).join("");
+        $("planRows").innerHTML = rowsHtml + `<tr style="background: var(--sunk); font-weight: 700">
+          <td>Total plateforme</td><td class="r">—</td><td class="muted">Abonnements actifs uniquement</td>
+          <td class="r">${nf(totalAct)}</td><td class="r">${nf(totalReq)}</td><td class="r">${money(totalMrr)}</td>
+        </tr>`;
+        $("mrrSummary").textContent = `MRR actif : ${money(totalMrr)}`;
+      }
+
+      /* ---------- Export CSV ---------- */
+      $("exportCsv").onclick = () => {
+        const list = getFiltered();
+        if (!list.length) return;
+        const escCsv = (v) => `"${String(v ?? "").replaceAll('"', '""')}"`;
+        const lines = ["Id;Organisation;Proprietaire;Forfait;Demande;Statut;Echeance;Evenements;Billets;Membres"];
+        list.forEach((o) => {
+          lines.push([
+            o.id, o.nom, o.proprietaire, (plans[o.plan] || {}).nom || o.plan,
+            o.planDemande || "", o.etat, day(o.accesFin), o.evenements, o.billets, o.membres,
+          ].map(escCsv).join(";"));
+        });
+        const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `organisations-plateforme-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      };
+
+      /* ---------- Confirmations & modale de gestion ---------- */
+      function confirmDlg(title, text) {
+        return new Promise((res) => {
+          $("dTitle").textContent = title;
+          $("dText").textContent = text;
+          const finish = (v) => { $("dlg").close(); res(v); };
+          $("dOk").onclick = () => finish(true);
+          $("dCancel").onclick = () => finish(false);
+          $("dlg").oncancel = () => res(false);
+          $("dlg").showModal();
+        });
+      }
+
+      async function runOp(payload, btn) {
+        if (btn) btn.disabled = true;
+        $("err").textContent = "";
         try {
           await updateFn(payload);
           await load();
         } catch (err) {
           $("err").textContent = err.message;
         }
-        b.disabled = false;
+        if (btn) btn.disabled = false;
+      }
+
+      async function handleQuickAction(act, orgId, btn) {
+        const o = orgs.find((x) => x.id === orgId);
+        if (!o) return;
+        if (act === "approve" && o.planDemande) {
+          const pName = (plans[o.planDemande] || {}).nom || o.planDemande;
+          if (!(await confirmDlg("Approuver le forfait", `Activer « ${pName} » pour 1 mois sur « ${o.nom} » ?`))) return;
+          await runOp({ orgId: o.id, op: "activer", plan: o.planDemande, mois: 1 }, btn);
+        } else if (act === "extend7") {
+          if (!(await confirmDlg("Prolonger l’essai", `Ajouter 7 jours d’accès à « ${o.nom} » ?`))) return;
+          await runOp({ orgId: o.id, op: "prolongerEssai", jours: 7 }, btn);
+        }
+      }
+
+      $("queueList").onclick = (e) => {
+        const b = e.target.closest("button[data-qact]");
+        if (b) handleQuickAction(b.dataset.qact, b.dataset.id, b);
+      };
+
+      $("rows").onclick = (e) => {
+        const qBtn = e.target.closest("button[data-qact]");
+        if (qBtn) return handleQuickAction(qBtn.dataset.qact, qBtn.dataset.id, qBtn);
+        const mBtn = e.target.closest("[data-manage]");
+        if (mBtn) openManage(mBtn.dataset.manage);
+      };
+
+      function fillManageDialog(orgId) {
+        const o = orgs.find((x) => x.id === orgId);
+        if (!o) return;
+        managedOrgId = o.id;
+        $("mTitle").textContent = o.nom;
+        $("mLead").textContent = `${o.proprietaire} · ${o.evenements} év. · ${nf(o.billets)} billets · ${o.membres} membres`;
+        $("mPlan").innerHTML = Object.entries(plans)
+          .filter(([k]) => k !== "essai")
+          .map(([k, p]) => `<option value="${esc(k)}">${esc(p.nom)} (${money(p.prixAr)}/mois)</option>`)
+          .join("");
+        $("mPlan").value = o.planDemande || (o.plan !== "essai" ? o.plan : "starter");
+        $("mMois").value = 1;
+        $("mJours").value = 7;
+        $("mLimites").value = JSON.stringify(o.limitesPerso || {}, null, 2);
+        $("mLimErr").hidden = true;
+        $("mStateDesc").textContent = o.suspendu
+          ? "Organisation actuellement suspendue (accès bloqué)."
+          : `Accès actif jusqu’au ${day(o.accesFin)}.`;
+        $("mToggleSusp").textContent = o.suspendu ? "Réactiver l’organisation" : "Suspendre l’organisation";
+        $("mToggleSusp").className = o.suspendu ? "ghost sm" : "danger sm";
+      }
+
+      function openManage(orgId) {
+        fillManageDialog(orgId);
+        $("dlgManage").showModal();
+      }
+      $("mClose").onclick = () => $("dlgManage").close();
+
+      $("mActiver").onclick = async () => {
+        const o = orgs.find((x) => x.id === managedOrgId);
+        if (!o) return;
+        const plan = $("mPlan").value;
+        const mois = Number($("mMois").value);
+        if (!(await confirmDlg("Activer un forfait", `Activer « ${(plans[plan] || {}).nom} » pour ${mois} mois à « ${o.nom} » ?`))) return;
+        await runOp({ orgId: o.id, op: "activer", plan, mois }, $("mActiver"));
+      };
+
+      $("mProlonger").onclick = async () => {
+        const o = orgs.find((x) => x.id === managedOrgId);
+        if (!o) return;
+        const jours = Number($("mJours").value);
+        if (!(await confirmDlg("Prolonger l’accès", `Ajouter ${jours} jour(s) d’accès à « ${o.nom} » ?`))) return;
+        await runOp({ orgId: o.id, op: "prolongerEssai", jours }, $("mProlonger"));
+      };
+
+      $("mSaveLim").onclick = async () => {
+        const o = orgs.find((x) => x.id === managedOrgId);
+        if (!o) return;
+        $("mLimErr").hidden = true;
+        let parsed;
+        try {
+          parsed = JSON.parse($("mLimites").value);
+        } catch {
+          $("mLimErr").textContent = "JSON invalide.";
+          $("mLimErr").hidden = false;
+          return;
+        }
+        await runOp({ orgId: o.id, op: "limites", limites: parsed }, $("mSaveLim"));
+      };
+
+      $("mToggleSusp").onclick = async () => {
+        const o = orgs.find((x) => x.id === managedOrgId);
+        if (!o) return;
+        const op = o.suspendu ? "reactiver" : "suspendre";
+        const ask = o.suspendu
+          ? `Réactiver « ${o.nom} » ?`
+          : `Suspendre « ${o.nom} » ? Plus aucune création ni validation.`;
+        if (!(await confirmDlg("État d’accès", ask))) return;
+        await runOp({ orgId: o.id, op }, $("mToggleSusp"));
       };
     </script>
   </body>

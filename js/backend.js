@@ -66,23 +66,47 @@ export function mountDemoHint(scope, form) {
     };
     list.append(b);
   }
+  const resetWrap = document.createElement("div");
+  resetWrap.style.cssText = "margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center";
   const reset = document.createElement("button");
   reset.type = "button";
   reset.textContent = "Réinitialiser les données de démo";
-  reset.style.cssText = "margin-top:10px;background:none;border:0;padding:0;font:inherit;font-size:13px;color:inherit;text-decoration:underline;cursor:pointer;min-height:0";
-  reset.onclick = async () => {
-    if (!confirm("Effacer toutes les données et recréer les données de démonstration ?")) return;
-    reset.disabled = true;
-    reset.textContent = "Réinitialisation…";
+  reset.style.cssText = "background:none;border:0;padding:0;font:inherit;font-size:13px;color:inherit;text-decoration:underline;cursor:pointer;min-height:0";
+  const confirmReset = document.createElement("button");
+  confirmReset.type = "button";
+  confirmReset.textContent = "Confirmer la réinitialisation";
+  confirmReset.hidden = true;
+  confirmReset.style.cssText = "padding:4px 10px;border-radius:7px;border:1px solid #c0261b;background:#fde6e3;color:#c0261b;font:600 12px/1.2 inherit;cursor:pointer;min-height:0";
+  const cancelReset = document.createElement("button");
+  cancelReset.type = "button";
+  cancelReset.textContent = "Annuler";
+  cancelReset.hidden = true;
+  cancelReset.style.cssText = "background:none;border:0;padding:4px 6px;font:inherit;font-size:12px;color:inherit;cursor:pointer;min-height:0";
+  const resetMsg = document.createElement("span");
+  resetMsg.style.cssText = "font-size:12px;color:#c0261b";
+  reset.onclick = () => {
+    reset.hidden = true;
+    confirmReset.hidden = cancelReset.hidden = false;
+  };
+  cancelReset.onclick = () => {
+    reset.hidden = false;
+    confirmReset.hidden = cancelReset.hidden = true;
+    resetMsg.textContent = "";
+  };
+  confirmReset.onclick = async () => {
+    confirmReset.disabled = cancelReset.disabled = true;
+    confirmReset.textContent = "Réinitialisation…";
+    resetMsg.textContent = "";
     try {
       await resetDemo();
       location.reload();
     } catch (e) {
-      reset.disabled = false;
-      reset.textContent = "Réinitialiser les données de démo";
-      alert(e.message || "Réinitialisation impossible.");
+      confirmReset.disabled = cancelReset.disabled = false;
+      confirmReset.textContent = "Confirmer la réinitialisation";
+      resetMsg.textContent = e.message || "Réinitialisation impossible.";
     }
   };
-  box.append(list, reset);
+  resetWrap.append(reset, confirmReset, cancelReset, resetMsg);
+  box.append(list, resetWrap);
   form.after(box);
 }

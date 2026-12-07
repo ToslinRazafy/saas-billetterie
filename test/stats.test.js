@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { sanitizeDraft, computeStats, sanitizeInsights } from "../js/logic.js";
+import { sanitizeDraft, computeStats, sanitizeInsights, buildIcsEvent, duplicateEventPayload } from "../js/logic.js";
 
 test("sanitizeDraft : valide, borne et dédoublonne", () => {
   const d = sanitizeDraft({
@@ -57,4 +57,32 @@ test("sanitizeInsights : listes bornées", () => {
   const r = sanitizeInsights({ resume: "ok", points: ["a", "", "b", "c", "d", "e"], recommandations: "non" });
   assert.equal(r.points.length, 4);
   assert.deepEqual(r.recommandations, []);
+});
+
+test("buildIcsEvent : génère un agenda iCalendar valide", () => {
+  const ics = buildIcsEvent(
+    { Nom: "Gala, Jacaranda", Date: "2026-12-24", Lieu: "Tana; Palais", Description: "Soirée\nVIP" },
+    "ev1",
+  );
+  assert.match(ics, /^BEGIN:VCALENDAR\r\n/);
+  assert.match(ics, /DTSTART;VALUE=DATE:20261224/);
+  assert.match(ics, /DTEND;VALUE=DATE:20261225/);
+  assert.match(ics, /SUMMARY:Gala\\, Jacaranda/);
+  assert.match(ics, /LOCATION:Tana\\; Palais/);
+  assert.match(ics, /DESCRIPTION:Soirée\\nVIP/);
+  assert.match(ics, /END:VCALENDAR$/);
+});
+
+test("duplicateEventPayload : ajoute (copie) et conserve les catégories", () => {
+  const dup = duplicateEventPayload({
+    Nom: "Festival Tana",
+    Date: "2026-10-12",
+    Lieu: "Antananarivo",
+    Capacite: 300,
+    Categories: [{ Type: "VIP", Prix: 50000, Quota: 50 }],
+  });
+  assert.equal(dup.Nom, "Festival Tana (copie)");
+  assert.equal(dup.Capacite, 300);
+  assert.deepEqual(dup.Categories, [{ Type: "VIP", Prix: 50000, Quota: 50 }]);
+  assert.equal(duplicateEventPayload({ Nom: "Festival Tana (copie)" }).Nom, "Festival Tana (copie)");
 });

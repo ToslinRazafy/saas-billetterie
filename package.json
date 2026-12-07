@@ -5,8 +5,10 @@
   "type": "module",
   "description": "SaaS de billetterie à QR code : 100 % navigateur (localStorage + JavaScript), données de démonstration.",
   "scripts": {
+    "dev": "node scripts/serve.js",
+    "build": "node --check scripts/serve.js && node --test test/*.test.js",
+    "lint": "node --check scripts/serve.js js/api.js js/backend.js js/localdb.js js/logic.js js/plans.js js/seed.js",
     "start": "node scripts/serve.js",
-    "build": "node scripts/build.js",
     "test": "node --test test/*.test.js"
   },
   "engines": { "node": ">=18" }

@@ -9,34 +9,26 @@ création d'événements et de billets, PDF avec modèles, contrôle à l'entré
 ## Lancer
 
 ```bash
-npm start            # http://localhost:3000   (ou : python3 -m http.server 3000)
-npm test             # 26 tests (logique métier, données JSON + « serveur » local)
+npm run dev          # http://localhost:3000  (serveur statique sans dépendance)
+npm run lint         # vérification syntaxique des modules JS
+npm test             # tests Node (logique métier, données JSON + « serveur » local)
+npm run build        # vérification + tests
 ```
 
 Il faut passer par un serveur (pas d'ouverture directe du fichier : les pages utilisent des modules ES).
 `localhost` suffit, même pour la caméra du scanner ; sur un téléphone, il faut du HTTPS.
 Internet reste nécessaire pour les polices Google et les bibliothèques QR / PDF (chargées depuis un CDN).
 
-## CI/CD
-
-Le workflow `.github/workflows/ci.yml` s'exécute à chaque push et pull request :
-
-1. **Tests** : `npm test` (26 tests).
-2. **Build** : `npm run build` copie uniquement les fichiers du site dans `_site/`.
-3. **Déploiement** : sur `main`, `_site/` est publié sur GitHub Pages.
-
-Pour l'activer la première fois : *Settings → Pages → Build and deployment → Source =
-GitHub Actions*. Le site est ensuite servi à la racine (`/`, `/inscription/`, `/admin/`, `/scanner/`, `/super/`),
-sans préfixe `/public/`.
-
-## Pages
+## Pages (routes à la racine `/`)
 
 | Page | Rôle |
 |---|---|
-| `/` | présentation, tarifs, réinitialisation de la démo |
+| `/` | présentation, estimateur de plan interactif, tarifs, réinitialisation de la démo |
 | `/inscription/` | création d'une organisation (essai gratuit de 14 jours, plan souhaité) |
-| `/admin/` | propriétaire et organisateurs : événements, billets, modèles, PDF, équipe, abonnement, IA |
-| `/scanner/` | contrôle à l'entrée (tous les rôles) |
+| `/admin/` | propriétaire et organisateurs : événements (duplication & `.ics`), billets, e-billets, graphique d'entrées par heure, modèles, PDF, équipe, abonnement, IA |
+| `/scanner/` | contrôle à l'entrée (caméra, saisie manuelle, test démo en 1 clic, coupe-son, export CSV de session) |
+| `/billet/` | portail participant : affichage du e-billet QR en direct, statut temps réel, ajout au calendrier `.ics` et impression |
+| `/profil/` | espace personnel : informations du compte, changement de mot de passe et suivi de l'abonnement restant |
 | `/super/` | super-admin plateforme : organisations, activation des plans, suspension, limites |
 
 ## Comptes de démonstration
@@ -56,7 +48,7 @@ Sur chaque page de connexion, la boîte « Comptes de démonstration » se conne
 
 Chaque application (admin, scanner, super) a sa **propre session** : vous pouvez être connecté en même temps
 comme propriétaire dans un onglet et comme agent dans un autre. Les onglets restent synchronisés en direct :
-un billet validé dans le scanner apparaît tout de suite dans le tableau de bord.
+un billet validé dans le scanner apparaît tout de suite dans le tableau de bord et sur `/billet/`.
 
 ## Organisations, rôles, abonnements
 
@@ -81,8 +73,8 @@ Chaque organisation est isolée : toutes ses données sont sous `Organisations/{
 ## Architecture
 
 ```
-index.html, inscription/, admin/, scanner/, super/     les pages (HTML + JS)
-manifest.json, icons/                                  PWA
+index.html, manifest.json
+admin/, inscription/, scanner/, super/, billet/, profil/   les pages (HTML + JS)
 data/
   plans.json    plans et limites (copie de référence, testée contre plans.js)
   seed.json     mock data : organisations, équipes, événements, billets, modèles
@@ -90,21 +82,15 @@ js/
   backend.js    point d'entrée unique importé par les pages (+ `ready`, comptes de démo)
   localdb.js    base de documents dans localStorage : collections, requêtes, écoute en direct,
                 lots, transactions, synchro entre onglets, règles de sécurité, authentification locale
-  api.js        l'ancien « serveur » : createEvent, createTickets, addMember, requestPlan, superUpdateOrg…
-                (limites des plans, capacités, quotas), + assistant IA simulé
-  logic.js      logique pure : plans, limites, accès, rôles, statistiques
+  api.js        l'ancien « serveur » : createEvent, duplicateEvent, createTickets, addMember,
+                requestPlan, superUpdateOrg… (limites des plans, capacités, quotas), + assistant IA simulé
+  logic.js      logique pure : plans, limites, accès, rôles, statistiques, export .ics
   plans.js      plans et prix (module JS utilisé par la logique)
   seed.js       chargement de `data/seed.json` et écriture dans localStorage
-  auth-visual.js  illustration SVG commune des écrans d'authentification
-css/auth.css        styles communs des écrans d'authentification (visuel + formulaire)
-scripts/serve.js  serveur statique sans dépendance
-scripts/build.js  prépare `_site/` pour le déploiement
-test/             tests Node (npm test)
-.github/workflows/ci.yml  CI/CD : tests + déploiement GitHub Pages
+.github/workflows/ci.yml   CI/CD GitHub Actions (lint, tests, vérification des routes, déploiement Pages)
+scripts/serve.js           serveur statique sans dépendance (protège scripts/, test/, etc.)
+test/                      tests Node (npm test)
 ```
-
-Les pages sont servies depuis la racine du dépôt : `/`, `/inscription/`, `/admin/`,
-`/scanner/`, `/super/`.
 
 ### Données de démonstration JSON
 
